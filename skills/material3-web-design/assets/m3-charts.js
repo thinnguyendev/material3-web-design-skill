@@ -364,11 +364,11 @@
         legend.appendChild(li);
       });
 
-      const valText = svgEl("text", { x: cx, y: cy + 2, "text-anchor": "middle", style: "font-size:22px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
+      const valText = svgEl("text", { x: cx, y: cy - 1, "text-anchor": "middle", style: "font-size:22px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
       valText.textContent = centerValue || fmtShort(total);
       svg.appendChild(valText);
 
-      const lblText = svgEl("text", { x: cx, y: cy + 20, "text-anchor": "middle", class: "md-chart-tick" });
+      const lblText = svgEl("text", { x: cx, y: cy + 16, "text-anchor": "middle", class: "md-chart-tick" });
       lblText.textContent = centerLabel;
       svg.appendChild(lblText);
 
@@ -480,7 +480,7 @@
         return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
       };
 
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "md-chart-svg", style: "max-width:240px;margin-inline:auto", role: "img", "aria-label": aria });
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "md-chart-svg", style: "max-width:268px;margin-inline:auto", role: "img", "aria-label": aria });
       svg.appendChild(svgEl("path", {
         d: arc(startDeg, startDeg + sweepDeg),
         fill: "none", stroke: "var(--md-sys-color-surface-container-highest)",
@@ -494,11 +494,11 @@
         }));
       }
 
-      const vt = svgEl("text", { x: cx, y: cy + 4, "text-anchor": "middle", style: "font-size:32px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
+      const vt = svgEl("text", { x: cx, y: cy - 12, "text-anchor": "middle", style: "font-size:34px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
       vt.textContent = `${value}${unit}`;
       svg.appendChild(vt);
 
-      const ct = svgEl("text", { x: cx, y: cy + 26, "text-anchor": "middle", class: "md-chart-tick" });
+      const ct = svgEl("text", { x: cx, y: cy + 10, "text-anchor": "middle", class: "md-chart-tick" });
       ct.textContent = caption;
       svg.appendChild(ct);
 
