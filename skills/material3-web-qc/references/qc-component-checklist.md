@@ -38,7 +38,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 10. **Navigation bar (Compact `<600px` — `m3.material.io/components/navigation-bar`):**
     - [ ] `64px` (Flexible Expressive) to `80px` (Baseline) min-height, `surface-container` (Level 2), `padding-block-end: env(safe-area-inset-bottom)`, strictly **3–5** destinations only (`<3` Tabs; `>5` Modal Drawer)
     - [ ] Active indicator pill `56x32px` (Flexible) / `64x32px` (Baseline) `full` (`secondary-container`), `FILL: 1` active icon, concise 1-word `Label Medium` (no truncation up to 200% text scaling), `aria-current="page"`
-    - [ ] `<main>` reserves bottom clearance `>= navbar height + 8px` and FAB/Snackbar sit `16px` ABOVE navbar (zero occlusion!)
+    - [ ] `<main>` reserves bottom clearance `>= navbar height + 8px` and FAB/Snackbar sit `16px` ABOVE navbar (zero occlusion!). When both appear on mobile, **Snackbar stays full-width right above navbar and FAB lifts upward** (never push Snackbar mid-screen!)
 11. **Navigation rail (Medium/Expanded+):**
     - [ ] Collapsed `80–96px` wide (`56x32px` active pill, `12px` item gap) or Expanded `220–360px` (`56px` horizontal pill rows)
 12. **Navigation drawer:**
@@ -106,7 +106,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 35. **Side sheets:**
     - [ ] Medium+ (`>=600px`), `256–400px` width, `24px` padding; Modal uses `16px` inline-start corners + scrim; Standard uses `1px outline-variant` edge
 36. **Snackbar (M3 Toast) & Inline Alert Boxes:**
-    - [ ] **Snackbar:** `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, **strictly 1 on screen (NEVER stacked — P1!)**, non-actionable auto-dismisses `4–10s` (paused on hover/focus), **actionable snackbars (`Undo`/`Retry`) do NOT auto-dismiss**, `role="status"`, sits `16px` above mobile navbar
+    - [ ] **Snackbar:** `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, **strictly 1 on screen (NEVER stacked — P1!)**, non-actionable auto-dismisses `4–10s` (paused on hover/focus) AND **dismisses on top-level Navigation Bar tab switch**, **actionable snackbars (`Undo`/`Retry`) do NOT auto-dismiss**, `role="status"`, full-width (`inset-inline: 16px`) anchored invariantly `16px` above mobile navbar while **FAB shifts UP `12px` above Snackbar** (**P1 if Snackbar is shoved up to `168px` mid-screen or overlaps FAB!**)
     - [ ] **Inline Alert Box / Banner:** Uses paired tonal containers (`error-container`/`on-error-container`, `secondary-container`, harmonized warning/success) + leading `24px` icon + front-loaded copy + `role="alert"`/`role="status"` (never color-only!)
 37. **Tooltips:**
     - [ ] Plain (`24px`, `4px` radius, `inverse-surface`, no links/buttons) vs. Rich (`12px` radius, Light `surface-container-lowest` / Dark `surface-container-high`, Level 2 + `1px outline-variant` hairline, `max-width: 312px`); `role="tooltip"` + `aria-describedby` + `Escape`

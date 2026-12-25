@@ -533,6 +533,44 @@
       );
     }
 
+    if (isCompact && visibleSnackbars.length > 0) {
+      const bottomNavEl = Array.from(document.querySelectorAll("nav, [role='navigation']")).find((el) => {
+        if (!isVisible(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom >= h - 8 && r.height >= 48 && r.height <= 120 && r.width >= w * 0.8;
+      });
+      const navH = bottomNavEl ? bottomNavEl.getBoundingClientRect().height : 0;
+      const fabs = Array.from(document.querySelectorAll("md-fab, .md-fab, [class*='fab']")).filter((el) => {
+        if (!isVisible(el)) return false;
+        return getComputedStyle(el).position === "fixed";
+      });
+      for (const sb of visibleSnackbars) {
+        const sr = sb.getBoundingClientRect();
+        const distFromBottom = Math.round(h - sr.bottom);
+        // Flag if snackbar is pushed >48px above Bottom Nav (e.g., shoved to 168px mid-screen above FAB)
+        if (sr.top > h * 0.35 && distFromBottom > navH + 48) {
+          push(
+            "P1",
+            "SNACKBAR-FAB-JUMP",
+            selectorOf(sb),
+            `Mobile Snackbar sits ${distFromBottom}px from viewport bottom (>${Math.round(navH + 48)}px above bottom nav), floating mid-screen over content. Keep Snackbar anchored full-width 16px above Bottom Nav Bar and lift the FAB upward (translateY(-60px)) instead.`
+          );
+        }
+        for (const fab of fabs) {
+          const fr = fab.getBoundingClientRect();
+          const overlaps = !(fr.right <= sr.left || fr.left >= sr.right || fr.bottom <= sr.top || fr.top >= sr.bottom);
+          if (overlaps) {
+            push(
+              "P1",
+              "SNACKBAR-FAB-OVERLAP",
+              `${selectorOf(sb)} <-> ${selectorOf(fab)}`,
+              "Mobile Snackbar overlaps a fixed FAB. Keep Snackbar full-width 16px above Bottom Nav Bar and translate the FAB upward 12px above the Snackbar."
+            );
+          }
+        }
+      }
+    }
+
     const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(isVisible);
     let prevLevel = 0;
     let h1Count = 0;

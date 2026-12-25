@@ -188,10 +188,26 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
   font: var(--md-sys-typescale-label-large);
 }
 @media (max-width: 599px) {
+  /* Invariant full-width anchor 16px above Bottom Nav Bar — NEVER push snackbar to 168px above FAB! */
   .md-snackbar {
     inset-inline: var(--md-sys-measurement-space-200);
-    inset-block-end: calc(80px + var(--md-sys-measurement-space-200) + env(safe-area-inset-bottom));
+    inset-block-end: calc(var(--md-nav-bar-height, 80px) + var(--md-sys-measurement-space-200) + env(safe-area-inset-bottom));
+    max-width: none;
   }
+  /* Official M3 Scaffold coordination: FAB smoothly lifts UP 12px above an active Snackbar (zero tab-switch jump!) */
+  .md-fab,
+  md-fab {
+    position: fixed;
+    inset-inline-end: var(--md-sys-measurement-space-200);
+    inset-block-end: calc(var(--md-nav-bar-height, 80px) + var(--md-sys-measurement-space-200) + env(safe-area-inset-bottom));
+    transition: transform var(--md-sys-motion-spatial-fast);
+  }
+  body:has(.md-snackbar[data-state="open"]) .md-fab,
+  body:has(.md-snackbar[data-state="open"]) md-fab,
+  body:has(output.md-snackbar:not([hidden])) md-fab {
+    transform: translateY(calc(-1 * (var(--md-snackbar-height, 48px) + 12px)));
+  }
+  /* Note: On top-level Navigation Bar tab switch, dismiss non-actionable view-scoped snackbars cleanly (150ms). */
 }
 
 /* M3 Notification & Overlay Enter / Exit Keyframes */

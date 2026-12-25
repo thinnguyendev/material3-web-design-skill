@@ -137,7 +137,7 @@ Primary top-level destination switcher for **Compact (`< 600px`)** screens (and 
   - `64px` bar height, icon inline-start + label inline-end inside pill (`80px–168px` item width).
 - **Mandatory Bottom Clearance & Overlay Coordination (Zero Occlusion):**
   - `<main>` MUST reserve `padding-block-end: calc(88px + env(safe-area-inset-bottom))` on Compact so the last card/table row/button is NEVER trapped behind the fixed bottom bar.
-  - FABs and Snackbars MUST offset **`16px` ABOVE** the Navigation Bar (`inset-block-end: calc(80px + 16px + env(safe-area-inset-bottom))`) — never overlap nav items.
+  - FABs and Snackbars MUST offset **`16px` ABOVE** the Navigation Bar (`inset-block-end: calc(80px + 16px + env(safe-area-inset-bottom))`) — never overlap nav items. When a Snackbar opens on a tab containing a FAB, keep the Snackbar anchored full-width (`inset-inline: 16px`) right above the Navigation Bar and **lift the FAB upward** (`translateY(-60px)`) — NEVER push the Snackbar up to `168px` mid-screen (which breaks layout and teleports vertically on fast tab switches!).
 - **Accessibility:** Wrap in `<nav aria-label="Primary">`, mark current view with `aria-current="page"`, initial focus lands on first destination, every destination item meets `>= 48x48px` hit target.
 
 ---

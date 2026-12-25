@@ -126,6 +126,10 @@ SCROLL_LOCK_RE = re.compile(
 )
 DARK_THEME_RULE_RE = re.compile(r"\[data-theme\s*=\s*[\"']dark[\"']\]\s*\{([^}]*)\}", re.IGNORECASE | re.DOTALL)
 SCRIM_ALPHA_RE = re.compile(r"--md-sys-color-scrim\s*:\s*(?:rgba|hsla)\s*\(", re.IGNORECASE)
+SNACKBAR_ABOVE_FAB_RE = re.compile(
+    r":has\([^)]*fab[^)]*\)[^{]*(?:output|snackbar|toast)[^{]*\{[^}]*(?:bottom|inset-block-end)\s*:",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 @dataclass
@@ -577,6 +581,19 @@ def audit_file(path: Path) -> list[Finding]:
                     1,
                     "Root/body scroll lock ('overflow: hidden') detected without 'scrollbar-gutter: stable', causing horizontal layout shift (~15-17px jump) when opening modals/dropdowns.",
                     "Add 'html { scrollbar-gutter: stable; }' (included in assets/m3-tokens.css) and avoid locking root scroll for anchored dropdown menus.",
+                )
+            )
+        for sf_m in SNACKBAR_ABOVE_FAB_RE.finditer(text):
+            line_no = text.count("\n", 0, sf_m.start()) + 1
+            findings.append(
+                Finding(
+                    "P1",
+                    "SNACKBAR-FAB-JUMP",
+                    "components",
+                    str(path),
+                    line_no,
+                    "Stylesheet shifts Snackbar/toast upward when a FAB is present (':has(...fab...)'), floating it mid-screen over mobile content and causing abrupt jumps when switching tabs.",
+                    "Keep Snackbar anchored full-width (inset-inline: 16px) invariantly 16px above the Bottom Nav Bar, lift the FAB upward via transform: translateY(-60px) while a Snackbar is open, and dismiss non-actionable toasts on top-level tab switches.",
                 )
             )
     if is_style:
