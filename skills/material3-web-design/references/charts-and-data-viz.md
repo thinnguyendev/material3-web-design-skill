@@ -44,7 +44,7 @@ Because Google has no official M3 Chart component, construct every chart card wi
      4. `--md-sys-color-info`
      5. `--md-sys-color-success`
      6. `--md-sys-color-warning`
-   - **Interactive Hover & Tooltip:** Vertical hairline crosshair (`1px solid outline`), highlighted point ring (`surface-container-lowest` stroke), and floating **M3 Rich Tooltip** (`surface-container-high`, `12px` radius, Level 2 shadow, `12px` padding, `tabular-nums`, zero layout shift).
+   - **Interactive Hover & Collision-Aware Tooltip:** Vertical hairline crosshair or hover highlight + floating **M3 Rich Tooltip** (`surface-container-high`, `12px` radius, `1px outline-variant`, Level 2 shadow, `tabular-nums`, `width: max-content`, `white-space: nowrap` on label/value rows so dots and labels never wrap). **Positioning Rule:** Measure real tooltip width/height against the hovered bar/group bounding box and the chart container bounds — place to the **RIGHT or LEFT** of the hovered bar/group (NEVER directly on top of the hovered column!) and strictly clamp `x`/`y` within `[8px, containerSize - tooltipSize - 8px]` so tooltips NEVER clip or overflow outside the chart component even at the far-left/far-right/top edges!
 5. **Legend:** Placed cleanly at top-end or bottom-start as horizontal flex-wrap pills (`8px` circular dot + `Label Medium` text, `16px` gap; clickable to toggle series visibility).
 6. **Responsive Mobile (`< 600px`) & Accessibility:**
    - Reduce X-axis tick density (`every 2nd` label), swap crowded vertical column charts with long labels into **Horizontal Bar Charts**, wrap legend cleanly below plot.

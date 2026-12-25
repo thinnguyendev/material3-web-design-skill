@@ -76,34 +76,72 @@
     tip.className = "md-chart-tooltip";
     tip.setAttribute("role", "tooltip");
     stage.appendChild(tip);
+
+    function place(anchorBox, title, rows, pointerEvent) {
+      tip.innerHTML =
+        `<div class="md-chart-tooltip__head">${title}</div>` +
+        rows
+          .map(
+            (r) =>
+              `<div class="md-chart-tooltip__row">` +
+              `<span class="md-chart-tooltip__label"><span class="md-chart-legend__dot" style="background:${r.color}"></span><span>${r.label}</span></span>` +
+              `<span class="md-chart-tooltip__value">${r.value}</span>` +
+              `</div>`
+          )
+          .join("");
+
+      const stageRect = stage.getBoundingClientRect();
+      const sw = stageRect.width || 320;
+      const sh = stageRect.height || 200;
+      const tw = tip.offsetWidth || 160;
+      const th = tip.offsetHeight || 88;
+      const margin = 8;
+      const gap = 12;
+
+      // Convert normalized [0..1] anchorBox (representing hovered bar/group/dot) to real stage pixels
+      const ax1 = anchorBox.x1 * sw;
+      const ax2 = anchorBox.x2 * sw;
+      const ay1 = anchorBox.y1 * sh;
+      const ay2 = anchorBox.y2 * sh;
+      const aMidX = (ax1 + ax2) / 2;
+      const aMidY = pointerEvent && pointerEvent.clientY
+        ? Math.max(ay1, Math.min(ay2, pointerEvent.clientY - stageRect.top))
+        : (ay1 + ay2) / 2;
+
+      const rightX = ax2 + gap;
+      const leftX = ax1 - tw - gap;
+      const fitsRight = rightX + tw <= sw - margin;
+      const fitsLeft = leftX >= margin;
+      const fitsAbove = ay1 - th - gap >= margin;
+
+      let x, y;
+      // Priority: prefer side (right or left) with more room so tooltip NEVER occludes the hovered bar/column
+      if (fitsRight && (!fitsLeft || aMidX <= sw * 0.55)) {
+        x = rightX;
+        y = aMidY - th / 2;
+      } else if (fitsLeft) {
+        x = leftX;
+        y = aMidY - th / 2;
+      } else if (fitsAbove) {
+        x = aMidX - tw / 2;
+        y = ay1 - th - gap;
+      } else {
+        // Ultra-compact fallback: pin cleanly to whichever half is away from target, strictly inside stage
+        x = aMidX < sw / 2 ? sw - tw - margin : margin;
+        y = margin;
+      }
+
+      // Strict containment clamp: NEVER overflow outside the chart component bounds
+      x = Math.max(margin, Math.min(sw - tw - margin, x));
+      y = Math.max(margin, Math.min(sh - th - margin, y));
+
+      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      tip.dataset.visible = "true";
+    }
+
     return {
-      show(xPct, yPct, title, rows) {
-        tip.innerHTML =
-          `<div class="md-chart-tooltip__head">${title}</div>` +
-          rows
-            .map(
-              (r) =>
-                `<div class="md-chart-tooltip__row">` +
-                `<span class="md-chart-tooltip__label"><span class="md-chart-legend__dot" style="background:${r.color}"></span><span>${r.label}</span></span>` +
-                `<span class="md-chart-tooltip__value">${r.value}</span>` +
-                `</div>`
-            )
-            .join("");
-        // Smart edge-aware placement so tooltip never clips or covers Y-axis ticks
-        const clampedX = Math.max(8, Math.min(92, xPct));
-        const clampedY = Math.max(12, Math.min(84, yPct));
-        tip.style.left = `${clampedX}%`;
-        tip.style.top = `${clampedY}%`;
-        if (xPct > 65) {
-          tip.style.transform = "translate(calc(-100% - 14px), -50%)";
-        } else if (xPct < 35) {
-          tip.style.transform = "translate(14px, -50%)";
-        } else if (yPct < 32) {
-          tip.style.transform = "translate(-50%, 16px)";
-        } else {
-          tip.style.transform = "translate(-50%, calc(-100% - 12px))";
-        }
-        tip.dataset.visible = "true";
+      show(anchorBox, title, rows, ev) {
+        place(anchorBox, title, rows, ev);
       },
       hide() {
         tip.dataset.visible = "false";
@@ -211,7 +249,9 @@
             fill: "var(--md-sys-color-surface-container-lowest)",
             stroke: color, "stroke-width": "2.2", class: "md-chart-point",
           });
-          dot.addEventListener("mouseenter", () => tooltip.show((x / W) * 100, (yTop / H) * 100, lbl, rows));
+          const box = { x1: (x - 8) / W, x2: (x + 8) / W, y1: (yTop - 8) / H, y2: (py + 8) / H };
+          dot.addEventListener("mouseenter", (ev) => tooltip.show(box, lbl, rows, ev));
+          dot.addEventListener("mousemove", (ev) => tooltip.show(box, lbl, rows, ev));
           dot.addEventListener("mouseleave", () => tooltip.hide());
           svg.appendChild(dot);
         });
@@ -265,7 +305,9 @@
             fill: idx === 0 ? "var(--md-sys-color-primary)" : "var(--md-sys-color-secondary)",
             class: "md-chart-bar",
           });
-          bar.addEventListener("mouseenter", () => tooltip.show(((pad.l + bw / 2) / W) * 100, (y / H) * 100, lbl, [{ label: series[0].name, value: fmtShort(val, unit), color }]));
+          const hBox = { x1: pad.l / W, x2: (pad.l + bw) / W, y1: y / H, y2: (y + barH) / H };
+          bar.addEventListener("mouseenter", (ev) => tooltip.show(hBox, lbl, [{ label: series[0].name, value: fmtShort(val, unit), color }], ev));
+          bar.addEventListener("mousemove", (ev) => tooltip.show(hBox, lbl, [{ label: series[0].name, value: fmtShort(val, unit), color }], ev));
           bar.addEventListener("mouseleave", () => tooltip.hide());
           svg.appendChild(bar);
 
@@ -308,6 +350,10 @@
           color: s.color || SERIES_TOKENS[si % SERIES_TOKENS.length],
         }));
 
+        const grpWidth = series.length * barW + (series.length - 1) * gap;
+        const grpTop = Math.min(...series.map((s) => pad.t + plotH - Math.max(4, (s.data[idx] / maxVal) * plotH)));
+        const grpBox = { x1: gx / W, x2: (gx + grpWidth) / W, y1: grpTop / H, y2: (pad.t + plotH) / H };
+
         series.forEach((s, si) => {
           const val = s.data[idx];
           const bh = Math.max(4, (val / maxVal) * plotH);
@@ -316,7 +362,8 @@
           const r = Math.min(8, barW / 2, bh);
           const d = `M ${bx} ${pad.t + plotH} L ${bx} ${by + r} Q ${bx} ${by} ${bx + r} ${by} L ${bx + barW - r} ${by} Q ${bx + barW} ${by} ${bx + barW} ${by + r} L ${bx + barW} ${pad.t + plotH} Z`;
           const bar = svgEl("path", { d, fill: s.color || SERIES_TOKENS[si % SERIES_TOKENS.length], class: "md-chart-bar" });
-          bar.addEventListener("mouseenter", () => tooltip.show(((bx + barW / 2) / W) * 100, (by / H) * 100, lbl, rows));
+          bar.addEventListener("mouseenter", (ev) => tooltip.show(grpBox, lbl, rows, ev));
+          bar.addEventListener("mousemove", (ev) => tooltip.show(grpBox, lbl, rows, ev));
           bar.addEventListener("mouseleave", () => tooltip.hide());
           svg.appendChild(bar);
         });
@@ -444,7 +491,9 @@
           { label: bars.name, value: fmtShort(bars.data[idx], barUnit), color: "var(--md-sys-color-primary)" },
           { label: line.name, value: fmtShort(line.data[idx], lineUnit), color: "var(--md-sys-color-tertiary)" },
         ];
-        rect.addEventListener("mouseenter", () => tooltip.show((cx / W) * 100, (by / H) * 100, lbl, rows));
+        const cBox = { x1: bx / W, x2: (bx + bw) / W, y1: by / H, y2: (pad.t + plotH) / H };
+        rect.addEventListener("mouseenter", (ev) => tooltip.show(cBox, lbl, rows, ev));
+        rect.addEventListener("mousemove", (ev) => tooltip.show(cBox, lbl, rows, ev));
         rect.addEventListener("mouseleave", () => tooltip.hide());
         svg.appendChild(rect);
 
@@ -467,7 +516,9 @@
           stroke: "var(--md-sys-color-tertiary)", "stroke-width": "2.2",
           class: "md-chart-point",
         });
-        dot.addEventListener("mouseenter", () => tooltip.show((pt.x / W) * 100, (pt.y / H) * 100, lbl, rows));
+        const dBox = { x1: (pt.x - 10) / W, x2: (pt.x + 10) / W, y1: (pt.y - 10) / H, y2: (pt.y + 10) / H };
+        dot.addEventListener("mouseenter", (ev) => tooltip.show(dBox, lbl, rows, ev));
+        dot.addEventListener("mousemove", (ev) => tooltip.show(dBox, lbl, rows, ev));
         dot.addEventListener("mouseleave", () => tooltip.hide());
         svg.appendChild(dot);
       });

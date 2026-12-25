@@ -180,16 +180,18 @@ m3-heatmap-chart {
   color: var(--md-sys-color-on-surface);
 }
 
-/* M3 Rich Tooltip for Interactive Charts */
+/* M3 Rich Tooltip for Interactive Charts (Collision-aware, strictly bounded inside stage) */
 .md-chart-tooltip {
   position: absolute;
+  top: 0;
+  left: 0;
   z-index: var(--md-sys-z-tooltip);
   pointer-events: none;
   display: grid;
   gap: var(--md-sys-measurement-space-75);
   width: max-content;
   min-width: 152px;
-  max-width: 240px;
+  max-width: min(240px, calc(100% - 16px));
   padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface-container-high);
@@ -199,7 +201,10 @@ m3-heatmap-chart {
   font: var(--md-sys-typescale-body-small);
   font-variant-numeric: tabular-nums;
   opacity: 0;
-  transition: opacity var(--md-sys-motion-effects-fast);
+  transition:
+    opacity var(--md-sys-motion-effects-fast),
+    transform var(--md-sys-motion-effects-fast);
+  will-change: transform, opacity;
 }
 
 .md-chart-tooltip[data-visible="true"] {
