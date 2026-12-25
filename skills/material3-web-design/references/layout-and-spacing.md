@@ -112,9 +112,35 @@ Adjust density ONLY for information-heavy desktop tools (tables, IDEs, financial
 - **Target spacing:** Maintain at least **`8px`** clear gap between adjacent interactive hit targets so users never mis-click.
 
 ### 4.3 Desktop Foundation Rules (`m3.material.io/foundations/desktop`)
-Web apps on laptops and monitors MUST feel desktop-native — never like a stretched mobile app:
-1. **Cap single-pane widths:** If a screen only has 1 pane (settings, forms, reading), constrain max width (`max-width: 840px` for forms/settings, `60ch-65ch` for prose) and center it with generous margins — never stretch a text field across 1600px!
-2. **Use multi-pane efficiency:** At `>= 840px`, reveal List-Detail or Supporting Panes instead of forcing constant modal round-trips.
+Web apps on laptops and monitors MUST feel desktop-native — never like a stretched mobile app, and **never bunched to the left next to the navigation menu with dead empty space on the right**:
+
+1. **Navigation + Main Content Scaffold Geometry (CRITICAL — Anti-Left-Bunching Rule):**
+   - Per M3 Scaffold (`m3.material.io/foundations/layout/scaffold/panes`), **every layout MUST have at least one Flexible Pane (`minmax(0, 1fr)` / `flex: 1`)** that claims **100% of the remaining viewport width** beside the Navigation Rail (`80–96px` collapsed / `220–304px` expanded) or Standard Drawer.
+   - **NEVER** combine `position: fixed` sidebar with `main { margin-inline-start: var(--rail); max-width: ...; }`! Because `margin-inline-start` is fixed while `margin-inline-end` defaults to `0`, CSS pins `<main>` hard against the left sidebar and dumps all leftover monitor width onto the right edge as awkward empty space.
+   - Instead, ALWAYS build the desktop shell as a **2-column CSS Grid/Flex Scaffold** (`grid-template-columns: var(--rail) minmax(0, 1fr)`), and choose ONE of M3's two official body-width behaviors inside the flexible `<main>` region:
+     - **Option A — Multi-Pane / Dashboard / Feed / Data Workspace (Fluid Fill — Recommended):** Let `<main>` and its multi-column grid or 2–3 panes **fill 100% of the remaining flexible pane width** with symmetric `24px–32px` horizontal padding (no arbitrary `max-width` cutting off the right side on 1440px–2560px monitors). If an ultra-wide cap (`>= 1600px`) is explicitly desired, apply it to an **inner wrapper** with **`margin-inline: auto`** so extra space splits evenly on both sides of `<main>`, never solely on the right.
+     - **Option B — Single-Pane Reading / Settings / Forms (Cap AND Center):** Per `m3.material.io/foundations/desktop/layout`, cap single-pane forms/settings (`max-width: 840px`) or prose (`60ch–65ch`) **AND center the inner container horizontally (`margin-inline: auto`)** inside the full-width flexible `<main>` pane.
+
+   ```css
+   /* ✅ CORRECT M3 Desktop Scaffold (Zero left-bunching at any monitor width) */
+   .md-scaffold {
+     display: grid;
+     grid-template-columns: var(--md-nav-width) minmax(0, 1fr);
+     min-height: 100dvh;
+   }
+   .md-main {
+     min-width: 0; /* Flexible pane: always owns 100% of space beside nav */
+     padding: 24px 32px;
+   }
+   /* For dashboards/multi-pane: omit max-width to fill fluidly, OR center an inner cap */
+   .md-main-inner {
+     width: 100%;
+     margin-inline: auto; /* Symmetrical centering — NEVER left-pinned */
+     /* max-width: 840px;  <-- ONLY for single-pane forms/settings/articles */
+   }
+   ```
+
+2. **Use multi-pane efficiency:** At `>= 840px` (Expanded/Large/XL), reveal List-Detail, Supporting Pane, or responsive multi-column grids (`auto-fit` / 2–3 panes) to use horizontal real estate productively instead of leaving empty margins.
 3. **Precision pointer & hover states:** Every clickable row, button, card, and link MUST show a subtle `+8%` hover state layer (`cursor: pointer`) and crisp `:focus-visible` focus ring.
 4. **Desktop component adaptations:**
    - Add hover-revealed Previous/Next chevron arrows and an explicit "Show all" button on **Carousels** (don't rely on touch swipe alone).

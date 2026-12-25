@@ -76,6 +76,55 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
 }
 ```
 
+### Canonical Adaptive Scaffold (Nav Rail / Drawer + Balanced Main Content)
+
+Use a CSS Grid Scaffold so `<main>` always fills 100% of remaining space beside navigation (never pin a `max-width` `<main>` to the left with `margin-inline-start` leaving empty space on the right):
+
+```css
+.md-scaffold {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Compact (<600px): single pane + bottom nav */
+  min-height: 100dvh;
+  background: var(--md-sys-color-surface);
+}
+
+.md-main {
+  min-width: 0;
+  padding: var(--md-sys-measurement-space-200);
+  padding-block-end: 96px; /* Clearance for 80px bottom Navigation Bar */
+}
+
+/* Dashboard / multi-pane: fills 100% fluidly; single-pane forms/reading: add max-width: 840px */
+.md-main-inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) {
+  .md-scaffold {
+    grid-template-columns: 88px minmax(0, 1fr); /* Medium/Expanded: Collapsed Navigation Rail */
+  }
+  .md-nav-rail {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    background: var(--md-sys-color-surface-container-low);
+  }
+  .md-main {
+    padding: var(--md-sys-measurement-space-300);
+  }
+}
+
+@media (min-width: 1200px) {
+  .md-scaffold {
+    grid-template-columns: 256px minmax(0, 1fr); /* Large/XL: Expanded Rail / Standard Drawer */
+  }
+  .md-main {
+    padding: var(--md-sys-measurement-space-300) var(--md-sys-measurement-space-400);
+  }
+}
+```
+
 ---
 
 ## 2. Tailwind CSS (v4 `@theme` & v3 `tailwind.config.js`)
