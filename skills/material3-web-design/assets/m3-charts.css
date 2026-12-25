@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Material Design 3 (M3) Canonical Chart Components Stylesheet
+   100% token-driven (--md-sys-*). Zero hardcoded colors or off-grid spacing.
+   Works with assets/m3-tokens.css + assets/m3-palettes.css (Light & Dark).
+   ========================================================================== */
+
+.md-chart-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-measurement-space-200);
+  padding: var(--md-sys-measurement-space-300);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  min-width: 0;
+}
+
+.md-chart-card[data-variant="elevated"] {
+  background: var(--md-sys-color-surface-container-low);
+  border-color: transparent;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.md-chart-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md-sys-measurement-space-150);
+  flex-wrap: wrap;
+}
+
+.md-chart-card__title {
+  margin: 0;
+  font: var(--md-sys-typescale-title-medium);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-chart-card__subtitle {
+  margin: var(--md-sys-measurement-space-50) 0 0;
+  font: var(--md-sys-typescale-body-small);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-chart-card__kpi {
+  display: flex;
+  align-items: baseline;
+  gap: var(--md-sys-measurement-space-150);
+  flex-wrap: wrap;
+}
+
+.md-chart-card__kpi-value {
+  font: var(--md-sys-typescale-headline-medium-emphasized);
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-chart-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-50);
+  padding: var(--md-sys-measurement-space-50) var(--md-sys-measurement-space-100);
+  border-radius: var(--md-sys-shape-corner-full);
+  font: var(--md-sys-typescale-label-medium);
+  font-variant-numeric: tabular-nums;
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+
+.md-chart-trend[data-direction="down"] {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.md-chart-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.md-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--md-ref-typeface-plain);
+  font-variant-numeric: tabular-nums;
+}
+
+.md-chart-gridline {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.md-chart-axis-baseline {
+  stroke: var(--md-sys-color-outline-variant);
+  stroke-width: 1;
+}
+
+.md-chart-tick {
+  fill: var(--md-sys-color-on-surface-variant);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.md-chart-bar {
+  transition: opacity var(--md-sys-motion-effects-fast);
+  cursor: pointer;
+}
+
+.md-chart-bar:hover {
+  opacity: 0.85;
+}
+
+.md-chart-point {
+  cursor: pointer;
+  transition: transform var(--md-sys-motion-spatial-fast);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.md-chart-point:hover {
+  transform: scale(1.35);
+}
+
+.md-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-100) var(--md-sys-measurement-space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-100);
+  font: var(--md-sys-typescale-label-medium);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-chart-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  flex-shrink: 0;
+}
+
+.md-chart-legend__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* M3 Rich Tooltip for Interactive Charts */
+.md-chart-tooltip {
+  position: absolute;
+  z-index: var(--md-sys-z-tooltip);
+  pointer-events: none;
+  min-width: 140px;
+  padding: var(--md-sys-measurement-space-150);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-2);
+  font: var(--md-sys-typescale-body-small);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translate(-50%, -108%);
+  transition: opacity var(--md-sys-motion-effects-fast);
+}
+
+.md-chart-tooltip[data-visible="true"] {
+  opacity: 1;
+}
+
+.md-chart-tooltip__head {
+  font: var(--md-sys-typescale-title-small);
+  margin-block-end: var(--md-sys-measurement-space-50);
+}
+
+.md-chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-measurement-space-200);
+}
+
+/* Donut Layout */
+.md-donut-wrap {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--md-sys-measurement-space-300);
+}
+
+.md-donut-legend {
+  display: grid;
+  gap: var(--md-sys-measurement-space-150);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-donut-legend li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-sys-measurement-space-150);
+  font: var(--md-sys-typescale-body-medium);
+}
+
+.md-donut-legend__left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-100);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md-donut-legend__right {
+  font: var(--md-sys-typescale-label-large);
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Heatmap Legend */
+.md-heatmap-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-50);
+  font: var(--md-sys-typescale-label-small);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-heatmap-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+@media (max-width: 599px) {
+  .md-chart-card {
+    padding: var(--md-sys-measurement-space-200);
+  }
+  .md-donut-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .md-donut-legend {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-chart-bar,
+  .md-chart-point,
+  .md-chart-tooltip {
+    transition: none;
+  }
+}

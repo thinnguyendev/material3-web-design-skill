@@ -194,6 +194,42 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
   }
 }
 
+/* M3 Notification & Overlay Enter / Exit Keyframes */
+@keyframes md-snackbar-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes md-snackbar-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(12px); }
+}
+@keyframes md-dialog-enter {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes md-dialog-exit {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.96); }
+}
+.md-snackbar[data-state="open"] {
+  animation: md-snackbar-enter var(--md-sys-motion-spatial-fast) both;
+}
+.md-snackbar[data-state="closing"] {
+  animation: md-snackbar-exit var(--md-sys-motion-exit-accelerate) forwards;
+}
+.md-dialog[data-state="open"] {
+  animation: md-dialog-enter var(--md-sys-motion-spatial-fast) both;
+}
+.md-dialog[data-state="closing"] {
+  animation: md-dialog-exit 150ms var(--md-sys-motion-easing-emphasized-accelerate) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes md-snackbar-enter { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes md-snackbar-exit  { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes md-dialog-enter   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes md-dialog-exit    { from { opacity: 1; } to { opacity: 0; } }
+}
+
 .md-btn:disabled {
   background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
   color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);

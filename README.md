@@ -18,7 +18,15 @@ Two companion, framework-agnostic **Agent Skills** built for 100% parity with th
 #### 1. `material3-web-design` (Design & Build Skill)
 - **All 7 Styles + 10 Ready-to-Use Color Templates:** Color (HCT, 7 scheme variants, 50+ roles incl. Fixed/Dim/Bright, High Contrast, and WCAG-verified `success`/`warning`/`info` + **10 drop-in Light/Dark palettes** `baseline`, `ocean`, `emerald`, `teal`, `indigo`, `terracotta`, `amber`, `crimson`, `slate`, `monochrome` + complete Component × State color matrix & custom brand derivation algorithm), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, variable axes, Editorial Treatments, full Title hierarchy), Shape (10-step scale, button Round/Square morph matrix, optical nested roundness, 35 M3 Expressive shapes), Elevation (Levels 0–5), Icons (Material Symbols 4 axes, 24dp keylines & RTL), and Motion Physics (Standard & Expressive springs, 16 legacy durations, 4 transition patterns).
 - **All Foundations:** Adaptive Scaffold (Bars, Rails, Panes), 5 Breakpoints (`Compact` to `Extra-large`), 3 Canonical Layouts (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, Bidirectionality/RTL, 6 Interaction States & State Layers, WCAG AA/AAA Accessibility, Content Design / UX Writing, and M3 Expressive Usability.
-- **All 37 Official M3 Components:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar, Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — plus Web Data Tables.
+- **All 37 Official M3 Components + M3 Chart Components:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar (with Mobile/Desktop placement & enter/exit animations), Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — plus **Adaptive Data Tables**, **Inline Alert Boxes**, and **6 zero-dependency M3 Chart Web Components** (`<m3-area-chart>`, `<m3-bar-chart>`, `<m3-donut-chart>`, `<m3-combo-chart>`, `<m3-gauge-chart>`, `<m3-heatmap-chart>`) aligned with [Google Charts](https://developers.google.com/chart) & React `@mui/x-charts`.
+
+### M3 Chart Components Preview (`examples/m3-charts-showcase.html`)
+
+#### Light Mode (`data-palette="ocean"`)
+![Material Design 3 Charts Showcase — Light Mode (Ocean Palette)](./docs/images/m3-charts-light.png)
+
+#### Dark Mode (`data-palette="teal"` + M3 Snackbar)
+![Material Design 3 Charts Showcase — Dark Mode (Teal Palette)](./docs/images/m3-charts-dark.png)
 
 #### 2. `material3-web-qc` (UI Quality Control & Audit Skill)
 - **Layer 1 — Static Code Auditor (`scripts/qc_static_audit.py`):** Zero-dependency Python 3 CLI (`--json`, `--md`, `--min-score`, `--fail-on`) scoring UI code `0–100` across 8 weighted M3 pillars with `P0` / `P1` / `P2` severities (tokens, raw Tailwind colors, spacing, RTL logical properties, breakpoints, shape, elevation, typography, content UX, motion physics, a11y, glassmorphism).
@@ -31,15 +39,24 @@ Two companion, framework-agnostic **Agent Skills** built for 100% parity with th
 .
 ├── README.md
 ├── LICENSE
+├── docs/
+│   └── images/
+│       ├── m3-charts-light.png                               # Live rendered M3 Chart Showcase (Light / Ocean)
+│       └── m3-charts-dark.png                                # Live rendered M3 Chart Showcase (Dark / Teal + Snackbar)
+├── examples/
+│   └── m3-charts-showcase.html                               # Interactive M3 Chart & Notification Showcase
 └── skills/
     ├── material3-web-design/
     │   ├── SKILL.md                                          # Core design workflow & progressive-disclosure router
     │   ├── assets/
     │   │   ├── m3-tokens.css                                 # Complete Light/Dark/High-Contrast + Semantic Status + M3 Scrollbar CSS tokens
-    │   │   └── m3-palettes.css                               # 10 drop-in WCAG-verified Light/Dark M3 color templates (data-palette="...")
+    │   │   ├── m3-palettes.css                               # 10 drop-in WCAG-verified Light/Dark M3 color templates (data-palette="...")
+    │   │   ├── m3-charts.css                                 # Token-driven M3 Chart Card, Gridline, Legend & Rich Tooltip styles
+    │   │   └── m3-charts.js                                  # 6 zero-dependency M3 SVG Chart Web Components (Area, Bar, Donut, Combo, Gauge, Heatmap)
     │   ├── references/
     │   │   ├── tokens-and-theming.md                         # Design tokens, HCT color (40+ roles), elevation, Material Symbols 24dp keylines
     │   │   ├── color-palettes-and-craft.md                   # 10-palette selector, 80-15-5 budget, Component x State color matrix, custom brand HCT rules
+    │   │   ├── charts-and-data-viz.md                        # Google Charts selection matrix, M3 Chart Card anatomy, Google Charts & MUI3 adapters
     │   │   ├── typography-and-shape.md                       # 30 type styles, editorial treatments, 10-step & 35 Expressive shapes
     │   │   ├── layout-and-spacing.md                         # Official spacing tokens, 5 breakpoints, scaffold, canonical layouts, desktop, RTL
     │   │   ├── motion-and-animation.md                       # Spring physics, web CSS curves, 16 durations, 4 transition patterns
@@ -123,7 +140,13 @@ Bộ đôi **Agent Skill** đa nền tảng, bám sát **100% đặc tả chính
 #### 1. `material3-web-design` (Skill Thiết kế & Xây dựng UI)
 - **Đầy đủ 7 nhóm Styles + 10 Template màu sẵn dùng:** Color (HCT, 7 biến thể scheme, 50+ roles gồm Fixed/Dim/Bright, High Contrast, `success`/`warning`/`info` + **10 bộ màu Light/Dark đạt chuẩn WCAG AA** `baseline`, `ocean`, `emerald`, `teal`, `indigo`, `terracotta`, `amber`, `crimson`, `slate`, `monochrome` + ma trận màu đầy đủ theo trạng thái `Idle/Hover/Focus/Pressed/Active/Disabled/Error` & thuật toán dẫn xuất từ màu thương hiệu người dùng tự chọn), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, Editorial Treatments, bảng phân cấp Title), Shape (thang 10 bậc, ma trận morph Button Round/Square, bo góc quang học, 35 hình khối Expressive), Elevation (Level 0–5), Icons (Material Symbols 4 trục, keyline 24dp & RTL), Motion Physics (lò xo Standard & Expressive, 16 thời lượng, 4 mẫu chuyển cảnh).
 - **Đầy đủ Foundations:** Scaffold thích ứng (Bars, Rails, Panes), 5 Breakpoints (`Compact` đến `Extra-large`), 3 bố cục chuẩn (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, RTL/thuộc tính logic CSS, 6 trạng thái tương tác & State Layers, WCAG AA/AAA, UX Writing / Content Design và kỷ luật M3 Expressive.
-- **Đủ 37 Component chính thức của M3:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar, Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — kèm Web Data Tables.
+- **Đủ 37 Component chính thức của M3 + Bộ Biểu đồ chuẩn M3:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar (đủ quy tắc vị trí Mobile/Desktop & animation vào/ra), Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — kèm **Adaptive Data Tables**, **Inline Alert Boxes** và **6 Component Biểu đồ M3 Web Components** (`<m3-area-chart>`, `<m3-bar-chart>`, `<m3-donut-chart>`, `<m3-combo-chart>`, `<m3-gauge-chart>`, `<m3-heatmap-chart>`) theo [Google Charts](https://developers.google.com/chart?hl=vi) & React `@mui/x-charts`.
+
+### Ảnh chụp mẫu Biểu đồ chuẩn Material Design 3 (`examples/m3-charts-showcase.html`)
+
+| Light Mode (`data-palette="ocean"`) | Dark Mode (`data-palette="teal"` + Snackbar) |
+| :---: | :---: |
+| ![M3 Charts Light](./docs/images/m3-charts-light.png) | ![M3 Charts Dark](./docs/images/m3-charts-dark.png) |
 
 #### 2. `material3-web-qc` (Skill QC / Kiểm thử Giao diện theo chuẩn M3)
 - **Lớp 1 — Quét mã nguồn tĩnh (`scripts/qc_static_audit.py`):** CLI Python 3 thuần (`--json`, `--md`, `--min-score`, `--fail-on`) chấm điểm `0–100` theo 8 trụ cột M3 và phân mức `P0` / `P1` / `P2` (màu hardcode, class Tailwind thô, spacing lệch thang, RTL, breakpoint, bo góc, elevation, chữ IN HOA M2, copy nút mơ hồ, motion, a11y, glassmorphism).

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light" data-palette="ocean" data-contrast="standard" data-m3-motion="standard" data-m3-density="0">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Material Design 3 — Chart Components & Notification Showcase</title>
+  <link rel="stylesheet" href="../skills/material3-web-design/assets/m3-tokens.css" />
+  <link rel="stylesheet" href="../skills/material3-web-design/assets/m3-palettes.css" />
+  <link rel="stylesheet" href="../skills/material3-web-design/assets/m3-charts.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font: var(--md-sys-typescale-body-medium);
+    }
+    .showcase-shell {
+      max-width: 1360px;
+      margin-inline: auto;
+      padding: var(--md-sys-measurement-space-400) var(--md-sys-measurement-space-400) 96px;
+      display: grid;
+      gap: var(--md-sys-measurement-space-300);
+    }
+    .showcase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--md-sys-measurement-space-200);
+      flex-wrap: wrap;
+    }
+    .showcase-title {
+      margin: 0;
+      font: var(--md-sys-typescale-headline-medium-emphasized);
+    }
+    .showcase-sub {
+      margin: var(--md-sys-measurement-space-50) 0 0;
+      font: var(--md-sys-typescale-body-medium);
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .showcase-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--md-sys-measurement-space-100);
+      flex-wrap: wrap;
+    }
+    .md-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding-inline: var(--md-sys-measurement-space-200);
+      border-radius: var(--md-sys-shape-corner-small);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font: var(--md-sys-typescale-label-large);
+      cursor: pointer;
+    }
+    .md-chip[aria-pressed="true"] {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--md-sys-measurement-space-300);
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .md-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--md-sys-measurement-space-150);
+      padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
+      border-radius: var(--md-sys-shape-corner-medium);
+      background: var(--md-sys-color-info-container);
+      color: var(--md-sys-color-on-info-container);
+      font: var(--md-sys-typescale-body-medium);
+    }
+    .md-alert strong {
+      font: var(--md-sys-typescale-title-small);
+      margin-inline-end: var(--md-sys-measurement-space-100);
+    }
+    .md-snackbar-demo[hidden] {
+      display: none;
+    }
+    .md-snackbar-demo {
+      position: fixed;
+      inset-block-end: var(--md-sys-measurement-space-300);
+      inset-inline-start: var(--md-sys-measurement-space-300);
+      z-index: var(--md-sys-z-snackbar);
+      display: flex;
+      align-items: center;
+      gap: var(--md-sys-measurement-space-200);
+      min-height: 48px;
+      padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
+      border-radius: var(--md-sys-shape-corner-extra-small);
+      background: var(--md-sys-color-inverse-surface);
+      color: var(--md-sys-color-inverse-on-surface);
+      box-shadow: var(--md-sys-elevation-3);
+      font: var(--md-sys-typescale-body-medium);
+    }
+    .md-snackbar-demo__act {
+      color: var(--md-sys-color-inverse-primary);
+      font: var(--md-sys-typescale-label-large);
+    }
+    @media (max-width: 1024px) {
+      .span-7, .span-5, .span-6, .span-4, .span-8 { grid-column: span 12; }
+    }
+  </style>
+</head>
+<body>
+  <main class="showcase-shell">
+    <header class="showcase-header">
+      <div>
+        <h1 class="showcase-title">Material Design 3 — Charts &amp; Data Visualization</h1>
+        <p class="showcase-sub">Token-driven M3 Web Components aligned with Google Charts &amp; MUI3 · Light / Dark + 10 Palettes</p>
+      </div>
+      <div class="showcase-controls" role="group" aria-label="Theme and palette preview">
+        <button class="md-chip" type="button" data-set-palette="ocean" aria-pressed="true">Ocean</button>
+        <button class="md-chip" type="button" data-set-palette="emerald" aria-pressed="false">Emerald</button>
+        <button class="md-chip" type="button" data-set-palette="indigo" aria-pressed="false">Indigo</button>
+        <button class="md-chip" type="button" data-set-palette="terracotta" aria-pressed="false">Terracotta</button>
+        <button class="md-chip" type="button" id="toggle-theme" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+
+    <div class="md-alert" role="status">
+      <div><strong>Live M3 tokens active:</strong> All 6 chart components automatically inherit Light/Dark surface containers, semantic series roles, and tabular numerals.</div>
+    </div>
+
+    <section class="charts-grid" aria-label="Material Design 3 chart gallery">
+      <!-- 1. Area / Spline Trend Chart -->
+      <article class="md-chart-card span-7">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Monthly recurring revenue</h2>
+            <p class="md-chart-card__subtitle">Area &amp; Spline Chart · Current year vs. prior year</p>
+          </div>
+          <div class="md-chart-card__kpi">
+            <span class="md-chart-card__kpi-value">$148.4k</span>
+            <span class="md-chart-trend" data-direction="up">+18.6%</span>
+          </div>
+        </div>
+        <m3-area-chart
+          unit="$"
+          aria-label="Monthly recurring revenue grew 18.6 percent from $82k in Jan to $148.4k in Aug"
+          labels='["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"]'
+          series='[{"name":"2026 MRR","data":[82000,91000,98500,109000,121000,132000,141000,148400]},{"name":"2025 MRR","data":[64000,69000,72000,79000,86000,94000,101000,108000]}]'
+        ></m3-area-chart>
+      </article>
+
+      <!-- 2. Donut Composition Chart -->
+      <article class="md-chart-card span-5">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Acquisition channels</h2>
+            <p class="md-chart-card__subtitle">Donut Chart · Share of qualified signups (max 5 slices)</p>
+          </div>
+        </div>
+        <m3-donut-chart
+          center-value="24.8k"
+          center-label="Signups"
+          aria-label="Organic search accounts for 42 percent of 24.8k signups, followed by Direct at 26 percent"
+          items='[{"label":"Organic search","value":10416},{"label":"Direct & brand","value":6448},{"label":"Partner referral","value":4464},{"label":"Paid social","value":2232},{"label":"Other","value":1240}]'
+        ></m3-donut-chart>
+      </article>
+
+      <!-- 3. Grouped Column Chart -->
+      <article class="md-chart-card span-6">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Quarterly regional sales</h2>
+            <p class="md-chart-card__subtitle">Grouped Column Chart · Rounded top caps &amp; zero baseline</p>
+          </div>
+          <div class="md-chart-card__kpi">
+            <span class="md-chart-card__kpi-value">$612k</span>
+            <span class="md-chart-trend" data-direction="up">+11.2%</span>
+          </div>
+        </div>
+        <m3-bar-chart
+          unit="$"
+          aria-label="Quarterly regional sales comparing APAC, EMEA, and Americas across Q1 to Q4"
+          labels='["Q1","Q2","Q3","Q4"]'
+          series='[{"name":"APAC","data":[118000,136000,152000,174000]},{"name":"EMEA","data":[92000,104000,115000,128000]},{"name":"Americas","data":[140000,149000,164000,188000]}]'
+        ></m3-bar-chart>
+      </article>
+
+      <!-- 4. Combo Chart (Columns + Trend Line) -->
+      <article class="md-chart-card span-6">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Orders &amp; checkout conversion</h2>
+            <p class="md-chart-card__subtitle">Combo Chart · Dual-axis volume bars with conversion line</p>
+          </div>
+          <div class="md-chart-card__kpi">
+            <span class="md-chart-card__kpi-value">4.8%</span>
+            <span class="md-chart-trend" data-direction="up">+0.7 pts</span>
+          </div>
+        </div>
+        <m3-combo-chart
+          bar-unit=""
+          line-unit="%"
+          aria-label="Weekly order volume climbed while checkout conversion reached 4.8 percent"
+          labels='["W1","W2","W3","W4","W5","W6"]'
+          bars='{"name":"Orders","data":[1420,1680,1590,1940,2120,2380]}'
+          line='{"name":"Conversion","data":[3.4,3.8,3.6,4.2,4.5,4.8]}'
+        ></m3-combo-chart>
+      </article>
+
+      <!-- 5. Radial Gauge Chart -->
+      <article class="md-chart-card span-4">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Core web vitals SLA</h2>
+            <p class="md-chart-card__subtitle">Radial Gauge · Semantic threshold arc</p>
+          </div>
+        </div>
+        <m3-gauge-chart
+          value="94"
+          max="100"
+          unit="%"
+          tone="success"
+          caption="94% pages pass CWV"
+          aria-label="94 percent of pages pass Core Web Vitals SLA target"
+        ></m3-gauge-chart>
+      </article>
+
+      <!-- 6. Horizontal Ranking Bar Chart -->
+      <article class="md-chart-card span-4">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Top product categories</h2>
+            <p class="md-chart-card__subtitle">Horizontal Bar · Mobile-friendly long labels</p>
+          </div>
+        </div>
+        <m3-bar-chart
+          orientation="horizontal"
+          unit="k"
+          aria-label="Top product categories led by Analytics Suite at 48k active seats"
+          labels='["Analytics Suite","Cloud Storage","API Gateway","Auth & SSO","Design Tokens"]'
+          series='[{"name":"Active seats","data":[48,39,31,26,19]}]'
+        ></m3-bar-chart>
+      </article>
+
+      <!-- 7. Activity Heatmap -->
+      <article class="md-chart-card span-4">
+        <div class="md-chart-card__header">
+          <div>
+            <h2 class="md-chart-card__title">Deployment cadence</h2>
+            <p class="md-chart-card__subtitle">Calendar Heatmap · 5-step M3 primary ramp</p>
+          </div>
+        </div>
+        <m3-heatmap-chart
+          aria-label="Weekly deployment cadence heatmap peaking Tuesday through Thursday"
+          rows='["Mon","Tue","Wed","Thu","Fri"]'
+          cols='["09h","11h","13h","15h","17h","19h","21h"]'
+          matrix='[[1,2,3,2,1,0,0],[2,4,3,4,2,1,0],[1,3,4,4,3,1,0],[2,3,4,3,2,2,1],[1,2,2,1,1,0,0]]'
+        ></m3-heatmap-chart>
+      </article>
+    </section>
+  </main>
+
+  <div class="md-snackbar-demo" role="status" aria-live="polite" id="demo-snackbar" hidden>
+    <span>Theme updated to Dark mode (Teal palette)</span>
+    <span class="md-snackbar-demo__act">Undo</span>
+  </div>
+
+  <script src="../skills/material3-web-design/assets/m3-charts.js"></script>
+  <script>
+    const html = document.documentElement;
+    const params = new URLSearchParams(location.search);
+    if (params.get("theme")) html.dataset.theme = params.get("theme");
+    if (params.get("palette")) html.dataset.palette = params.get("palette");
+    if (params.get("snackbar") === "1") document.getElementById("demo-snackbar").hidden = false;
+
+    document.querySelectorAll("[data-set-palette]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.setPalette === html.dataset.palette));
+      btn.addEventListener("click", () => {
+        html.dataset.palette = btn.dataset.setPalette;
+        document.querySelectorAll("[data-set-palette]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+
+    const toggleBtn = document.getElementById("toggle-theme");
+    toggleBtn.setAttribute("aria-pressed", String(html.dataset.theme === "dark"));
+    toggleBtn.addEventListener("click", () => {
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      toggleBtn.setAttribute("aria-pressed", String(next === "dark"));
+    });
+  </script>
+</body>
+</html>

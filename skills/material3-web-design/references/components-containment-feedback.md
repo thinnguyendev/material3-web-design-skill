@@ -157,6 +157,17 @@ Anchored to the inline-end edge for **Medium+ (`>=600px`)** screens (replaces Bo
   - **Warning / Success:** Harmonized 4-role custom tokens (`--md-sys-color-warning-container` / `--md-sys-color-on-warning-container`, `--md-sys-color-success-container` / `--md-sys-color-on-success-container`) + `warning` / `check_circle` icon.
 - **Typography & Actions:** Optional `Title Small` (`14px/20px`) concise heading + `Body Medium` (`14px/20px`) front-loaded message + max 1–2 `Text`/`Outlined` action buttons (`8px` gap) + optional `48x48px` dismiss `close` icon button.
 
+### Mobile vs. Desktop Placement, Layout & Enter/Exit Animations for All Notifications
+
+| Notification Type | Compact Mobile (`<600px`) Placement | Desktop (`>=600px` / `>=1200px`) Placement | Queueing & Limits | Enter Animation | Exit Animation |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Snackbar (Toast)** | Full width (`inset-inline: 16px`), bottom **`16px` above Bottom Nav Bar** (`calc(80px + 16px + env(safe-area-inset-bottom))`), shifts above FAB if present | Bottom-start (`inset-inline-start: calc(var(--rail) + 24px); inset-block-end: 24px`) OR bottom-center (`max-width: 560px`) — never blocks top-right user menu or trailing FAB | Strictly **1 active** (FIFO queue: `150ms` exit -> `50ms` gap -> enter next) | `translateY(16px) scale(0.96)` -> `none` + `opacity 0->1` (`--md-sys-motion-spatial-fast` 350ms + `--md-sys-motion-effects-fast` 150ms) | `translateY(0) -> translateY(12px)` + `opacity 1->0` (`--md-sys-motion-exit-accelerate` 200ms) |
+| **Inline Alert / Banner** | Full width inside affected pane/form (`16px` top/bottom margin); actions wrap cleanly below text | Top of affected pane/form (`100%` of pane width, `16px` margin below header) or full-bleed top system banner | Max **1** top system banner; max **2** inline alerts per form | `translateY(-8px) -> 0` + `opacity 0->1` (`--md-sys-motion-spatial-fast` + `effects-fast`) | `opacity 1->0` + collapse height (`150ms` `--md-sys-motion-exit-accelerate`) |
+| **Notification Center (Bell)** | Modal Bottom Sheet (`28px 28px 0 0` top corners, `max-height: 85dvh`) or Full-Screen view | Anchored Popover Menu below bell icon (`width: 360px`, `max-height: 480px`, `16px` radius, Level 2, `overscroll-behavior: contain`) | Grouped by date (`Today` / `Earlier`), `8px` `primary` unread dot, `"Mark all read"` action | Sheet: `translateY(100%) -> 0` (`spatial-default` 500ms); Popover: `scale(0.92) -> 1` from `top end` (`250ms` + `150ms` fade) | Sheet: `translateY(100%)` (`200ms` accelerate); Popover: `opacity 1->0` + `scale(0.96)` (`150ms`) |
+| **Alert / Confirm Dialog** | Centered modal (`calc(100vw - 48px)`, `28px` radius) or Full-Screen Dialog (`0px`) for complex forms | Centered modal (`min 280px`, `max 560px`, `28px` radius, Level 3 + `scrim`) | Strictly **1 modal** at a time (never stack dialogs) | `scale(0.92) -> 1` (`spatial-fast` 350ms) + `opacity 0->1` (`150ms`); scrim fade `200ms` | `scale(1) -> 0.96` + `opacity 1->0` (`150ms` accelerate); scrim fade `150ms` |
+
+*Reduced Motion Rule:* Under `@media (prefers-reduced-motion: reduce)`, disable ALL `translate` and `scale` transforms on notifications/dialogs and retain only a crisp `150ms` opacity fade!
+
 ---
 
 ## 37. Tooltips (Plain & Rich)
