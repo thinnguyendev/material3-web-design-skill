@@ -98,17 +98,33 @@ Toggles a single binary setting ON/OFF immediately (no Save button required).
 
 ---
 
-## 23. Text Fields (Filled & Outlined)
-Standard text, number, email, password, and multiline `<textarea>` entry.
-- **Exact Dimensions:**
-  - Minimum container height: **`56px`** (`48px` in `-1` desktop density).
-  - Horizontal padding: **`16px`** (or **`12px`** on any edge with a `24px` leading/trailing icon; `16px` gap between icon and text).
-  - Input text: `Body Large` (`16px`), `on-surface`. Caret color: `primary` (`error` in error state).
-  - Floating label: Rests at `Body Large` (`16px`) when empty; floats smoothly to `Body Small` (`12px`) via `--md-sys-motion-spatial-fast` when focused/populated. **NEVER truncate or wrap labels.**
-  - Supporting / Error text & Character counter: `Body Small` (`12px`), `4px` below container, `16px` inline inset (`on-surface-variant`, or `error` + trailing `error` icon on validation failure).
-  - Prefix / Suffix: `Body Large` (`16px`, `on-surface-variant`, `2px` gap from value — e.g., `$` or `kg`).
-- **Outlined Variant:** `4px` (`extra-small`) all corners, transparent fill, `1px solid outline` at rest -> `1px solid on-surface` on hover -> **`2px solid primary`** on focus -> `2px solid error` on error. Floating label notches cleanly into the top border.
-- **Filled Variant:** `4px 4px 0 0` (`extra-small-top`) corners, `surface-container-highest` fill, `1px` bottom active indicator (`on-surface-variant` -> `2px primary` on focus -> `2px error` on error).
+## 23. Text Fields, Select Dropdowns & Form Inputs (`m3.material.io/components/text-fields`)
+Standard text, number, email, password, search, exposed dropdown select, and multiline `<textarea>` entry.
+
+### 23.1 Choosing Filled vs. Outlined (Never Mix in the Same Form!)
+- **Filled Text Fields:** Higher visual emphasis (`surface-container-highest` fill, `4px 4px 0 0` top corners, `1px` bottom indicator -> `2px primary` focus -> `2px error`). Best for **short forms, dialogs, and quick standalone entry**.
+- **Outlined Text Fields:** Lighter visual weight (transparent fill, `4px` all corners, `1px solid outline` rest -> `1px on-surface` hover -> `2px primary` focus -> `2px error`, floating label notches into top border). Best for **long, multi-field forms (settings, registration, checkout)**.
+- **Strict Consistency Rule:** Pick **ONE** variant (Filled OR Outlined) across a form/screen — never mix Filled and Outlined fields side-by-side.
+
+### 23.2 Complete 10-Part Anatomy & Exact Dimensions
+1. **Container:** Minimum height **`56px`** (`48px` in `-1` desktop density); `16px` inline padding (`12px` on any side with a `24px` icon).
+2. **Floating Label:** Rests at `Body Large` (`16px`) when empty; floats smoothly to `Body Small` (`12px`) via `--md-sys-motion-spatial-fast` when focused/populated. **NEVER truncate or wrap labels; NEVER use `placeholder` alone as a replacement for a real `<label>`!**
+3. **Input Text & Caret:** `Body Large` (`16px/24px`, `on-surface`, `>= 4.5:1` contrast); caret `primary` (`error` on error).
+4. **Leading Icon (Optional):** `24px` (`on-surface-variant`, `>= 3:1` contrast), `12px` inline-start inset, `16px` gap to text.
+5. **Trailing Icon (Optional):** `24px` (`48x48px` interactive hit target if clickable — e.g., password visibility toggle, clear `close`, `arrow_drop_down` for Select, or `error` icon in error state).
+6. **Prefix & Suffix (Optional):** `Body Large` (`16px`, `on-surface-variant`, `2px` gap from value — e.g., `$`, `https://`, `kg`, `.com`).
+7. **Supporting / Helper Text:** `Body Small` (`12px/16px`, `on-surface-variant`), `4px` below container, `16px` inline inset.
+8. **Error Text:** Replaces supporting text in `--md-sys-color-error` (paired with trailing `error` icon and `2px solid error` outline/indicator). Must state **(1) what went wrong + (2) how to fix it** concisely.
+9. **Character Counter (Optional):** `Body Small` (`12px`, `tabular-nums`, `on-surface-variant` / `error` when exceeded), bottom-end aligned `4px` below container (`16px` inline-end inset, e.g., `42/60`).
+10. **Active Indicator / Outline Stroke:** `1px` rest -> `2px` focus/error (never shrink border contrast below `3:1`).
+
+### 23.3 Exposed Dropdown Menu (Select), Multiline, Read-Only vs. Disabled & Form Layout
+- **Exposed Dropdown Menu (Select / Autocomplete):** Styled identically to a Filled/Outlined Text Field with a trailing `arrow_drop_down` icon (`rotate(180deg)` when expanded) opening an anchored M3 Menu (`min-width: 100%` of trigger, `overscroll-behavior: contain`, **never locks root scroll**).
+- **Multiline `<textarea>`:** Same Filled/Outlined shell, `min-height: 88px–120px`, `16px` top/bottom padding, vertical resize (`resize: vertical`) or auto-grow with `max-height`.
+- **Read-Only vs. Disabled:**
+  - **Read-only (`readonly`):** Full `on-surface` contrast, focusable & copyable, no edit caret.
+  - **Disabled (`disabled`):** `12%` `on-surface` container/border, `38%` `on-surface` text/label. Avoid silently disabling form Submit buttons without telling users which fields are incomplete — prefer clear inline validation on submit.
+- **Form Layout & Accessibility:** `16px` vertical gap between stacked fields (`24px` between logical sections), cap desktop single-column form width to `560px–840px` centered (`margin-inline: auto`). Always link `<label for>`, `aria-invalid="true"`, and `aria-describedby` (pointing to supporting/error text ID); keep tab order sequential (leading icon button -> input -> trailing icon button).
 
 ---
 

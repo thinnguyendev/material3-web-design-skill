@@ -22,8 +22,10 @@ Load ONLY the reference files relevant to the current task — every section of 
 
 | Domain on `m3.material.io` | Reference File to Load | Covers |
 | :--- | :--- | :--- |
-| **Starter Tokens Stylesheet** | `assets/m3-tokens.css` | Light/Dark + High Contrast + 40+ Color Roles (incl. Fixed/Dim/Bright), Official Spacing (`space0`–`space1000`), 10-Step Shape, Elevation 0–5, 30 Type Styles, Standard/Expressive Motion, Legacy Durations, Material Symbols, Reduced Motion |
+| **Starter Tokens Stylesheet** | `assets/m3-tokens.css` | Light/Dark + High Contrast + 50+ Color Roles (incl. Fixed/Dim/Bright & Success/Warning/Info), Official Spacing (`space0`–`space1000`), 10-Step Shape, Elevation 0–5, 30 Type Styles, Standard/Expressive Motion, Legacy Durations, Material Symbols, M3 Scrollbars, Reduced Motion |
+| **10 Ready-to-Use Palette Templates** | `assets/m3-palettes.css` | Drop-in WCAG-verified Light/Dark M3 themes (`baseline`, `ocean`, `emerald`, `teal`, `indigo`, `terracotta`, `amber`, `crimson`, `slate`, `monochrome`) activated via `<html data-palette="...">` |
 | **Design Tokens, Color, Elevation, Icons** | `references/tokens-and-theming.md` | 3-tier tokens (`ref`/`sys`/`comp`), HCT tonal palettes, 7 Scheme Variants (`Tonal Spot` to `Monochrome`), 40+ Color Roles, Contrast tiers, Elevation 0–5 matrix, Material Symbols (`FILL`/`wght`/`GRAD`/`opsz`, RTL) |
+| **Color Craft, Palettes & State Matrix** | `references/color-palettes-and-craft.md` | 10-palette domain selector, 80–15–5 color budget, Light/Dark background layering, complete **Component × State (`Idle/Hover/Focus/Pressed/Active/Disabled/Error`) color matrix**, custom user-chosen brand color HCT derivation algorithm, and accessible chart colors |
 | **Typography & Shape** | `references/typography-and-shape.md` | 15 Baseline + 15 Emphasized type styles, variable font axes, Editorial Treatments, 200% text resizing & truncation, 10-step corner scale, Asymmetric corners, Optical roundness (`outer - padding`), 35 Expressive shapes & morphing |
 | **Spacing, Layout, Desktop & RTL** | `references/layout-and-spacing.md` | Official `md.sys.measurement.space*` (`space100 = 8px` 1x base), proximity math, 5 Breakpoints & swap matrix, Scaffold (Bars/Rails/Panes), 3 Canonical Layouts (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, Bidirectionality/RTL logical properties |
 | **Motion Physics & Transitions** | `references/motion-and-animation.md` | Spring physics (`stiffness`/`dampingRatio`) for Standard & Expressive Spatial/Effects, Web CSS cubic-bezier fallbacks, all 16 Legacy Durations & 6 Easings, 4 Transition Patterns (Container Transform, Shared Axis, Fade Through, Fade), choreography & `prefers-reduced-motion` |
@@ -37,11 +39,12 @@ Load ONLY the reference files relevant to the current task — every section of 
 
 ## Core Execution Workflow
 
-### Step 1: Establish Tokens, Color Roles & Icons
-1. Copy or import `assets/m3-tokens.css` and adapt the stack using `references/web-stack-adapters.md`.
-2. Pair every container color with its exact `on-*` counterpart (`primary-container` + `on-primary-container`). Use Fixed roles (`*-fixed`) only when tonal lightness must remain identical in Light and Dark themes.
-3. Build depth via the 5 `surface-container-*` tiers rather than stacking shadows or legacy M2 surface tint overlays.
-4. Use ONE Material Symbols style (Outlined, Rounded, or Sharp) with matched `opsz`, `FILL: 0 -> 1` on active states, and `GRAD: -25` in Dark mode.
+### Step 1: Establish Tokens, Color Palette, State Colors & Icons
+1. Copy or import `assets/m3-tokens.css` (and `assets/m3-palettes.css` to activate one of the 10 WCAG-verified templates via `data-palette="ocean|emerald|teal|indigo|terracotta|amber|crimson|slate|monochrome"`), then adapt the stack using `references/web-stack-adapters.md`.
+2. Load `references/color-palettes-and-craft.md` whenever choosing a palette, deriving a user-specified brand color (never paste raw bright yellow/lime hexes into `primary` without HCT tone-40/tone-80 adaptation!), or wiring exact component `Idle / Hover / Focus / Pressed / Active / Disabled / Error` colors.
+3. Pair every container color with its exact `on-*` counterpart (`primary-container` + `on-primary-container`, `success-container` + `on-success-container`). Use Fixed roles (`*-fixed`) only when tonal lightness must remain identical in Light and Dark themes.
+4. Build depth via the 5 `surface-container-*` tiers rather than stacking shadows or legacy M2 surface tint overlays, enforcing the 80–15–5 neutral-to-accent proportion rule.
+5. Use ONE Material Symbols style (Outlined, Rounded, or Sharp) with matched `opsz`, `FILL: 0 -> 1` on active states, and `GRAD: -25` in Dark mode.
 
 ### Step 2: Architect Scaffold, Breakpoints, Spacing & Desktop/RTL Ergonomics
 1. Build with the M3 **Scaffold** (Bars, Rails, Panes) across all 5 breakpoints: **Compact** (`<600px`, 16px margin), **Medium** (`600–839px`, 24px margin), **Expanded** (`840–1199px`), **Large** (`1200–1599px`), **Extra-large** (`>=1600px`). Separate panes by `24px`.

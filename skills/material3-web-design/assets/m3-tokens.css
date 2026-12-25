@@ -43,6 +43,22 @@
   --md-sys-color-error-container: #f9dedc;
   --md-sys-color-on-error-container: #8c1d18;
 
+  /* Extended Semantic Status Roles (WCAG AA Verified — Light) */
+  --md-sys-color-success: #126c38;
+  --md-sys-color-on-success: #ffffff;
+  --md-sys-color-success-container: #bbeed1;
+  --md-sys-color-on-success-container: #072c17;
+
+  --md-sys-color-warning: #84530b;
+  --md-sys-color-on-warning: #ffffff;
+  --md-sys-color-warning-container: #f7dfbd;
+  --md-sys-color-on-warning-container: #352204;
+
+  --md-sys-color-info: #145db2;
+  --md-sys-color-on-info: #ffffff;
+  --md-sys-color-info-container: #d3e5f9;
+  --md-sys-color-on-info-container: #082649;
+
   /* Fixed Accent Roles (Consistent tones across Light & Dark themes) */
   --md-sys-color-primary-fixed: #eaddff;
   --md-sys-color-primary-fixed-dim: #d0bcff;
@@ -288,6 +304,22 @@
   --md-sys-color-on-error: #601410;
   --md-sys-color-error-container: #8c1d18;
   --md-sys-color-on-error-container: #f9dedc;
+
+  /* Extended Semantic Status Roles (WCAG AA Verified — Dark) */
+  --md-sys-color-success: #61de95;
+  --md-sys-color-on-success: #08341a;
+  --md-sys-color-success-container: #10512b;
+  --md-sys-color-on-success-container: #c9f1da;
+
+  --md-sys-color-warning: #f0bf75;
+  --md-sys-color-on-warning: #3e2805;
+  --md-sys-color-warning-container: #62400c;
+  --md-sys-color-on-warning-container: #f8e6cb;
+
+  --md-sys-color-info: #a5caf4;
+  --md-sys-color-on-info: #092d55;
+  --md-sys-color-info-container: #134782;
+  --md-sys-color-on-info-container: #dce9f9;
 
   --md-sys-color-surface: #141218;
   --md-sys-color-surface-dim: #141218;

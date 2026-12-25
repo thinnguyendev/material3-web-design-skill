@@ -96,10 +96,14 @@ Authentic Material UIs read as clearly as they look. Follow M3's official conten
   - Avoid exclamation marks in functional UI errors/confirmations.
 - **Scannable hierarchy:** Put the primary takeaway or user benefit in the first 2-4 words of headings and list rows.
 
-### 4.2 Error Messages, Empty States & Notifications
+### 4.2 Error Messages, Empty States & Notifications (`foundations/content-design/notifications`)
 - **Validation & Error copy:** Always state **(1) what went wrong** + **(2) how to fix it** concisely in polite, blame-free language (e.g., `"Enter a valid email address, like name@example.com"` — never `"Invalid input!"`).
 - **Empty states:** Include a clean icon/illustration (optional), concise explanation of what belongs here, and 1 clear primary action (`Filled` or `Tonal` button) to get started.
-- **Notifications & Snackbars:** Keep snackbars to 1-2 short lines (`<= 80` chars) with at most 1 short action (`"Undo"`, `"Retry"`).
+- **Notifications & Snackbars (Official M3 Content Rules):**
+  - **Front-load critical info:** Place the primary subject/outcome in the first 3–5 words so mobile truncation or quick scanning never hides the point.
+  - **Avoid redundant role words:** Never say `"Click the Save button"` or `"Search button"` — screen readers announce roles automatically; just write `"Save"` / `"Search"`.
+  - **Keep snackbars concise:** 1–2 short lines (`<= 80` chars) with at most 1 short action (`"Undo"`, `"Retry"`); actionable snackbars must NOT auto-dismiss.
+  - **Prevent notification fatigue:** Group repetitive updates, match interruptiveness to urgency (Snackbar -> Inline Alert Box -> Alert Dialog), and never stack multiple snackbars.
 
 ### 4.3 Alt Text & Global Localization
 - **Alt Text rules:**

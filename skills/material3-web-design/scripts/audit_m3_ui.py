@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 TARGET_EXTS = {".css", ".scss", ".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}
-TOKEN_FILE_HINTS = ("m3-tokens.css", "tokens.css", "theme.css")
+TOKEN_FILE_HINTS = ("m3-tokens.css", "m3-palettes.css", "tokens.css", "palettes.css", "theme.css")
 
 # Official M3 spacing scale values in px (including nested 2/4/6/10/12 and 8px multiples)
 VALID_M3_SMALL_SPACES = {0, 1, 2, 4, 6, 8, 10, 12}

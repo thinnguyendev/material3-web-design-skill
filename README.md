@@ -16,7 +16,7 @@ Two companion, framework-agnostic **Agent Skills** built for 100% parity with th
 ### Included Skills
 
 #### 1. `material3-web-design` (Design & Build Skill)
-- **All 7 Styles:** Color (HCT, 7 scheme variants, 40+ roles incl. Fixed/Dim/Bright & High Contrast), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, variable axes, Editorial Treatments), Shape (10-step scale, optical nested roundness, 35 M3 Expressive shapes & morphing), Elevation (Levels 0–5), Icons (Material Symbols 4 axes & RTL), and Motion Physics (Standard & Expressive springs, 16 legacy durations, 4 transition patterns).
+- **All 7 Styles + 10 Ready-to-Use Color Templates:** Color (HCT, 7 scheme variants, 50+ roles incl. Fixed/Dim/Bright, High Contrast, and WCAG-verified `success`/`warning`/`info` + **10 drop-in Light/Dark palettes** `baseline`, `ocean`, `emerald`, `teal`, `indigo`, `terracotta`, `amber`, `crimson`, `slate`, `monochrome` + complete Component × State color matrix & custom brand derivation algorithm), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, variable axes, Editorial Treatments, full Title hierarchy), Shape (10-step scale, button Round/Square morph matrix, optical nested roundness, 35 M3 Expressive shapes), Elevation (Levels 0–5), Icons (Material Symbols 4 axes, 24dp keylines & RTL), and Motion Physics (Standard & Expressive springs, 16 legacy durations, 4 transition patterns).
 - **All Foundations:** Adaptive Scaffold (Bars, Rails, Panes), 5 Breakpoints (`Compact` to `Extra-large`), 3 Canonical Layouts (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, Bidirectionality/RTL, 6 Interaction States & State Layers, WCAG AA/AAA Accessibility, Content Design / UX Writing, and M3 Expressive Usability.
 - **All 37 Official M3 Components:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar, Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — plus Web Data Tables.
 
@@ -35,9 +35,11 @@ Two companion, framework-agnostic **Agent Skills** built for 100% parity with th
     ├── material3-web-design/
     │   ├── SKILL.md                                          # Core design workflow & progressive-disclosure router
     │   ├── assets/
-    │   │   └── m3-tokens.css                                 # Complete Light/Dark/High-Contrast + Standard/Expressive CSS tokens
+    │   │   ├── m3-tokens.css                                 # Complete Light/Dark/High-Contrast + Semantic Status + M3 Scrollbar CSS tokens
+    │   │   └── m3-palettes.css                               # 10 drop-in WCAG-verified Light/Dark M3 color templates (data-palette="...")
     │   ├── references/
-    │   │   ├── tokens-and-theming.md                         # Design tokens, HCT color (40+ roles), elevation, Material Symbols
+    │   │   ├── tokens-and-theming.md                         # Design tokens, HCT color (40+ roles), elevation, Material Symbols 24dp keylines
+    │   │   ├── color-palettes-and-craft.md                   # 10-palette selector, 80-15-5 budget, Component x State color matrix, custom brand HCT rules
     │   │   ├── typography-and-shape.md                       # 30 type styles, editorial treatments, 10-step & 35 Expressive shapes
     │   │   ├── layout-and-spacing.md                         # Official spacing tokens, 5 breakpoints, scaffold, canonical layouts, desktop, RTL
     │   │   ├── motion-and-animation.md                       # Spring physics, web CSS curves, 16 durations, 4 transition patterns
@@ -119,7 +121,7 @@ Bộ đôi **Agent Skill** đa nền tảng, bám sát **100% đặc tả chính
 ### Hai bộ Skill đi kèm
 
 #### 1. `material3-web-design` (Skill Thiết kế & Xây dựng UI)
-- **Đầy đủ 7 nhóm Styles:** Color (HCT, 7 biến thể scheme, 40+ color roles gồm Fixed/Dim/Bright & High Contrast), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, trục variable font, Editorial Treatments), Shape (thang 10 bậc, bo góc quang học lồng nhau, 35 hình khối Expressive & biến hình), Elevation (Level 0–5), Icons (Material Symbols 4 trục & RTL), Motion Physics (lò xo Standard & Expressive, 16 thời lượng cũ, 4 mẫu chuyển cảnh).
+- **Đầy đủ 7 nhóm Styles + 10 Template màu sẵn dùng:** Color (HCT, 7 biến thể scheme, 50+ roles gồm Fixed/Dim/Bright, High Contrast, `success`/`warning`/`info` + **10 bộ màu Light/Dark đạt chuẩn WCAG AA** `baseline`, `ocean`, `emerald`, `teal`, `indigo`, `terracotta`, `amber`, `crimson`, `slate`, `monochrome` + ma trận màu đầy đủ theo trạng thái `Idle/Hover/Focus/Pressed/Active/Disabled/Error` & thuật toán dẫn xuất từ màu thương hiệu người dùng tự chọn), Spacing (`md.sys.measurement.space*`, `space100 = 8px`), Typography (15 Baseline + 15 Emphasized, Editorial Treatments, bảng phân cấp Title), Shape (thang 10 bậc, ma trận morph Button Round/Square, bo góc quang học, 35 hình khối Expressive), Elevation (Level 0–5), Icons (Material Symbols 4 trục, keyline 24dp & RTL), Motion Physics (lò xo Standard & Expressive, 16 thời lượng, 4 mẫu chuyển cảnh).
 - **Đầy đủ Foundations:** Scaffold thích ứng (Bars, Rails, Panes), 5 Breakpoints (`Compact` đến `Extra-large`), 3 bố cục chuẩn (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, RTL/thuộc tính logic CSS, 6 trạng thái tương tác & State Layers, WCAG AA/AAA, UX Writing / Content Design và kỷ luật M3 Expressive.
 - **Đủ 37 Component chính thức của M3:** App bars, Badges, Bottom sheets, Button groups, Buttons, Cards, Carousel, Checkbox, Chips, Date pickers, Dialogs, Divider, Extended FAB, FAB menu, FAB, Icon buttons, Lists (Baseline & Expressive Segmented), Loading indicator, Menus, Navigation bar/drawer/rail, Progress indicators (Flat & Wavy), Radio button, Scroll fields, Search, Segmented buttons, Side sheets, Sliders, Snackbar, Split button, Switch, Tabs, Text fields, Time pickers, Toolbars (Docked & Floating), Tooltips — kèm Web Data Tables.
 

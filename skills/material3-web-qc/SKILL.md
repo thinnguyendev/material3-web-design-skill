@@ -61,8 +61,8 @@ Whenever a dev server, preview URL, or HTML file is available, open the page in 
 - **Themes & States:** Both `light` and `dark` themes, plus interactive keyboard `Tab` focus traversal and `prefers-reduced-motion: reduce` emulation.
 
 Inspect the JSON returned by `window.__m3QcProbe()`:
-- Every WCAG contrast failure (`< 4.5:1` body, `< 3.0:1` large text), horizontal page overflow (`scrollWidth > clientWidth`), or **table row action button clipped/hidden off-screen on mobile (`[TABLE-HIDDEN-ACTION]`)** -> **P0 Blocker**
-- Interactive targets `< 48x48px` on Compact (or `< 44x44px` on Desktop), `< 8px` target separation, horizontally scrolling mobile table / `<thead>` (`[TABLE-MOBILE-SCROLL]`), or overcrowded mobile Top App Bar / invalid 3–5 Bottom Nav Bar / occluded main bottom padding (`[APPBAR-CROWDED]`, `[NAVBAR-DEST-COUNT]`, `[NAVBAR-OCCLUSION]`) -> **P1 Major**
+- Every WCAG contrast failure (`< 4.5:1` body, `< 3.0:1` large text), horizontal page overflow (`scrollWidth > clientWidth`), placeholder-only form input missing `<label>`/`aria-label` (`[INPUT-NO-LABEL]`), or **table row action button clipped/hidden off-screen on mobile (`[TABLE-HIDDEN-ACTION]`)** -> **P0 Blocker**
+- Interactive targets `< 48x48px` on Compact (or `< 44x44px` on Desktop), `< 8px` target separation, horizontally scrolling mobile table / `<thead>` (`[TABLE-MOBILE-SCROLL]`), stacked floating snackbars/toasts (`[SNACKBAR-STACK]`), or overcrowded mobile Top App Bar / invalid 3–5 Bottom Nav Bar / occluded main bottom padding (`[APPBAR-CROWDED]`, `[NAVBAR-DEST-COUNT]`, `[NAVBAR-OCCLUSION]`) -> **P1 Major**
 - Pinched nested border radii (`childRadius > max(0, parentRadius - padding) + 4`), left-pinned desktop `<main>` leaving asymmetric dead space on the right (`[LAYOUT-LEFT-PIN]`), or missing `scrollbar-gutter: stable` causing modal/dropdown horizontal jumps (`[SCROLLBAR-SHIFT]`) -> **P1 Major**
 - Clipped text, `< 11px` font size, prose lines `> 65ch`, or ALL-CAPS buttons -> **P1 / P2**
 

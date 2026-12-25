@@ -49,7 +49,24 @@ Editorial treatments break free from standard utilitarian UI type to create stan
 - **How to execute:** Combine exaggerated Display sizes (`45px-96px`), tight leading (`1.05-1.15`), high contrast variable axes (`wdth` + `wght`), and generous negative space.
 - **Where NOT to use:** Never apply editorial treatments to dense dashboards, form labels, navigation chrome, or recurring list rows.
 
-### 2.4 Applying Type: Baseline vs. Emphasized Pairing & Language Script Line-Height (`styles/typography/applying-type`)
+### 2.4 Applying Type: Title Hierarchy Map, Baseline/Emphasized Pairing & Script Line-Height (`styles/typography/applying-type`)
+
+#### Complete M3 Title & Heading Hierarchy Map
+Keep HTML heading tags sequential (`<h1> -> <h2> -> <h3> -> <h4>`, **never skip levels** for visual sizing) and pair each UI region with its exact M3 typography token:
+
+| UI Surface / Slot | M3 Typography Token | Recommended HTML Tag | Subtitle / Supporting Pairing | Spacing Below |
+| :--- | :--- | :---: | :--- | :---: |
+| **Landing / Editorial Hero** | `Display Large / Medium / Small` (`57 / 45 / 36px`) | `<h1>` | `Body Large` (`16px`, `on-surface-variant`, `8–12px` below) | `24px–32px` |
+| **Desktop Page Title** | `Headline Large / Medium` (`32 / 28px`) | `<h1>` | `Body Medium` (`14px`, `on-surface-variant`, `4px` below) | `16px–24px` |
+| **Top App Bar Title** | `Title Large` (`22px` Small) / `Headline Medium` (`28px` Med Flex) / `Display Small` (`36px` Large Flex) | `<h1>` (or `<span>` if page has own `<h1>`) | `Label Medium` (`12px`, Small) or `Body Medium` (Flexible) | `0px` (in bar) |
+| **Major Section Heading** | `Headline Small` (`24px`) or `Title Large` (`22px`) | `<h2>` | `Body Medium` (`14px`, `on-surface-variant`, `4px` below) | `16px` |
+| **Card / Pane / Widget Title** | `Title Medium` (`16px/24px`) | `<h2>` / `<h3>` | `Body Small` (`12px`, `on-surface-variant`, `4px` below) | `12px–16px` |
+| **Basic Dialog / Alert Title** | `Headline Small` (`24px/32px`) | `<h2>` (`aria-labelledby`) | `Body Medium` (`14px`, `on-surface-variant`, `16px` below) | `16px` |
+| **Full-Screen Dialog / Side Sheet Title** | `Title Large` (`22px/28px`) | `<h2>` | Optional `Body Small` | `16px` |
+| **Subsection / List Group / Alert Box / Rich Tooltip Title** | `Title Small` (`14px/20px`) | `<h3>` / `<h4>` | `Body Medium` / `Body Small` (`4px` below) | `8px–12px` |
+| **Overline / Eyebrow / Field Label** | `Label Medium` / `Label Small` (`12px / 11px`) | `<span>` / `<label>` | Sentence case (never ALL CAPS!) | `4px` |
+
+- **Title Writing Rules:** Always **sentence case** (no ALL CAPS, no Title Case), front-load the primary topic in the first 2–4 words, omit trailing periods, and keep titles concise (`1–2` lines).
 - **Disciplined Baseline + Emphasized Pairing:** Keep body copy, metadata, inactive navigation, and table cells in **Baseline** styles; apply **Emphasized** styles selectively to page/section headlines, primary KPIs, and active/selected navigation or tab labels so hierarchy remains crisp (never bold everything).
 - **Language Script Height Support (Vietnamese, CJK, Thai, Arabic):** M3 adapts line heights across tall-script languages (`small`, `medium`, `large`, `extra-large` script height tiers). For **Vietnamese** stacked diacritics (`ệ`, `ổ`, `ữ`) and CJK/Thai/Arabic scripts, choose typefaces with generous diacritic clearance (e.g., `Be Vietnam Pro`, `Roboto Flex`, `Noto Sans`) and allow slightly taller line-heights (`1.5–1.65` on prose) with flexible `min-height` containers so stacked marks never collide or clip.
 - **Resizing up to 200%:** Use `rem` or flexible container heights (`min-height` instead of fixed `height`) so text scaled to 200% wraps cleanly without clipping or overlapping sibling controls.

@@ -501,6 +501,58 @@
       }
     }
 
+    // 4.8 Form Inputs Accessible Labels, Stacked Snackbars & Heading Hierarchy Audit
+    for (const inp of document.querySelectorAll("input:not([type='hidden']):not([type='submit']):not([type='button']):not([type='reset']), textarea, select")) {
+      if (!isVisible(inp)) continue;
+      const hasLabelFor = inp.id && document.querySelector(`label[for="${CSS.escape(inp.id)}"]`);
+      const hasWrapLabel = Boolean(inp.closest("label"));
+      const hasAria = Boolean(inp.getAttribute("aria-label") || inp.getAttribute("aria-labelledby"));
+      if (!hasLabelFor && !hasWrapLabel && !hasAria) {
+        push(
+          "P0",
+          "INPUT-NO-LABEL",
+          selectorOf(inp),
+          "Form control has no accessible <label>, aria-label, or aria-labelledby (never rely on placeholder text alone)."
+        );
+      }
+    }
+
+    const visibleSnackbars = Array.from(
+      document.querySelectorAll("[role='status'], output[aria-live], .md-snackbar, [class*='snackbar'], [class*='toast']")
+    ).filter((el) => {
+      if (!isVisible(el)) return false;
+      const st = getComputedStyle(el);
+      return st.position === "fixed" && el.textContent.trim().length > 0;
+    });
+    if (visibleSnackbars.length > 1) {
+      push(
+        "P1",
+        "SNACKBAR-STACK",
+        "document",
+        `${visibleSnackbars.length} floating snackbars/toasts visible simultaneously (M3 allows strictly 1 snackbar at a time; queue or replace instead of stacking).`
+      );
+    }
+
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(isVisible);
+    let prevLevel = 0;
+    let h1Count = 0;
+    for (const hd of headings) {
+      const lvl = parseInt(hd.tagName[1], 10);
+      if (lvl === 1) h1Count++;
+      if (prevLevel > 0 && lvl > prevLevel + 1) {
+        push(
+          "P2",
+          "HEADING-SKIP",
+          selectorOf(hd),
+          `Skipped heading level <h${prevLevel}> -> <h${lvl}>. Keep HTML heading hierarchy sequential and control visual size via M3 typography tokens.`
+        );
+      }
+      prevLevel = lvl;
+    }
+    if (h1Count > 1) {
+      push("P2", "HEADING-MULTI-H1", "document", `Found ${h1Count} visible <h1> headings (prefer a single primary <h1> page title).`);
+    }
+
     // 5. Icon style consistency
     if (iconFontFamilies.size > 1) {
       push(

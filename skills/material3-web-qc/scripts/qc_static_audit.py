@@ -21,7 +21,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 TARGET_EXTS = {".css", ".scss", ".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}
-TOKEN_FILE_HINTS = ("m3-tokens.css", "tokens.css", "theme.css")
+TOKEN_FILE_HINTS = ("m3-tokens.css", "m3-palettes.css", "tokens.css", "palettes.css", "theme.css")
 
 VALID_M3_SMALL_SPACES = {0, 1, 2, 4, 6, 8, 10, 12}
 VALID_M3_RADII = {0, 2, 4, 8, 12, 16, 20, 28, 32, 48, 9999}
@@ -93,6 +93,14 @@ VAGUE_BTN_RE = re.compile(
 )
 ICON_ONLY_BTN_RE = re.compile(
     r"<button\b(?![^>]*(?:aria-label|aria-labelledby|title)\s*=)[^>]*>\s*<(?:span|svg|i)\b[^>]*>[^<]*</(?:span|svg|i)>\s*</button>",
+    re.IGNORECASE,
+)
+PLACEHOLDER_ONLY_INPUT_RE = re.compile(
+    r"<(?:input|textarea|select)\b(?![^>]*(?:type\s*=\s*[\"'](?:hidden|submit|button|reset)[\"']|aria-label|aria-labelledby|\bid\s*=))[^>]*\bplaceholder\s*=",
+    re.IGNORECASE,
+)
+DIALOG_NO_LABEL_RE = re.compile(
+    r"<(?:dialog|div|section)\b(?=[^>]*\brole\s*=\s*[\"'](?:alert)?dialog[\"'])(?![^>]*(?:aria-label|aria-labelledby)\s*=)[^>]*>",
     re.IGNORECASE,
 )
 DIVIDER_OUTLINE_RE = re.compile(
@@ -382,6 +390,32 @@ def audit_file(path: Path) -> list[Finding]:
                         idx,
                         "Icon-only <button> appears to lack an accessible name.",
                         "Add a descriptive aria-label (e.g., aria-label='Close dialog').",
+                    )
+                )
+
+            if PLACEHOLDER_ONLY_INPUT_RE.search(line) and "<label" not in line.lower():
+                findings.append(
+                    Finding(
+                        "P0",
+                        "INPUT-NO-LABEL",
+                        "a11y_ergonomics",
+                        str(path),
+                        idx,
+                        "Form input uses 'placeholder' without an explicit <label for>, id, or aria-label.",
+                        "Pair every M3 Text Field/Select with a persistent floating <label for='...'> (never rely on placeholder alone).",
+                    )
+                )
+
+            if DIALOG_NO_LABEL_RE.search(line):
+                findings.append(
+                    Finding(
+                        "P1",
+                        "DIALOG-A11Y",
+                        "a11y_ergonomics",
+                        str(path),
+                        idx,
+                        "Dialog/AlertDialog missing 'aria-labelledby' or 'aria-label'.",
+                        "Connect aria-labelledby to the dialog's Headline Small title (and aria-describedby to supporting text).",
                     )
                 )
 

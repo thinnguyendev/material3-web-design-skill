@@ -69,9 +69,10 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] `4px` vertical pill handle with `6px` gap from active (`primary`) & inactive (`secondary-container`) tracks, end stop dot, floating `inverse-surface` value pill, `48x48px` handle target, `role="slider"`
 22. **Switch:**
     - [ ] Exact `52x32px` track, `2px` outline unselected; handle `16px` off / `24px` on / `28px` pressed (`24px` with `16px` icon); `40px` state layer; `48px` target; `role="switch"`
-23. **Text fields (Filled & Outlined):**
-    - [ ] `>= 56px` height (`48px` desktop `-1`), `4px` corners (`4px 4px 0 0` Filled), `1px outline` rest -> `2px primary` focus -> `2px error` error
-    - [ ] Floating label **NEVER truncated or wrapped** (P1 if truncated!); supporting/error text `Body Small` `4px` below + trailing error icon on error
+23. **Text fields, Select Dropdowns & Form Inputs:**
+    - [ ] `>= 56px` height (`48px` desktop `-1`), `4px` corners (`4px 4px 0 0` Filled), `1px outline` rest -> `2px primary` focus -> `2px error` error; **ONE variant (Filled OR Outlined) per form — never mixed!**
+    - [ ] Persistent `<label>` (`for`/`aria-labelledby` — **P0 if placeholder-only input!**); floating label **NEVER truncated or wrapped**; error state uses `2px error` border + trailing `error` icon + actionable fix message + `aria-invalid="true"` + `aria-describedby`
+    - [ ] Exposed Dropdown Select (`arrow_drop_down` rotating `180deg`) opens anchored Menu without locking root scroll
 24. **Time pickers:**
     - [ ] `28px` dialog radius, `96x80px` hour/minute display cells (`tabular-nums`), `256px` dial + keyboard input toggle
 
@@ -87,8 +88,8 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] `12px` radius (`16–20px` Expressive featured), `16px` padding, ONE clean variant per feed (Elevated L1 / Filled `surface-container-highest` / Outlined `1px outline-variant`); **P1 if shadow + border + gradient combined**
 28. **Carousel:**
     - [ ] `28px` item radius, `8px` gap; Desktop (`>=840px`) MUST include hover Prev/Next arrows, "Show all" control, and `Shift+Wheel` / keyboard arrow support
-29. **Dialogs:**
-    - [ ] Basic: `280–560px` width, `28px` radius, `24px` padding, `surface-container-high`, Level 3, scrim, right-aligned `Text` actions (`8px` gap), focus trap + restore on close (P0 if no focus trap/Escape!)
+29. **Dialogs / Popups & Alert Boxes:**
+    - [ ] Basic: `280–560px` width, `28px` radius, `24px` padding, `surface-container-high`, Level 3, scrim, `Headline Small` (`24px`) title, trailing `Text` actions (`8px` gap), destructive actions clearly styled (`error` + specific verb, never `"Yes"`/`"OK"`), `aria-labelledby`, focus trap + restore on close (P0 if no focus trap/Escape!)
     - [ ] Full-screen Dialog used for complex forms on Compact (`<600px`)
     - [ ] Opening/closing dialog causes **ZERO horizontal layout shift** (`html { scrollbar-gutter: stable; }`) and scrollable dialog body uses `overscroll-behavior: contain`
 30. **Divider:**
@@ -104,8 +105,9 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] `4px` (or `8px` Expressive) track, `4px` gap between active `primary` & inactive `secondary-container`, stop dot; Wavy track flattens on pause/100%; `role="progressbar"` + `aria-valuenow`
 35. **Side sheets:**
     - [ ] Medium+ (`>=600px`), `256–400px` width, `24px` padding; Modal uses `16px` inline-start corners + scrim; Standard uses `1px outline-variant` edge
-36. **Snackbar:**
-    - [ ] `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, 4–10s auto-dismiss (paused on hover/focus), `role="status"`, **never stacked**
+36. **Snackbar (M3 Toast) & Inline Alert Boxes:**
+    - [ ] **Snackbar:** `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, **strictly 1 on screen (NEVER stacked — P1!)**, non-actionable auto-dismisses `4–10s` (paused on hover/focus), **actionable snackbars (`Undo`/`Retry`) do NOT auto-dismiss**, `role="status"`, sits `16px` above mobile navbar
+    - [ ] **Inline Alert Box / Banner:** Uses paired tonal containers (`error-container`/`on-error-container`, `secondary-container`, harmonized warning/success) + leading `24px` icon + front-loaded copy + `role="alert"`/`role="status"` (never color-only!)
 37. **Tooltips:**
     - [ ] Plain (`24px`, `4px` radius, `inverse-surface`, no links/buttons) vs. Rich (`12px` radius, `surface-container`, Level 2, `max-width: 312px`); `role="tooltip"` + `aria-describedby` + `Escape`
 38. **Web Data Tables (Adaptive Desktop Table -> Mobile Lists/Cards):**

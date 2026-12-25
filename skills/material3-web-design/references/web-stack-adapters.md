@@ -145,6 +145,55 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
   color: var(--md-sys-color-on-secondary-container);
 }
 
+/* Canonical Inline Alert Box (Error / Info / Warning) */
+.md-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-sys-measurement-space-150);
+  padding: var(--md-sys-measurement-space-200);
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font: var(--md-sys-typescale-body-medium);
+}
+.md-alert[data-tone="error"] {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+.md-alert__title {
+  margin: 0 0 var(--md-sys-measurement-space-50);
+  font: var(--md-sys-typescale-title-small);
+}
+
+/* Canonical M3 Snackbar (Single active toast, safe-area + mobile navbar aware) */
+.md-snackbar {
+  position: fixed;
+  inset-block-end: calc(var(--md-sys-measurement-space-300) + env(safe-area-inset-bottom));
+  inset-inline-start: var(--md-sys-measurement-space-300);
+  z-index: var(--md-sys-z-snackbar);
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-100);
+  min-height: 48px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: var(--md-sys-elevation-3);
+  font: var(--md-sys-typescale-body-medium);
+}
+.md-snackbar__action {
+  color: var(--md-sys-color-inverse-primary);
+  font: var(--md-sys-typescale-label-large);
+}
+@media (max-width: 599px) {
+  .md-snackbar {
+    inset-inline: var(--md-sys-measurement-space-200);
+    inset-block-end: calc(80px + var(--md-sys-measurement-space-200) + env(safe-area-inset-bottom));
+  }
+}
+
 .md-btn:disabled {
   background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
   color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
@@ -398,6 +447,20 @@ Never force horizontal scrolling on Compact (`<600px`) for record tables (posts,
   --color-on-error: var(--md-sys-color-on-error);
   --color-error-container: var(--md-sys-color-error-container);
   --color-on-error-container: var(--md-sys-color-on-error-container);
+
+  /* Extended Semantic Status Roles */
+  --color-success: var(--md-sys-color-success);
+  --color-on-success: var(--md-sys-color-on-success);
+  --color-success-container: var(--md-sys-color-success-container);
+  --color-on-success-container: var(--md-sys-color-on-success-container);
+  --color-warning: var(--md-sys-color-warning);
+  --color-on-warning: var(--md-sys-color-on-warning);
+  --color-warning-container: var(--md-sys-color-warning-container);
+  --color-on-warning-container: var(--md-sys-color-on-warning-container);
+  --color-info: var(--md-sys-color-info);
+  --color-on-info: var(--md-sys-color-on-info);
+  --color-info-container: var(--md-sys-color-info-container);
+  --color-on-info-container: var(--md-sys-color-on-info-container);
 
   /* Surface Hierarchy & Utilities */
   --color-surface: var(--md-sys-color-surface);

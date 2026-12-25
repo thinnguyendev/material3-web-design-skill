@@ -46,15 +46,16 @@ Horizontally scrollable visual gallery where items smoothly scale into focal slo
 
 ---
 
-## 29. Dialogs (Basic & Full-Screen)
-Interruptive modal requiring a decision or confirming critical tasks.
-- **Basic Dialog:**
-  - Width: **`min-width: 280px`**, **`max-width: 560px`**.
-  - Surface & Shape: `surface-container-high`, **`28px`** (`extra-large`) radius, Level 3 elevation, `--md-sys-color-scrim` backdrop.
-  - Padding: **`24px`** all around; `16px` gap between optional `24px` hero icon (centered with centered `Headline Small` title) -> title -> `Body Medium` supporting text -> `24px` gap above right-aligned action row (`Text` buttons, `8px` gap; confirming action on trailing edge).
+## 29. Dialogs / Popups & Alert Boxes (`m3.material.io/components/dialogs`)
+Interruptive modal requiring an immediate decision, confirmation, or focused short task. **Use sparingly** — never use a blocking modal for low-priority notices (use Snackbar or Inline Alert Box instead).
+- **Basic Dialog (Alert Box / Confirmation Popup):**
+  - Width: **`min-width: 280px`**, **`max-width: 560px`** (responsive `min(560px, calc(100vw - 48px))`).
+  - Surface & Shape: `surface-container-high`, **`28px`** (`extra-large`) radius, Level 3 elevation, `--md-sys-color-scrim` (`rgba(0,0,0,0.32)`) backdrop.
+  - Padding & Spacing: **`24px`** padding all around; `16px` gap between optional `24px` hero icon (centered above centered `Headline Small` title) -> **`Headline Small` (`24px/32px`)** title (concise, `<= 4` lines at 200% zoom) -> **`Body Medium` (`14px/20px`, `on-surface-variant`)** supporting text -> `24px` gap above trailing-aligned action row (`8px` gap between buttons).
+  - **Destructive / High-Risk Confirmations:** Visually distinguish the destructive action from safe dismissal (e.g., `Text` "Cancel" + `Filled` `error`/`on-error` OR `error`-colored `Text` button with specific verb `"Delete post"`, `"Discard draft"` — NEVER vague `"Yes"` / `"OK"`). Default initial focus on the safe action for irreversible deletions.
   - Scrollable content & zero layout shift: Bound content height (`max-height`), apply `overscroll-behavior: contain;`, insert `1px solid outline-variant` dividers above and below scrolling body area, and rely on `html { scrollbar-gutter: stable; }` so opening the modal NEVER shifts the background page horizontally.
-- **Full-Screen Dialog (Compact `<600px` complex forms):** `0px` corner radius, `100vw × 100dvh`, `surface`, `56px-64px` header with leading `close` (`X`), `Title Large` title, and trailing `Text` save button (`"Save"`). Swaps to Basic Dialog or Side Sheet on Medium+.
-- **Accessibility:** `role="dialog"` (or `alertdialog` for destructive confirmations), `aria-modal="true"`, `aria-labelledby`, focus trap, restore focus on close.
+- **Full-Screen Dialog (Compact `<600px` complex forms):** `0px` corner radius, `100vw × 100dvh`, `surface`, `56px–64px` top bar with leading `close` (`X`), `Title Large` (`22px`) title, and trailing `Text` primary verb button (`"Save"`). Swaps to Basic Dialog or Side Sheet on Medium+.
+- **Accessibility:** `role="dialog"` (or `role="alertdialog"` for urgent alerts/destructive confirmations), `aria-modal="true"`, `aria-labelledby` (pointing to dialog headline), `aria-describedby` (pointing to supporting text), keyboard focus trap, `Escape` dismissal, and mandatory focus restoration to trigger on close.
 
 ---
 
@@ -122,13 +123,39 @@ Anchored to the inline-end edge for **Medium+ (`>=600px`)** screens (replaces Bo
 
 ---
 
-## 36. Snackbar
-Brief, non-interruptive feedback toast at the bottom of the screen (never stack multiple snackbars simultaneously!).
+## 36. Snackbar (M3's Official Toast Pattern — `m3.material.io/components/snackbar`)
+*Official M3 note:* Material Design 3 has **NO separate "Toast" component** — **Snackbar** is M3's canonical ephemeral notification/toast pattern because raw OS/generic toasts are inaccessible and non-interactive.
+- **Strict Frequency Rule:** Display **ONLY ONE snackbar on screen at a time** — NEVER stack 3–5 floating toast cards vertically! Queue or replace cleanly.
 - **Specs:**
   - Height: **`48px`** (1-line), **`68px`** (2-line), or up to `80px` with longer action.
-  - Margins: `16px` from bottom/edges on Compact (or above bottom nav/FAB); `24px` bottom-start (or centered) on Desktop (`max-width: 560px`).
-  - Surface & Shape: **`inverse-surface`** fill, **`inverse-on-surface`** `Body Medium` text, **`inverse-primary`** `Label Large` single action button, optional `24px` trailing `close` icon, **`4px`** (`extra-small`) radius, Level 3 elevation.
-- **Timing & A11y:** Auto-dismiss after **`4s - 10s`** (persist longer if it contains an interactive Undo/Retry action; pause timer on hover/focus); `role="status"` (`aria-live="polite"`).
+  - Margins & Clearance: `16px` from bottom/edges on Compact (offset `16px` ABOVE bottom Navigation Bar/FAB: `bottom: calc(80px + 16px + env(safe-area-inset-bottom))`); `24px` bottom-start (or centered) on Desktop (`max-width: 560px`).
+  - Surface & Shape: **`inverse-surface`** fill, **`inverse-on-surface`** `Body Medium` (`14px`) text (front-load the key fact!), at most **1** **`inverse-primary`** `Label Large` action button (`"Undo"`, `"Retry"`), optional `24px` trailing `close` icon (`48x48px` target), **`4px`** (`extra-small`) radius, Level 3 elevation.
+- **Timing & Web Accessibility (CRITICAL M3 Rules):**
+  - **Without action:** Auto-dismiss after **`4s – 10s`** (pause timer on hover/focus).
+  - **With action (`"Undo"` / `"Retry"`):** **Do NOT auto-dismiss** (or persist until user acts/closes with `close` button) so keyboard and low-vision users can reach and activate the action without racing a timer.
+  - **Never put critical errors ONLY in an auto-dismissing snackbar:** On the web, pair transient snackbars with persistent inline status/alert boxes whenever critical information or recovery steps are involved.
+  - ARIA: `role="status"` (`aria-live="polite"`) for confirmations; never steal keyboard focus unexpectedly.
+
+---
+
+## Web Extension: Inline Alert Box / Callout Banner & Notification Ladder
+
+*Official M3 note:* Standalone M2 `Banner` was removed from `m3.material.io/components`. On the web, choose the exact feedback component by **interruptiveness** — never confuse toasts, inline alerts, and blocking popups:
+
+| Urgency / Scope | Canonical M3 Pattern | Blocks Page? | Auto-Dismiss? | Typical Use Case |
+| :--- | :--- | :---: | :---: | :--- |
+| **Low (Transient confirmation)** | **Snackbar** | No | `4–10s` (only if no action) | `"Draft saved"`, `"Link copied"`, `"Item archived [Undo]"` |
+| **Medium (Persistent context/warning)** | **Inline Alert Box / Banner** | No | No (optional dismiss `X`) | Form error summary, API degraded notice, quota warning, permission banner |
+| **High (Critical choice / destructive)** | **Basic Alert Dialog** (`alertdialog`) | Yes (scrim) | No | `"Delete workspace?"`, `"Discard unsaved changes?"`, session expired |
+| **Contextual hover/focus helper** | **Plain / Rich Tooltip** or **Anchored Menu** | No | On blur/Esc | Icon name, short feature tip, contextual action dropdown |
+
+### Inline Alert Box / Callout Banner Anatomy (M3 Tokenized Web Pattern)
+- **Container:** `12px` (`medium`) radius, `16px` padding (`12px 16px` compact), `12px` horizontal gap, Level 0 (tonal container — no heavy drop shadow, no loud neon border).
+- **Semantic Color Pairings (Always pair container + `on-*` + icon — NEVER color alone!):**
+  - **Error / Critical:** `background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);` + `error` icon + `role="alert"`.
+  - **Info / Neutral Notice:** `background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);` (or `surface-container-high` + `1px solid outline-variant`) + `info` icon + `role="status"`.
+  - **Warning / Success:** Harmonized 4-role custom tokens (`--md-sys-color-warning-container` / `--md-sys-color-on-warning-container`, `--md-sys-color-success-container` / `--md-sys-color-on-success-container`) + `warning` / `check_circle` icon.
+- **Typography & Actions:** Optional `Title Small` (`14px/20px`) concise heading + `Body Medium` (`14px/20px`) front-loaded message + max 1–2 `Text`/`Outlined` action buttons (`8px` gap) + optional `48x48px` dismiss `close` icon button.
 
 ---
 
