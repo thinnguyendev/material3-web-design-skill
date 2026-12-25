@@ -113,22 +113,41 @@
       const fitsRight = rightX + tw <= sw - margin;
       const fitsLeft = leftX >= margin;
       const fitsAbove = ay1 - th - gap >= margin;
+      const fitsBelow = ay2 + gap + th <= sh - margin;
+      const pointerX = pointerEvent && pointerEvent.clientX
+        ? pointerEvent.clientX - stageRect.left
+        : aMidX;
 
       let x, y;
-      // Priority: prefer side (right or left) with more room so tooltip NEVER occludes the hovered bar/column
-      if (fitsRight && (!fitsLeft || aMidX <= sw * 0.55)) {
-        x = rightX;
-        y = aMidY - th / 2;
-      } else if (fitsLeft) {
-        x = leftX;
-        y = aMidY - th / 2;
-      } else if (fitsAbove) {
-        x = aMidX - tw / 2;
-        y = ay1 - th - gap;
+      if (anchorBox.axis === "vertical") {
+        // Horizontal bars are wide & short -> place BELOW or ABOVE the hovered bar (never over the bar!)
+        if (fitsBelow && (!fitsAbove || aMidY <= sh * 0.5)) {
+          y = ay2 + 8;
+        } else if (fitsAbove) {
+          y = ay1 - th - 8;
+        } else {
+          y = aMidY < sh / 2 ? sh - th - margin : margin;
+        }
+        const minPlotX = anchorBox.plotLeft ? anchorBox.plotLeft * sw : margin;
+        x = Math.max(minPlotX, pointerX - tw / 2);
       } else {
-        // Ultra-compact fallback: pin cleanly to whichever half is away from target, strictly inside stage
-        x = aMidX < sw / 2 ? sw - tw - margin : margin;
-        y = margin;
+        // Vertical bars/points -> prefer RIGHT or LEFT so tooltip never occludes the hovered column
+        if (fitsRight && (!fitsLeft || aMidX <= sw * 0.55)) {
+          x = rightX;
+          y = aMidY - th / 2;
+        } else if (fitsLeft) {
+          x = leftX;
+          y = aMidY - th / 2;
+        } else if (fitsAbove) {
+          x = aMidX - tw / 2;
+          y = ay1 - th - gap;
+        } else if (fitsBelow) {
+          x = aMidX - tw / 2;
+          y = ay2 + gap;
+        } else {
+          x = aMidX < sw / 2 ? sw - tw - margin : margin;
+          y = margin;
+        }
       }
 
       // Strict containment clamp: NEVER overflow outside the chart component bounds
@@ -288,7 +307,7 @@
           const y = pad.t + idx * rowH + 8;
           const barH = 20;
           const bw = Math.max(8, (val / maxVal) * plotW);
-          const color = series[0].color || SERIES_TOKENS[idx === 0 ? 0 : 1];
+          const color = series[0].color || (idx === 0 ? "var(--md-sys-color-primary)" : "var(--md-sys-color-secondary)");
 
           const lt = svgEl("text", { x: pad.l - 12, y: y + 14, "text-anchor": "end", class: "md-chart-tick" });
           lt.textContent = lbl;
@@ -305,7 +324,7 @@
             fill: idx === 0 ? "var(--md-sys-color-primary)" : "var(--md-sys-color-secondary)",
             class: "md-chart-bar",
           });
-          const hBox = { x1: pad.l / W, x2: (pad.l + bw) / W, y1: y / H, y2: (y + barH) / H };
+          const hBox = { x1: pad.l / W, x2: (pad.l + bw) / W, y1: y / H, y2: (y + barH) / H, axis: "vertical", plotLeft: pad.l / W };
           bar.addEventListener("mouseenter", (ev) => tooltip.show(hBox, lbl, [{ label: series[0].name, value: fmtShort(val, unit), color }], ev));
           bar.addEventListener("mousemove", (ev) => tooltip.show(hBox, lbl, [{ label: series[0].name, value: fmtShort(val, unit), color }], ev));
           bar.addEventListener("mouseleave", () => tooltip.hide());
