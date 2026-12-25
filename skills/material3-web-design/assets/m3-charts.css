@@ -4,6 +4,21 @@
    Works with assets/m3-tokens.css + assets/m3-palettes.css (Light & Dark).
    ========================================================================== */
 
+m3-area-chart,
+m3-bar-chart,
+m3-donut-chart,
+m3-combo-chart,
+m3-gauge-chart,
+m3-heatmap-chart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  gap: var(--md-sys-measurement-space-150);
+}
+
 .md-chart-card {
   position: relative;
   display: flex;
@@ -25,9 +40,9 @@
 
 .md-chart-card__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--md-sys-measurement-space-150);
+  gap: var(--md-sys-measurement-space-200);
   flex-wrap: wrap;
 }
 
@@ -46,14 +61,17 @@
 }
 
 .md-chart-card__kpi {
-  display: flex;
-  align-items: baseline;
-  gap: var(--md-sys-measurement-space-150);
-  flex-wrap: wrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--md-sys-measurement-space-100);
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .md-chart-card__kpi-value {
   font: var(--md-sys-typescale-headline-medium-emphasized);
+  line-height: 32px;
   font-variant-numeric: tabular-nums;
   color: var(--md-sys-color-on-surface);
 }
@@ -61,11 +79,15 @@
 .md-chart-trend {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--md-sys-measurement-space-50);
-  padding: var(--md-sys-measurement-space-50) var(--md-sys-measurement-space-100);
+  height: 24px;
+  padding-inline: var(--md-sys-measurement-space-150);
   border-radius: var(--md-sys-shape-corner-full);
-  font: var(--md-sys-typescale-label-medium);
+  font: var(--md-sys-typescale-label-medium-emphasized);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   background: var(--md-sys-color-success-container);
   color: var(--md-sys-color-on-success-container);
 }
@@ -233,7 +255,9 @@
 .md-heatmap-scale {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--md-sys-measurement-space-50);
+  width: 100%;
   font: var(--md-sys-typescale-label-small);
   color: var(--md-sys-color-on-surface-variant);
 }
@@ -245,7 +269,22 @@
 }
 
 @media (max-width: 599px) {
-  .md-chart-card {
+  m3-area-chart,
+m3-bar-chart,
+m3-donut-chart,
+m3-combo-chart,
+m3-gauge-chart,
+m3-heatmap-chart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  gap: var(--md-sys-measurement-space-150);
+}
+
+.md-chart-card {
     padding: var(--md-sys-measurement-space-200);
   }
   .md-donut-wrap {

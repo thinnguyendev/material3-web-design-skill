@@ -30,8 +30,10 @@ Because Google has no official M3 Chart component, construct every chart card wi
 2. **Header Row:**
    - Start: `Title Medium` (`16px/24px`, `on-surface`) chart title + `Body Small` (`12px/16px`, `on-surface-variant`, `2px–4px` below) timeframe/unit subtitle.
    - End: Optional **Connected Button Group / Filter Chips** (`7D / 30D / 90D`) or `more_vert` export Menu (`48x48px` target).
-3. **KPI Summary Strip (Optional but High-Value):**
-   - Primary metric in `Headline Medium` (`28px/36px`, `tabular-nums`) + semantic trend pill (`success-container`/`on-success-container` with `trending_up`, or `error-container`/`on-error-container` with `trending_down`).
+3. **KPI Summary Strip & Optical Alignment (CRITICAL):**
+   - Primary metric in `Headline Medium` (`28px/36px`, `line-height: 32px`, `tabular-nums`) paired with a trend pill (`height: 24px`, `padding-inline: 12px`, `line-height: 1`, `success-container`/`on-success-container` or `error-container`/`on-error-container`).
+   - **Always use `align-items: center` and `gap: 8px` (`--md-sys-measurement-space-100`)** between the KPI number and trend pill — NEVER `align-items: baseline`, which pushes the pill noticeably below the number's optical centerline!
+   - **Symmetric Card Centering:** Give every chart Web Component `display: flex; flex-direction: column; justify-content: center; flex: 1; width: 100%;` so radial Gauges, Donuts, and Heatmaps sit centered symmetrically inside equal-height grid cards instead of drifting left. Inside Radial Gauges, keep inner caption text concise (`<= 16` chars) with `>= 12px` clearance from the inner arc stroke.
 4. **Plot Canvas:**
    - **Gridlines:** Horizontal only, `1px` `--md-sys-color-outline-variant` (`dashed` or `60%` opacity). Remove top/right chart box borders.
    - **Axes:** `Label Small` (`11px`, `on-surface-variant`, `tabular-nums`), concise formatted ticks (`10k`, `$1.2M`, `Jan`).

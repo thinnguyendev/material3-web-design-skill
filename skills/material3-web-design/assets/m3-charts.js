@@ -221,7 +221,7 @@
       const legendItems = series.map((s, si) => ({ label: s.name, color: s.color || SERIES_TOKENS[si % SERIES_TOKENS.length] }));
 
       if (horizontal) {
-        const W = 380, rowH = 34, pad = { t: 6, r: 44, b: 6, l: 102 };
+        const W = 360, rowH = 36, pad = { t: 4, r: 40, b: 4, l: 98 };
         const H = pad.t + pad.b + labels.length * rowH;
         const plotW = W - pad.l - pad.r;
         const maxVal = niceMax(Math.max(...series[0].data, 1));
@@ -230,12 +230,12 @@
 
         labels.forEach((lbl, idx) => {
           const val = series[0].data[idx];
-          const y = pad.t + idx * rowH + 6;
+          const y = pad.t + idx * rowH + 8;
           const barH = 20;
           const bw = Math.max(8, (val / maxVal) * plotW);
           const color = series[0].color || SERIES_TOKENS[idx === 0 ? 0 : 1];
 
-          const lt = svgEl("text", { x: pad.l - 10, y: y + 15, "text-anchor": "end", class: "md-chart-tick" });
+          const lt = svgEl("text", { x: pad.l - 12, y: y + 14, "text-anchor": "end", class: "md-chart-tick" });
           lt.textContent = lbl;
           svg.appendChild(lt);
 
@@ -254,7 +254,7 @@
           bar.addEventListener("mouseleave", () => tooltip.hide());
           svg.appendChild(bar);
 
-          const vt = svgEl("text", { x: W - 4, y: y + 15, "text-anchor": "end", class: "md-chart-tick", style: "font-weight:600;fill:var(--md-sys-color-on-surface)" });
+          const vt = svgEl("text", { x: W - 2, y: y + 14, "text-anchor": "end", class: "md-chart-tick", style: "font-weight:600;fill:var(--md-sys-color-on-surface)" });
           vt.textContent = fmtShort(val, unit);
           svg.appendChild(vt);
         });
@@ -468,7 +468,7 @@
       const aria = this.getAttribute("aria-label") || `Gauge ${value}${unit} of ${max}${unit}`;
 
       const pct = Math.max(0, Math.min(1, value / max));
-      const W = 240, H = 180, cx = 120, cy = 112, r = 78;
+      const W = 240, H = 188, cx = 120, cy = 112, r = 82;
       const startDeg = 150, sweepDeg = 240;
       const polar = (deg) => {
         const rad = (deg * Math.PI) / 180;
@@ -484,21 +484,21 @@
       svg.appendChild(svgEl("path", {
         d: arc(startDeg, startDeg + sweepDeg),
         fill: "none", stroke: "var(--md-sys-color-surface-container-highest)",
-        "stroke-width": "16", "stroke-linecap": "round",
+        "stroke-width": "14", "stroke-linecap": "round",
       }));
       if (pct > 0) {
         svg.appendChild(svgEl("path", {
           d: arc(startDeg, startDeg + sweepDeg * pct),
           fill: "none", stroke: `var(--md-sys-color-${tone})`,
-          "stroke-width": "16", "stroke-linecap": "round",
+          "stroke-width": "14", "stroke-linecap": "round",
         }));
       }
 
-      const vt = svgEl("text", { x: cx, y: cy + 6, "text-anchor": "middle", style: "font-size:32px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
+      const vt = svgEl("text", { x: cx, y: cy + 4, "text-anchor": "middle", style: "font-size:32px;font-weight:600;fill:var(--md-sys-color-on-surface)" });
       vt.textContent = `${value}${unit}`;
       svg.appendChild(vt);
 
-      const ct = svgEl("text", { x: cx, y: cy + 28, "text-anchor": "middle", class: "md-chart-tick" });
+      const ct = svgEl("text", { x: cx, y: cy + 26, "text-anchor": "middle", class: "md-chart-tick" });
       ct.textContent = caption;
       svg.appendChild(ct);
 
@@ -515,9 +515,9 @@
       const matrix = parseJsonAttr(this, "matrix", []);
       const aria = this.getAttribute("aria-label") || "Activity intensity heatmap";
 
-      const cell = 24, gap = 6, padL = 40, padT = 20;
-      const W = padL + cols.length * (cell + gap);
-      const H = padT + rows.length * (cell + gap) + 8;
+      const cell = 26, gap = 6, padL = 36, padR = 4, padT = 22;
+      const W = padL + cols.length * cell + (cols.length - 1) * gap + padR;
+      const H = padT + rows.length * cell + (rows.length - 1) * gap + 4;
 
       const ramp = [
         "var(--md-sys-color-surface-container-high)",
