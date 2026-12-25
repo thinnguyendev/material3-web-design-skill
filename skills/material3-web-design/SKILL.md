@@ -1,85 +1,79 @@
 ---
 name: material3-web-design
-description: Build, style, refactor, and audit web UIs strictly following Material Design 3 (https://m3.material.io/) to eliminate AI slop. Enforces M3 design tokens (color roles, surface containers, typography, 10-step shape scale, elevation, state layers), 4px/8px layout and spacing math across 5 breakpoints, canonical components, and M3 Standard or Expressive motion physics. Use whenever creating or reviewing web apps, dashboards, landing pages, components, themes, or animations in Vanilla HTML/CSS, React, Next.js, Tailwind CSS, or MUI (@mui/material), or when the user mentions Material Design 3, M3, Material UI, design tokens, spacing precision, or reducing UI slop.
+description: Build, style, refactor, and audit web UIs with 100% Material Design 3 (https://m3.material.io/) parity — covering all 7 Styles (Color, Elevation, Icons, Motion Physics, Shape, Spacing, Typography), all Foundations (Adaptive Layout, Breakpoints, Scaffold, Density, Desktop, RTL, Interaction States, Accessibility, Usability, Content Design), and all 37 official M3 Baseline & M3 Expressive components. Use whenever creating or reviewing web apps, dashboards, landing pages, design systems, themes, or animations in Vanilla HTML/CSS, React, Next.js, Tailwind CSS, or MUI (@mui/material), or when the user mentions Material Design 3, M3, M3 Expressive, Material UI, design tokens, spacing precision, or eliminating AI UI slop.
 ---
 
-# Material 3 Web Design
+# Material 3 Web Design (Full `m3.material.io` Specification)
 
-A portable, framework-agnostic Material Design 3 (M3) engineering skill for web apps. It uses CSS Custom Properties (`--md-sys-*`) as a single source of truth so agents produce cohesive, accessible, zero-slop interfaces across Vanilla CSS, Tailwind CSS, React, and MUI (`@mui/material`).
+A comprehensive, framework-agnostic **Material Design 3 (M3 Baseline + M3 Expressive)** engineering skill for the web. It uses CSS Custom Properties (`--md-sys-*`) as a single source of truth so agents build cohesive, accessible, zero-slop UIs across Vanilla CSS, Tailwind CSS (v4/v3), React, Next.js, and MUI (`@mui/material`).
 
-## When to Use
+## Global Mode Selection (Standard vs. Expressive)
 
-- Building a new web app, page, dashboard, or component library with Material Design 3 or Material UI
-- Auditing or refactoring an existing UI to fix visual slop, inconsistent spacing, broken contrast, or generic animations
-- Setting up a light/dark design token system, responsive multi-pane layout, or M3 motion scheme
-- Mapping M3 specifications (`m3.material.io`) into Vanilla CSS, Tailwind CSS, or React MUI themes
+Set the global motion/visual posture ONCE at the document root (`<html data-theme="light|dark" data-contrast="standard|high" data-m3-motion="standard|expressive" data-m3-density="0|-1|-2">`). **Never mix Standard and Expressive motion schemes on the same screen.**
 
-## Mode Selection (Standard vs. Expressive)
+- **M3 Standard (default):** Calm, functional, minimal spatial overshoot (`ζ = 0.9`), Baseline typography, restrained containers. Best for dashboards, SaaS, admin panels, and productivity tools.
+- **M3 Expressive (opt-in):** Spring physics with tactile spatial overshoot (`ζ = 0.6–0.8`), Emphasized & Editorial typography, bolder shape contrast (35 predefined shapes, shape morphing), Segmented Lists, Connected Button Groups, Split Buttons, FAB Menus, Docked/Floating Toolbars, Loading Indicators, Wavy Progress, and Scroll Fields. Best for consumer apps, media, onboarding, and hero moments.
 
-Default to **M3 Standard** unless the user asks for an expressive, playful, consumer-facing, or hero/editorial UI.
+---
 
-- **M3 Standard (default):** Calm, utilitarian, minimal overshoot in motion, baseline typography, restrained surfaces. Best for dashboards, SaaS, admin tools, productivity apps, and data-heavy workflows.
-- **M3 Expressive (opt-in):** Spring physics with subtle overshoot on spatial movement, emphasized type styles for headings/selections, bolder shape contrast and press/select shape morphing. Best for consumer apps, media, onboarding, and hero moments.
+## Reference Routing Map (Progressive Disclosure)
 
-Never mix Standard and Expressive motion schemes on the same screen. Set the scheme once at the root (`data-m3-motion="standard"` or `"expressive"`).
+Load ONLY the reference files relevant to the current task — every section of `https://m3.material.io/` is mapped below:
 
-## Core Workflow
+| Domain on `m3.material.io` | Reference File to Load | Covers |
+| :--- | :--- | :--- |
+| **Starter Tokens Stylesheet** | `assets/m3-tokens.css` | Light/Dark + High Contrast + 40+ Color Roles (incl. Fixed/Dim/Bright), Official Spacing (`space0`–`space1000`), 10-Step Shape, Elevation 0–5, 30 Type Styles, Standard/Expressive Motion, Legacy Durations, Material Symbols, Reduced Motion |
+| **Design Tokens, Color, Elevation, Icons** | `references/tokens-and-theming.md` | 3-tier tokens (`ref`/`sys`/`comp`), HCT tonal palettes, 7 Scheme Variants (`Tonal Spot` to `Monochrome`), 40+ Color Roles, Contrast tiers, Elevation 0–5 matrix, Material Symbols (`FILL`/`wght`/`GRAD`/`opsz`, RTL) |
+| **Typography & Shape** | `references/typography-and-shape.md` | 15 Baseline + 15 Emphasized type styles, variable font axes, Editorial Treatments, 200% text resizing & truncation, 10-step corner scale, Asymmetric corners, Optical roundness (`outer - padding`), 35 Expressive shapes & morphing |
+| **Spacing, Layout, Desktop & RTL** | `references/layout-and-spacing.md` | Official `md.sys.measurement.space*` (`space100 = 8px` 1x base), proximity math, 5 Breakpoints & swap matrix, Scaffold (Bars/Rails/Panes), 3 Canonical Layouts (List-Detail, Supporting Pane, Feed), Density (`0/-1/-2`), Desktop Foundations, Bidirectionality/RTL logical properties |
+| **Motion Physics & Transitions** | `references/motion-and-animation.md` | Spring physics (`stiffness`/`dampingRatio`) for Standard & Expressive Spatial/Effects, Web CSS cubic-bezier fallbacks, all 16 Legacy Durations & 6 Easings, 4 Transition Patterns (Container Transform, Shared Axis, Fade Through, Fade), choreography & `prefers-reduced-motion` |
+| **Interaction, A11y, Content, Usability** | `references/foundations-interaction-a11y-content.md` | All 6 States & State Layers (`8%/10%/10%/16%`), multimodal inputs/gestures/selection, WCAG contrast/focus/ARIA, UX Writing & Content Design (sentence case, action verbs, errors, alt text, localization), applying M3 Expressive with restraint |
+| **Components 1–14: Actions & Navigation** | `references/components-actions-navigation.md` | App bars (Small/Center/Medium/Large/Search), Common buttons (5 styles × 5 sizes), Button groups (Standard/Connected), FAB, Extended FAB, FAB Menu, Icon buttons (5 sizes × 3 widths), Segmented buttons, Split button, Navigation bar, Navigation rail, Navigation drawer, Tabs, Toolbars (Docked/Floating) |
+| **Components 15–24: Inputs & Pickers** | `references/components-inputs-selection.md` | Checkbox, Chips (Assist/Filter/Input/Suggestion), Date pickers (Docked/Modal/Range), Radio button, Scroll fields, Search (Bar & View), Sliders (XS–XL, Centered/Range/Vertical), Switch, Text fields (Filled/Outlined), Time pickers (Dial/Input) |
+| **Components 25–37: Containment, Feedback & Anti-Slop** | `references/components-containment-feedback.md` | Badges, Bottom sheets, Cards, Carousel (5 layouts), Dialogs (Basic/Full-screen), Divider, Lists (Baseline & Expressive Segmented), Loading indicator, Menus (Standard/Vibrant), Progress indicators (Linear/Circular, Flat/Wavy), Side sheets, Snackbar, Tooltips (Plain/Rich), Data Tables, Anti-Slop Matrix |
+| **Framework Wiring** | `references/web-stack-adapters.md` | Vanilla CSS + logical RTL + state layer mixin, Tailwind v4 `@theme` & v3 config, React + MUI (`@mui/material`) v6/v7 theme overrides, Motion/Framer Motion spring map |
 
-### Step 1: Initialize the Token Foundation
+---
 
-Never write raw hex colors, arbitrary pixel radii, or ad-hoc `box-shadow` values inside components.
+## Core Execution Workflow
 
-1. Load `references/tokens-and-theming.md` for the complete M3 token rules and `assets/m3-tokens.css` as the canonical starter stylesheet.
-2. Load `references/web-stack-adapters.md` to bind `--md-sys-*` tokens to the project's stack (Vanilla CSS, Tailwind v4/v3, or MUI `createTheme`).
-3. Enforce strict color role pairing: every fill must pair with its matching `on-*` token (for example, `--md-sys-color-primary-container` with `--md-sys-color-on-primary-container`). Never pair an accent fill with generic `--md-sys-color-on-surface`.
-4. Build visual hierarchy with the 5 surface container tiers (`surface-container-lowest` through `surface-container-highest`) instead of stacking drop shadows or deprecated M2 surface tint overlays.
+### Step 1: Establish Tokens, Color Roles & Icons
+1. Copy or import `assets/m3-tokens.css` and adapt the stack using `references/web-stack-adapters.md`.
+2. Pair every container color with its exact `on-*` counterpart (`primary-container` + `on-primary-container`). Use Fixed roles (`*-fixed`) only when tonal lightness must remain identical in Light and Dark themes.
+3. Build depth via the 5 `surface-container-*` tiers rather than stacking shadows or legacy M2 surface tint overlays.
+4. Use ONE Material Symbols style (Outlined, Rounded, or Sharp) with matched `opsz`, `FILL: 0 -> 1` on active states, and `GRAD: -25` in Dark mode.
 
-### Step 2: Calculate Layout, Breakpoints, and Spacing
+### Step 2: Architect Scaffold, Breakpoints, Spacing & Desktop/RTL Ergonomics
+1. Build with the M3 **Scaffold** (Bars, Rails, Panes) across all 5 breakpoints: **Compact** (`<600px`, 16px margin), **Medium** (`600–839px`, 24px margin), **Expanded** (`840–1199px`), **Large** (`1200–1599px`), **Extra-large** (`>=1600px`). Separate panes by `24px`.
+2. Snap all padding, margin, and gap values to the official spacing scale (`space100 = 8px` base; nested `2, 4, 6, 10, 12px`; structural `16, 20, 24, 32, 40, 48, 56, 64px`) and enforce `internal <= related < unrelated`.
+3. Follow Desktop rules on wide screens (cap single-pane width to `840px` / prose to `40–65ch`, use multi-pane List-Detail / Supporting Pane / Feed, add hover states and keyboard/arrow navigation) and use CSS logical properties (`padding-inline`, `inset-inline-start`) for RTL readiness.
+4. Enforce `48x48px` touch targets (`44x44px` pointer-only desktop) spaced at least `8px` apart.
 
-Load `references/layout-and-spacing.md` before laying out any page or container.
+### Step 3: Implement Canonical Components, Typography, Shape & Content
+1. Consult the matching component manual (`components-actions-navigation.md`, `components-inputs-selection.md`, or `components-containment-feedback.md`) for exact measurements — never eyeball heights, radii, or padding.
+2. Calculate nested corner radii using **optical roundness**: `inner_radius = max(0, outer_radius - padding)`.
+3. Implement all 6 interaction states via content-colored state layers (`+8%` hover, `+10%` focus/press, `+16%` drag) and a visible `3px` `:focus-visible` ring.
+4. Follow M3 Content Design: sentence case everywhere (never ALL CAPS), specific verb button labels, error copy stating what went wrong + how to fix it, and contextual alt text.
 
-1. Target M3's 5 breakpoints: **Compact** (`<600px`, 1 pane, 16px margin), **Medium** (`600-839px`, 1-2 panes, 24px margin), **Expanded** (`840-1199px`, 1-2 panes, 24px margin), **Large** (`1200-1599px`, 1-2 panes, 24px margin), and **Extra-large** (`>=1600px`, 1-3 panes, 24px margin).
-2. Snap all spacing, padding, gaps, and component dimensions to the **4px base grid** (preferring multiples of **8px** for structural rhythm: 8, 12, 16, 24, 32, 48). Separate layout panes by **24px**.
-3. Swap navigation and overlay components ergonomically across breakpoints (for example, bottom Navigation Bar on Compact -> Collapsed Navigation Rail on Medium/Expanded -> Expanded Navigation Rail on Large/Extra-large; Bottom Sheet on Compact -> Menu on Medium+).
-4. Enforce interactive hit targets: at least **48x48px** for touch (minimum **44x44px** for pointer-only desktop), separated by at least **8px**.
-5. Keep body prose readable at **40-60ch** (max 65ch) per line.
+### Step 4: Apply Motion Physics & Transitions
+1. Separate **Spatial** (transform, scale, border-radius — spring curves) from **Effects** (opacity, color, shadow — NEVER overshoot, `ζ = 1.0`).
+2. Match transition patterns to navigation hierarchy: Container Transform, Shared Axis (forward/back), Fade Through (top-level tabs/nav), Fade (dialogs/menus/snackbars). Keep exits shorter (`150–200ms`) than enters (`350–500ms`).
+3. Never use `transition: all` or generic CSS `ease`/`ease-in-out`; always support `@media (prefers-reduced-motion: reduce)`.
 
-### Step 3: Build Canonical Components and Shape Optical Roundness
-
-Load `references/components-and-patterns.md` when implementing buttons, cards, inputs, navigation, dialogs, lists, chips, or FABs.
-
-1. Preserve exact M3 anatomy and measurements (for example, default Small Button is 40px tall with 16px horizontal padding, 20px icon, 8px icon-label gap, full radius, and sentence-case label; Cards use 12px radius and 16px padding).
-2. Calculate nested corner radii using **optical roundness**: `inner_radius = max(0, outer_radius - padding)`. Never apply the same radius to both a parent container and its padded child.
-3. Implement interactive feedback via **state layers** (`+8%` hover, `+10%` focus, `+10%` press, `+16%` drag) using the element's content (`on-*`) color, not by arbitrarily darkening hex colors.
-4. Use `--md-sys-color-outline` for functional boundaries (text fields, interactive borders) and `--md-sys-color-outline-variant` for decorative dividers and card outlines.
-
-### Step 4: Apply M3 Motion Physics
-
-Load `references/motion-and-animation.md` before writing any transition, keyframe, or JS animation.
-
-1. Split animations into **Spatial** (position, size, scale, rotation, corner radius) and **Effects** (opacity, color, elevation shadow). Effects tokens must NEVER overshoot.
-2. Pick speed by element footprint: **fast** (small controls/micro-interactions), **default** (most UI elements), **slow** (full-screen or large-pane transitions).
-3. Keep exit/dismiss transitions shorter than enter transitions so users are never blocked waiting to move on.
-4. Respect `@media (prefers-reduced-motion: reduce)` by disabling spatial bounce/translation and falling back to short opacity fades (`150ms`).
-
-### Step 5: Run the Anti-Slop Quality Gate
-
-Before finishing any UI task, run the bundled static auditor against generated or modified files:
+### Step 5: Run the Mandatory Anti-Slop Quality Gate
+Run the static auditor against every generated or edited UI file before finishing:
 
 ```bash
 python3 scripts/audit_m3_ui.py <path-to-src-or-file>
 ```
 
-Fix every reported error and verify these visual checks:
+Fix every `[TOKEN]`, `[SPACING]`, `[SHAPE]`, `[ELEVATION]`, `[MOTION]`, `[M3-TYPOGRAPHY]`, `[ANTI-SLOP]`, `[A11Y]`, and `[A11Y-MOTION]` violation before delivering.
 
-- Zero raw hex/rgb colors outside the token definition file
-- Zero arbitrary off-grid spacing values (such as 5px, 7px, 10px, 13px, 15px, 18px, 22px)
-- Zero generic CSS `ease`, `linear`, or `ease-in-out` on UI transitions (except continuous spinners)
-- Zero AI slop clichés: no unrequested neon glows, no rainbow/purple-blue SaaS gradients, no glassmorphism blur soup over busy backgrounds, no ALL-CAPS button labels, no heavy shadows on flat cards, and no decorative icons slapped next to every heading
+---
 
-## Gotchas
+## High-Impact Gotchas
 
-- **M2 vs. M3 drift:** Many models default to Material Design 2 habits (36px buttons with 4px corners, ALL-CAPS button text, `surface` tint overlays, heavy shadows on every card). M3 uses 40px pill buttons with sentence case, tonal surface containers, and minimal shadows.
-- **Outline vs. Outline Variant:** Using `outline` for dividers makes UIs look harsh and cluttered; using `outline-variant` for text field borders fails 3:1 contrast. Keep their roles strictly separated.
-- **Expressive overuse:** Expressive motion and large shapes (`28px-48px`) create hierarchy only when contrasted against calm, structured content. Never apply `extra-large` or `full` corners to dense data cards or tables.
-- **Nested radius math:** Putting a `12px` card inside a `12px` container with `16px` padding creates awkward pinch gaps. Always apply `outer - padding = inner` (or snap to the nearest M3 shape token).
+- **Legacy M2 drift:** Avoid `36px` ALL-CAPS `4px`-radius buttons, surface-tint overlays, and heavy shadows on flat cards. M3 uses `40px` pill buttons in sentence case, tonal surface containers, and minimal elevation.
+- **Deprecated baseline components in M3 Expressive:** Replace **Bottom App Bar** -> **Docked/Floating Toolbars**; speed-dial FAB stacks -> **FAB Menu**; baseline **Segmented Buttons** -> **Connected Button Groups**; indeterminate circular spinners -> **Loading Indicator** (for 200ms–5s waits).
+- **Outline vs. Outline Variant:** `--md-sys-color-outline` (3:1) is ONLY for functional interactive borders (text fields, checkboxes, outlined buttons); `--md-sys-color-outline-variant` is ONLY for decorative dividers and outlined card hairlines.
+- **Expressive restraint:** Expressive shapes (`20px–48px`, 35 organic shapes), editorial type, and spring overshoot work ONLY when contrasted against calm neutral surfaces and disciplined grids. Never apply them to dense data tables or every card on screen.

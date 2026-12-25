@@ -1,130 +1,144 @@
-# Material 3 Design Tokens & Theming Reference
+# Material 3 Design Tokens, Color, Elevation & Icons Reference
 
-Material Design 3 uses a 3-tier token architecture so visual style stays decoupled from component logic:
-
-1. **Reference tokens (`--md-ref-*`):** Raw palette tones, font families, and base measurements. Never use directly in components.
-2. **System tokens (`--md-sys-*`):** Semantic roles for color, typography, shape, elevation, motion, and state. This is where light/dark theming and Standard/Expressive switching happen.
-3. **Component tokens (`--md-comp-*`):** Optional component-level overrides that point to `--md-sys-*` tokens.
+Covers `m3.material.io/foundations/design-tokens`, `styles/color`, `styles/elevation`, and `styles/icons`.
 
 ---
 
-## 1. Color Roles (26 Standard + Key Add-ons)
+## 1. Three-Tier Design Token Architecture
 
-Always pair background/container roles with their exact `on-*` counterpart to guarantee accessible contrast (minimum 3:1 for UI/large text, 4.5:1 for normal text).
+Material Design 3 strictly decouples visual decisions from component markup using 3 token tiers:
 
-### Accent Roles
-
-| Group | Roles | Usage |
-| :--- | :--- | :--- |
-| **Primary** | `primary`, `on-primary`, `primary-container`, `on-primary-container` | Highest-emphasis actions: Filled buttons, FABs, active switches, key indicators. |
-| **Secondary** | `secondary`, `on-secondary`, `secondary-container`, `on-secondary-container` | Less prominent controls: Tonal buttons, filter chips, active nav indicators. |
-| **Tertiary** | `tertiary`, `on-tertiary`, `tertiary-container`, `on-tertiary-container` | Contrasting accents for balance or special callouts: badges, complementary highlights. |
-| **Error** | `error`, `on-error`, `error-container`, `on-error-container` | Static semantic alert role (does not shift with dynamic brand hue). Adapts to light/dark. |
-
-### Surface Hierarchy (Replaces Deprecated M2 Surface Tint)
-
-Use the 5 surface container levels to express depth and nesting without heavy shadows. Keep region-to-surface mappings consistent across breakpoints.
-
-| Role | Light Theme Intent | Dark Theme Intent | Typical Usage |
+| Tier | Naming Pattern | Example | Rule for Agents |
 | :--- | :--- | :--- | :--- |
-| `surface` | Default page canvas | Default dark canvas | Main body background |
-| `surface-container-lowest` | Purest / lightest container | Deepest dark container | Cards on elevated surfaces, recessed inputs |
-| `surface-container-low` | Subtle lift | Subtle lift | Elevated cards, elevated buttons, side sheets |
-| `surface-container` | Default component surface | Default component surface | Navigation bar, navigation rail, menus |
-| `surface-container-high` | Emphasized container | Emphasized container | Dialogs, search bars, date pickers |
-| `surface-container-highest` | Highest neutral emphasis | Highest neutral emphasis | Filled cards, active input containers, switch tracks |
-| `on-surface` | Primary text & icons | Primary text & icons | Headings, body copy, active icons |
-| `on-surface-variant` | Secondary text & icons | Secondary text & icons | Supporting text, inactive nav icons, captions |
-
-Optional add-on surface roles: `surface-dim` (dimmest surface in both light and dark) and `surface-bright` (brightest surface in both light and dark).
-
-### Inverse, Outline & Scrim
-
-- `inverse-surface` / `inverse-on-surface` / `inverse-primary`: High-contrast temporary feedback surfaces such as Snackbars and plain tooltips.
-- `outline`: Functional 3:1 boundaries (outlined text fields, checkboxes, radio rings, interactive borders).
-- `outline-variant`: Decorative 1px hairlines (dividers, outlined card borders where inner text already meets 4.5:1 contrast). Never use `outline` for dividers.
-- `scrim`: Modal backdrop overlay (`rgba(0, 0, 0, 0.32)`).
+| **1. Reference (`--md-ref-*`)** | `--md-ref-<category>-<name>` | `--md-ref-palette-primary40`, `--md-ref-typeface-brand` | Raw values (HCT tonal stops, font stacks). **Never reference directly in components.** |
+| **2. System (`--md-sys-*`)** | `--md-sys-<category>-<role>` | `--md-sys-color-primary`, `--md-sys-shape-corner-medium` | Semantic roles that switch automatically across Light/Dark, Contrast levels, and Standard/Expressive modes. **Use these across all UI code.** |
+| **3. Component (`--md-comp-*`)** | `--md-comp-<component>-<part>-<prop>` | `--md-comp-filled-button-container-color` | Optional component-scoped overrides that point strictly to `--md-sys-*` tokens. |
 
 ---
 
-## 2. Typography Scale (15 Baseline + 15 Emphasized)
+## 2. Color System (HCT, Tonal Palettes, Schemes & Contrast)
 
-M3 provides 5 semantic roles across 3 sizes (Large, Medium, Small). Use **Baseline** for standard reading and UI chrome; use **Emphasized** (heavier weight, tighter editorial presence) for M3 Expressive headlines, selected tabs/items, and hero callouts.
+### 2.1 HCT Color Space & 5 Key Tonal Palettes
+M3 uses Google's perceptual **HCT (Hue, Chroma, Tone)** color space where Tone (`0` = pure black to `100` = pure white) directly predicts WCAG contrast ratio:
+- Tone difference **>= 40** guarantees **>= 3:1** contrast (large text, UI icons, borders).
+- Tone difference **>= 50** guarantees **>= 4.5:1** contrast (normal body text).
+- Tone difference **>= 70** guarantees **>= 7:1** contrast (AAA / High Contrast).
 
-| Role | Size | Line Height | Weight (Baseline) | Weight (Emphasized) | Tracking | Typical Use |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Display Large** | 57px | 64px | 400 | 500 | -0.25px | Hero numbers, landing display |
-| **Display Medium** | 45px | 52px | 400 | 500 | 0px | Major section display |
-| **Display Small** | 36px | 44px | 400 | 500 | 0px | Feature hero titles |
-| **Headline Large** | 32px | 40px | 400 | 500 | 0px | Page titles (desktop) |
-| **Headline Medium** | 28px | 36px | 400 | 500 | 0px | Section headers, modal titles |
-| **Headline Small** | 24px | 32px | 400 | 500 | 0px | Dialog titles, compact page headers |
-| **Title Large** | 22px | 28px | 400 | 500 | 0px | Top app bar title |
-| **Title Medium** | 16px | 24px | 500 | 600 | +0.15px | Card titles, pane headers |
-| **Title Small** | 14px | 20px | 500 | 600 | +0.1px | Subheaders, list section labels |
-| **Body Large** | 16px | 24px | 400 | 500 | +0.5px | Primary long-form body copy |
-| **Body Medium** | 14px | 20px | 400 | 500 | +0.25px | Default UI body text, table cells |
-| **Body Small** | 12px | 16px | 400 | 500 | +0.4px | Captions, timestamps, helper text |
-| **Label Large** | 14px | 20px | 500 | 600 | +0.1px | Buttons, tabs, chips |
-| **Label Medium** | 12px | 16px | 500 | 600 | +0.5px | Navigation labels, badges |
-| **Label Small** | 11px | 16px | 500 | 600 | +0.5px | Micro badges, keyboard hints |
+From 1 or more brand seed colors, M3 derives **5 tonal palettes** (each with 13 standard tone stops: `0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99, 100`, plus surface intermediates `4, 6, 12, 17, 22, 24, 87, 92, 94, 96, 98`) plus a static **Error** palette:
+1. **Primary:** Brand key accent.
+2. **Secondary:** Less prominent, lower-chroma companion accent.
+3. **Tertiary:** Contrasting hue for balance, badges, and complementary highlights.
+4. **Neutral:** Page canvases, surface container tiers, primary text.
+5. **Neutral Variant:** Outlines, dividers, secondary text, variant surfaces.
+6. **Error:** Semantic red (static hue, adapts tone for Light/Dark and contrast).
 
-Font stack rules:
-- Use a clean variable geometric or humanist sans-serif for `--md-ref-typeface-brand` (Display/Headline) and `--md-ref-typeface-plain` (Body/Label), such as `Roboto Flex`, `Inter`, `Plus Jakarta Sans`, or `Be Vietnam Pro` (strong Vietnamese diacritics support).
-- Always include `font-variant-numeric: tabular-nums;` on KPI numbers, prices, and data tables.
+### 2.2 Choosing a Color Scheme Variant (7 Official Styles)
+When generating tokens from a brand seed or dynamic media source (via Material Color Utilities / Material Theme Builder), choose one of the 7 official M3 scheme variants:
 
----
-
-## 3. Shape Scale (10-Step Corner Radius)
-
-| Token | Value | Typical Components |
+| Scheme Variant | Visual Character | Best Use Case |
 | :--- | :--- | :--- |
-| `--md-sys-shape-corner-none` | `0px` | Full-width dividers, full-screen dialogs |
-| `--md-sys-shape-corner-extra-small` | `4px` | Text fields (top corners), tooltips, menus, autocomplete |
-| `--md-sys-shape-corner-small` | `8px` | Chips, small badges, rich tooltips, snackbars |
-| `--md-sys-shape-corner-medium` | `12px` | Cards, small FABs, navigation drawer items (square variant) |
-| `--md-sys-shape-corner-large` | `16px` | Standard FABs, navigation drawers, search views |
-| `--md-sys-shape-corner-large-increased` | `20px` | Expressive medium containers, media tiles |
-| `--md-sys-shape-corner-extra-large` | `28px` | Dialogs, bottom sheets (top corners), large FABs |
-| `--md-sys-shape-corner-extra-large-increased` | `32px` | Expressive hero panels |
-| `--md-sys-shape-corner-extra-extra-large` | `48px` | Expressive showcase frames |
-| `--md-sys-shape-corner-full` | `9999px` | Pill buttons, icon buttons, switches, sliders, avatars, active nav pills |
+| **Tonal Spot (Default)** | Balanced chroma, subtle hue harmony, high legibility | General apps, dashboards, SaaS, productivity |
+| **Vibrant** | Boosted chroma, wide tertiary hue contrast | Consumer, playful, high-energy branded products |
+| **Expressive** | Intentional unexpected hue rotations for secondary/tertiary | Editorial, creative tools, M3 Expressive showcases |
+| **Fidelity** | Preserves exact seed hue & high chroma in primary | Strict brand-compliance apps where exact brand hex matters |
+| **Content** | Extracts exact mood from dynamic media (album art, hero photo) while safeguarding contrast | Media players, readers, photo/gallery apps |
+| **Neutral** | Very low chroma, soft muted earthy/gray tones | Reading apps, minimalist utilities, content-first workspaces |
+| **Monochrome** | Near-zero chroma grayscale | Pure editorial monochrome, high-focus writing/data tools |
 
-### Optical Roundness Formula
+### 2.3 Complete Color Roles Catalog (40+ Semantic Roles)
 
-When nesting rounded containers with padding between them, never reuse the exact same corner radius:
+Always pair every container/fill role with its exact `on-*` counterpart. Never put generic `on-surface` text on a `primary` or `error` fill.
 
-```text
-inner_radius = max(0, outer_radius - padding)
-```
+#### Accent Roles (Primary, Secondary, Tertiary, Error)
+| Group | Roles | Light Tone (Base / On / Container / On-Container) | Dark Tone (Base / On / Container / On-Container) | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary** | `primary`, `on-primary`, `primary-container`, `on-primary-container` | 40 / 100 / 90 / 30 (or 10) | 80 / 20 / 30 / 90 | Highest-emphasis CTAs: Filled buttons, FABs, active toggles/switches, active sliders |
+| **Secondary** | `secondary`, `on-secondary`, `secondary-container`, `on-secondary-container` | 40 / 100 / 90 / 30 (or 10) | 80 / 20 / 30 / 90 | Supporting controls: Tonal buttons, filter chips, active nav pill indicators |
+| **Tertiary** | `tertiary`, `on-tertiary`, `tertiary-container`, `on-tertiary-container` | 40 / 100 / 90 / 30 (or 10) | 80 / 20 / 30 / 90 | Complementary highlights: badges, accent callouts, split/vibrant toolbar accents |
+| **Error** | `error`, `on-error`, `error-container`, `on-error-container` | 40 / 100 / 90 / 30 (or 10) | 80 / 20 / 30 / 90 | Destructive actions, validation errors, notification badges |
 
-Example: A `28px` outer sheet with `16px` padding should contain `12px` (`--md-sys-shape-corner-medium`) inner cards.
+#### Fixed Accent Roles (Consistent Tone Across Light & Dark)
+Use Fixed roles when a branded element, badge, or colored card must keep the **exact same tonal lightness** in both Light and Dark themes (instead of inverting):
+- `primary-fixed` (Tone 90) & `primary-fixed-dim` (Tone 80 — subtle pressed/elevated step)
+- `on-primary-fixed` (Tone 10 — highest contrast text/icon) & `on-primary-fixed-variant` (Tone 30 — lower emphasis text/icon)
+- Identical sets exist for **Secondary** (`secondary-fixed`, `secondary-fixed-dim`, `on-secondary-fixed`, `on-secondary-fixed-variant`) and **Tertiary** (`tertiary-fixed`, `tertiary-fixed-dim`, `on-tertiary-fixed`, `on-tertiary-fixed-variant`).
+
+#### Surface Hierarchy (Replaces Deprecated M2 Surface Tint Overlays)
+Never layer white alpha overlays on dark backgrounds or stack shadows to show hierarchy. Map layout regions to these 8 surface roles consistently across breakpoints:
+
+| Role | Light Tone | Dark Tone | Typical Usage |
+| :--- | :---: | :---: | :--- |
+| `surface` | 98 | 6 | Main page canvas / viewport backdrop |
+| `surface-dim` | 87 | 6 | Dimmest surface in both Light & Dark (recessed panes, secondary backdrops) |
+| `surface-bright` | 98 | 24 | Brightest surface in both Light & Dark (highlighted panels in dark mode) |
+| `surface-container-lowest` | 100 | 4 | Purest contrast cards on elevated surfaces, recessed input wells |
+| `surface-container-low` | 96 | 10 | Elevated cards, elevated buttons, navigation drawer, side sheets |
+| `surface-container` | 94 | 12 | Default navigation bar, navigation rail, menus, scrolled top app bar |
+| `surface-container-high` | 92 | 17 | Dialogs, search bar, date/time pickers, rich tooltips |
+| `surface-container-highest` | 90 | 22 | Filled cards, filled text field containers, unselected switch tracks |
+| `on-surface` | 10 | 90 | Primary headings, body text, active icons |
+| `on-surface-variant` | 30 | 80 | Secondary text, captions, inactive icons, helper text |
+
+#### Utility, Inverse & Custom Semantic Roles
+- **Inverse:** `inverse-surface`, `inverse-on-surface`, `inverse-primary` — high-contrast ephemeral surfaces (Snackbars, plain tooltips, inverted callouts).
+- **Outlines:**
+  - `outline` (Light Tone 50 / Dark Tone 60): **Functional 3:1 boundaries** (outlined text fields, checkboxes, radio rings, switch borders, outlined buttons).
+  - `outline-variant` (Light Tone 80 / Dark Tone 30): **Decorative 1px hairlines** (dividers, outlined card borders). **Never use `outline-variant` for input borders; never use `outline` for dividers.**
+- **Scrim & Shadow:** `scrim` (`rgba(0, 0, 0, 0.32)` modal backdrop), `shadow` (`#000000` drop-shadow source).
+- **Custom / Extended Semantic Colors (Success, Warning, Info):** When a product needs `success`, `warning`, or `info` roles, define all 4 slots (`--md-sys-color-success`, `--md-sys-color-on-success`, `--md-sys-color-success-container`, `--md-sys-color-on-success-container`) and optionally harmonize their hue subtly toward the primary brand hue so they don't clash.
+
+### 2.4 Contrast Levels (Standard, Medium, High)
+M3 supports 3 user-accessible contrast tiers:
+- **Standard (default):** Meets WCAG AA (4.5:1 text, 3:1 UI).
+- **Medium:** Tightens tonal separation for improved readability (targeting ~5.5-6:1).
+- **High (`data-contrast="high"` / `@media (prefers-contrast: more)`):** Targets WCAG AAA (7:1+ text, sharper outlines, solid high-contrast container pairs).
 
 ---
 
-## 4. Elevation Levels (0 to 5)
+## 3. Elevation System (Tonal + Shadow Depth)
 
-Avoid arbitrary multi-layer shadows. M3 uses subtle shadows only when separation from scrolling content or interaction feedback is required. Hovering an elevated control raises it by **+1 level**.
+Elevation represents relative z-axis distance between surfaces. M3 combines **surface container tone steps** with **minimal shadows** (Levels 0 to 5).
 
-| Level | Z-Height | Resting Components |
-| :--- | :--- | :--- |
-| **Level 0** | `0dp` | Default app bar, filled/tonal/outlined buttons, filled/outlined cards, chips, lists, nav rail, tabs |
-| **Level 1** | `1dp` | Elevated buttons, elevated cards, elevated chips, banners, modal bottom/side sheets, modal nav drawer |
-| **Level 2** | `3dp` | Scrolled top app bar, menus, navigation bar, rich tooltips, toolbars |
-| **Level 3** | `6dp` | Modal dialogs, FAB, Extended FAB, search bar, date/time pickers |
-| **Level 4** | `8dp` | Hover state for Level 3 components (such as hovered FAB) |
-| **Level 5** | `12dp` | Dragged or highest temporary emphasis state (not assigned at rest) |
+### 3.1 Elevation Levels & Component Mapping
+
+| Level | Z-Height | Token | Resting Components |
+| :---: | :---: | :--- | :--- |
+| **Level 0** | `0dp` | `--md-sys-elevation-0` | Default top app bar, filled/tonal/outlined/text buttons, filled & outlined cards, flat chips, lists, nav rail, standard side sheet, tabs, checkboxes, switches |
+| **Level 1** | `1dp` | `--md-sys-elevation-1` | Elevated buttons, elevated cards, elevated chips, banners, modal bottom sheet, modal side sheet, modal navigation drawer |
+| **Level 2** | `3dp` | `--md-sys-elevation-2` | Scrolled-under top app bar, menus, navigation bar, rich tooltips, docked/floating toolbars |
+| **Level 3** | `6dp` | `--md-sys-elevation-3` | Modal dialogs, FAB, Extended FAB, search bar & search view, date & time pickers |
+| **Level 4** | `8dp` | `--md-sys-elevation-4` | Hovered state for Level 3 components (FAB / Extended FAB hover) |
+| **Level 5** | `12dp` | `--md-sys-elevation-5` | Dragged state for elevated cards/items or highest temporary emphasis (never assigned at rest) |
+
+### 3.2 Elevation Rules
+1. **Interactive elevation deltas:** Hovering an elevated component raises it by **+1 level** (e.g., Elevated Card Level 1 -> Level 2; FAB Level 3 -> Level 4). Pressing returns to resting level; dragging raises to Level 4 or 5.
+2. **Dark theme depth:** Shadows are subtle on dark surfaces; rely primarily on distinct `surface-container-*` tone steps (`lowest` -> `highest`) so layered sheets, menus, and dialogs remain clearly separated.
+3. **Never combine heavy shadow + visible border + tonal fill** on the same card. Pick ONE containment mechanism (Elevated, Filled, or Outlined).
+4. **Scrims:** Modal overlays (dialogs, modal bottom/side sheets, modal nav drawers) sit above a `--md-sys-color-scrim` (`rgba(0,0,0,0.32)`) layer that dims underlying content and blocks background clicks.
 
 ---
 
-## 5. Interaction States & State Layers
+## 4. Iconography (Material Symbols Variable Font)
 
-Interactive states apply a translucent overlay (state layer) tinted with the component's **content color** (`on-primary`, `on-surface`, etc.) on top of the container fill.
+M3 standardizes on **Material Symbols** (Google Fonts variable icon font) rather than legacy static Material Icons.
 
-| State | State Layer Opacity | Notes |
-| :--- | :--- | :--- |
-| **Hover** | `0.08` (8%) | Also elevate +1 level on elevated buttons/cards/FABs |
-| **Focus** | `0.10` (10%) | Pair with a visible `2px` or `3px` focus ring (`outline` or `secondary`) for keyboard accessibility (`:focus-visible`) |
-| **Pressed** | `0.10` (10%) | Triggers ripple (or subtle shape morph in M3 Expressive) |
-| **Dragged** | `0.16` (16%) | Raise elevation to Level 4 or 5 |
-| **Disabled** | Container `0.12` (12%), Content `0.38` (38%) | Both use `on-surface` at reduced alpha; disable pointer events and elevation |
+### 4.1 Choosing One Icon Style
+Pick **ONE** style across the entire product (never mix styles on the same screen):
+- **Outlined:** Crisp, versatile, best for dashboards, productivity, and dense web UIs.
+- **Rounded:** Softer terminals, pairs naturally with friendly/M3 Expressive rounded typography and shapes.
+- **Sharp:** Crisp 90-degree corners, suited for utilitarian, architectural, or editorial designs.
+
+### 4.2 The 4 Variable Font Axes (`font-variation-settings`)
+
+| Axis | Range / Stops | Default | M3 Usage Rule |
+| :--- | :--- | :---: | :--- |
+| **`FILL`** | `0` (outlined) to `1` (filled) | `0` | Animate `0 -> 1` for active/selected states (active nav bar/rail destination, favorited heart, toggled icon button). |
+| **`wght`** | `100` to `700` | `400` | Match icon stroke weight to adjacent typography weight (`300` for light display, `400` standard UI, `500-600` emphasized labels). |
+| **`GRAD`** | `-25`, `0`, `200` | `0` | Fine-tunes visual thickness **without shifting bounding box**. Use **`-25`** on dark backgrounds to counter optical halation; use **`200`** for subtle emphasis. |
+| **`opsz`** | `20`, `24`, `40`, `48` | `24` | Always match `opsz` to rendered pixel size (`20px` in dense buttons/chips, `24px` standard UI, `40px`/`48px` hero/empty states) so stroke weight stays optically consistent. |
+
+### 4.3 Sizing, Keylines & RTL Mirroring
+- **Standard sizes:** `18px` (chips, small badges), `20px` (Small/XS buttons, dense desktop tables), `24px` (default UI, nav items, inputs, Medium buttons), `32px-48px` (Large/XL buttons, empty states, hero callouts).
+- **Grid & padding:** Icons sit on a `24x24px` optical grid with `2px` live-area trim (`20x20px` keyline). Never stretch aspect ratios.
+- **RTL Mirroring:** Mirror directional icons when `dir="rtl"` (`arrow_back`, `arrow_forward`, `chevron_right`, `reply`, `redo`, `undo`, `format_list_bulleted`, `send`). **Do NOT mirror** universal/non-directional icons (`check`, `close`, `search`, `schedule`/clocks, `play_arrow` media playback, checkmarks, brand logos).
+- **Accessibility:** Decorative icons paired with visible text must have `aria-hidden="true"`. Standalone icon-only controls MUST have an explicit `aria-label` and `48x48px` hit target.
