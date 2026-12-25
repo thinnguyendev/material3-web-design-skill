@@ -89,7 +89,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 28. **Carousel:**
     - [ ] `28px` item radius, `8px` gap; Desktop (`>=840px`) MUST include hover Prev/Next arrows, "Show all" control, and `Shift+Wheel` / keyboard arrow support
 29. **Dialogs / Popups & Alert Boxes:**
-    - [ ] Basic: `280–560px` width, `28px` radius, `24px` padding, `surface-container-high`, Level 3, scrim, `Headline Small` (`24px`) title, trailing `Text` actions (`8px` gap), destructive actions clearly styled (`error` + specific verb, never `"Yes"`/`"OK"`), `aria-labelledby`, focus trap + restore on close (P0 if no focus trap/Escape!)
+    - [ ] Basic: `280–560px` width, `28px` radius, `24px` padding, **3-cue visual separation** (true `32%` Light / `48%` Dark scrim with solid `--md-sys-color-scrim: #000000` — **P1 if `rgba(...)` causes 10% double-alpha washout!** + Level 3 `--md-sys-elevation-3` shadow + crisp `1px outline-variant` hairline + clear Light/Dark surface contrast `surface-container-lowest`/`surface-container-high`), `Headline Small` (`24px`) title, trailing `Text` actions (`8px` gap), destructive actions clearly styled (`error` + specific verb, never `"Yes"`/`"OK"`), `aria-labelledby`, focus trap + restore on close (P0 if no focus trap/Escape!)
     - [ ] Full-screen Dialog used for complex forms on Compact (`<600px`)
     - [ ] Opening/closing dialog causes **ZERO horizontal layout shift** (`html { scrollbar-gutter: stable; }`) and scrollable dialog body uses `overscroll-behavior: contain`
 30. **Divider:**
@@ -99,7 +99,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 32. **Loading indicator:**
     - [ ] `48x48px` shape-morphing loader (Default or Contained) used for 200ms–5s waits in Expressive mode; respects `prefers-reduced-motion`
 33. **Menus:**
-    - [ ] `112–280px` width, `surface-container` (or Vibrant container), Level 2, `48px` touch / `32–36px` desktop row height, `role="menu"` + arrow keys + `Escape`
+    - [ ] `112–280px` width, **crisp un-scrimmed separation** (Level 2 `--md-sys-elevation-2` shadow + `1px solid outline-variant` hairline + distinct Light `surface-container-lowest`/`surface-container` or Dark `surface-container-high` fill — **P1 if flatly blending with zero shadow & border!**), `48px` touch / `32–36px` desktop row height, `role="menu"` + arrow keys + `Escape`
     - [ ] Opening an anchored Menu/Dropdown MUST **NOT** hide the page scrollbar or shift background layout; scrollable menus use `overscroll-behavior: contain` and M3 thin scrollbar styling
 34. **Progress indicators:**
     - [ ] `4px` (or `8px` Expressive) track, `4px` gap between active `primary` & inactive `secondary-container`, stop dot; Wavy track flattens on pause/100%; `role="progressbar"` + `aria-valuenow`
@@ -109,7 +109,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] **Snackbar:** `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, **strictly 1 on screen (NEVER stacked — P1!)**, non-actionable auto-dismisses `4–10s` (paused on hover/focus), **actionable snackbars (`Undo`/`Retry`) do NOT auto-dismiss**, `role="status"`, sits `16px` above mobile navbar
     - [ ] **Inline Alert Box / Banner:** Uses paired tonal containers (`error-container`/`on-error-container`, `secondary-container`, harmonized warning/success) + leading `24px` icon + front-loaded copy + `role="alert"`/`role="status"` (never color-only!)
 37. **Tooltips:**
-    - [ ] Plain (`24px`, `4px` radius, `inverse-surface`, no links/buttons) vs. Rich (`12px` radius, `surface-container`, Level 2, `max-width: 312px`); `role="tooltip"` + `aria-describedby` + `Escape`
+    - [ ] Plain (`24px`, `4px` radius, `inverse-surface`, no links/buttons) vs. Rich (`12px` radius, Light `surface-container-lowest` / Dark `surface-container-high`, Level 2 + `1px outline-variant` hairline, `max-width: 312px`); `role="tooltip"` + `aria-describedby` + `Escape`
 38. **Web Data Tables (Adaptive Desktop Table -> Mobile Lists/Cards):**
     - [ ] **Desktop (`>= 840px`):** `12px` outer container (`1px outline-variant`), sentence-case headers (`surface-container-low`), horizontal row dividers only, `tabular-nums` end-aligned numbers, `+8%` row hover state layer, trailing row actions visible
     - [ ] **Mobile (`< 600px`):** **ZERO horizontal scroll** for record tables (posts, orders, users) — rows transform into stacked M3 List Items/Cards with **action buttons ALWAYS visible** (top-end `48x48px` trigger or bottom action row) and a dedicated Sort Select/Chip bar replacing `<thead>` (**P0 if row action buttons are clipped off-screen!**; **P1** if users must swipe sideways to read a row or sort headers). If a financial comparison matrix truly requires horizontal scroll, BOTH leading identifier AND trailing action columns MUST be `position: sticky`.

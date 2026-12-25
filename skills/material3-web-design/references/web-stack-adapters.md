@@ -223,6 +223,64 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
 .md-dialog[data-state="closing"] {
   animation: md-dialog-exit 150ms var(--md-sys-motion-easing-emphasized-accelerate) forwards;
 }
+
+/* Crisp Popup / Dialog / Menu Separation (Light & Dark — Zero Blending!) */
+dialog.md-dialog {
+  width: min(560px, calc(100vw - 48px));
+  padding: var(--md-sys-measurement-space-300);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-lowest); /* Crisp bright modal over dimmed Light tables */
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-3);
+  overscroll-behavior: contain;
+}
+[data-theme="dark"] dialog.md-dialog {
+  background: var(--md-sys-color-surface-container-high); /* Elevated Tone 17 above Dark canvas */
+}
+dialog.md-dialog::backdrop {
+  background: var(--md-sys-color-scrim-overlay); /* True 32% Light / 48% Dark scrim */
+}
+
+.md-menu,
+.md-popover {
+  min-width: 112px;
+  max-width: 280px;
+  padding-block: var(--md-sys-measurement-space-100);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small); /* or 16px Expressive */
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: var(--md-sys-elevation-2);
+  overscroll-behavior: contain;
+}
+[data-theme="dark"] .md-menu,
+[data-theme="dark"] .md-popover {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+/* @material/web (<md-dialog>, <md-menu>, <md-outlined-select>) Crisp Separation Override */
+/* CRITICAL: keep --md-sys-color-scrim: #000000 (solid!) in m3-tokens.css so md-dialog renders full 32% scrim */
+/* Note: never apply CSS filter/transform directly on <md-dialog> host (breaks fixed backdrop containment) */
+md-dialog {
+  --md-dialog-container-color: var(--md-sys-color-surface-container-lowest);
+  --md-dialog-container-shape: var(--md-sys-shape-corner-extra-large);
+  --md-sys-color-scrim: #000000;
+}
+[data-theme="dark"] md-dialog {
+  --md-dialog-container-color: var(--md-sys-color-surface-container-high);
+}
+md-menu,
+md-outlined-select::part(menu),
+md-filled-select::part(menu) {
+  --md-menu-container-color: var(--md-sys-color-surface-container-lowest);
+  --md-elevation-level: 2;
+}
+[data-theme="dark"] md-menu,
+[data-theme="dark"] md-outlined-select::part(menu),
+[data-theme="dark"] md-filled-select::part(menu) {
+  --md-menu-container-color: var(--md-sys-color-surface-container-high);
+}
 @media (prefers-reduced-motion: reduce) {
   @keyframes md-snackbar-enter { from { opacity: 0; } to { opacity: 1; } }
   @keyframes md-snackbar-exit  { from { opacity: 1; } to { opacity: 0; } }
@@ -624,8 +682,19 @@ export const m3Theme = createTheme({
         paper: {
           borderRadius: 28,
           padding: 24,
-          backgroundColor: 'var(--md-sys-color-surface-container-high)',
+          backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
+          border: '1px solid var(--md-sys-color-outline-variant)',
           boxShadow: 'var(--md-sys-elevation-3)',
+          '[data-theme="dark"] &': {
+            backgroundColor: 'var(--md-sys-color-surface-container-high)',
+          },
+        },
+      },
+    },
+    MuiBackdrop: {
+      styleOverrides: {
+        root: {
+          backgroundColor: 'var(--md-sys-color-scrim-overlay)',
         },
       },
     },
@@ -642,9 +711,13 @@ export const m3Theme = createTheme({
       styleOverrides: {
         paper: {
           borderRadius: 4,
-          backgroundColor: 'var(--md-sys-color-surface-container)',
+          backgroundColor: 'var(--md-sys-color-surface-container-lowest)',
+          border: '1px solid var(--md-sys-color-outline-variant)',
           boxShadow: 'var(--md-sys-elevation-2)',
           overscrollBehavior: 'contain',
+          '[data-theme="dark"] &': {
+            backgroundColor: 'var(--md-sys-color-surface-container-high)',
+          },
         },
       },
     },

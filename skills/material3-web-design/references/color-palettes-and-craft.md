@@ -48,6 +48,16 @@ Import `assets/m3-palettes.css` immediately after `assets/m3-tokens.css`, then s
 | **Filled Cards / Filled Inputs / Off Switch Track** | `--md-sys-color-surface-container-highest` | `90` | `22` | Highest neutral tonal contrast without accent hue |
 | **Snackbars & Plain Tooltips** | `--md-sys-color-inverse-surface` | `20` | `90` | High-contrast temporary floating feedback |
 
+### 2.3 Floating Overlays, Dialogs, Menus & Popups Separation (Light & Dark Web Optimization)
+*Why popups blend into web backgrounds:* Official M3 assigns `surface-container-high` (Light Tone 92 ≈ `#ece6f0`) to Dialogs and `surface-container` (Light Tone 94 ≈ `#f3edf7`) to Menus, relying on a **`32%` black scrim** + **Level 3/2 shadows**. On the web, two failures frequently destroy edge separation: (1) setting `--md-sys-color-scrim` to `rgba(0,0,0,0.32)` instead of solid `#000000` causes `@material/web` (`<md-dialog>`) to double-multiply alpha (`0.32 × 0.32 = 10%`), dimming a `#ffffff` table to `#e5e5e5` — virtually identical to `surface-container-high`! And (2) non-modal **Menus, Select Dropdowns, Popovers, and Rich Tooltips** have **no scrim**, so a pale gray menu with a weak or missing shadow blends right into white cards/tables underneath.
+
+**Mandatory 3-Cue Overlay Separation Rule (Both Light & Dark Mode):**
+1. **True Scrim Depth (Modals Only):** Keep `--md-sys-color-scrim: #000000` (solid!) so `@material/web` / MUI render a genuine `32%` scrim; for Vanilla CSS `<dialog>::backdrop` or custom `.md-scrim`, use `--md-sys-color-scrim-overlay` (`rgba(0,0,0,0.32)` Light / `rgba(0,0,0,0.48)` Dark).
+2. **Real Elevation Shadow + Crisp `1px` Hairline:** Every floating overlay (`dialog`, `menu`, `listbox`, `popover`, `rich tooltip`) MUST have BOTH its M3 elevation shadow (`--md-sys-elevation-3` for Dialogs; `--md-sys-elevation-2` for Menus/Popovers/Rich Tooltips) AND a crisp **`1px solid var(--md-sys-color-outline-variant)`** perimeter hairline (in Dark Mode, shadows alone vanish against `#141218`; in Light Mode, the hairline sharpens popup edges over dense data tables).
+3. **High-Clarity Container Surface Pairing:**
+   - **Light Mode (Web Optimization over bright white tables/cards):** Use **`--md-sys-color-surface-container-lowest` (`#ffffff`)** (or `surface-container-low`) for crisp high-clarity floating Menus, Dropdowns, Popovers, and Desktop Dialogs so the popup rises **brighter** than the `32%`-dimmed backdrop (`#adadad`) or `surface` canvas — OR if using canonical `surface-container-high` on a Dialog, ALWAYS pair it with true `32%` scrim + `--md-sys-elevation-3` + `1px solid var(--md-sys-color-outline-variant)`.
+   - **Dark Mode:** Always step **UP** in lightness relative to the `#141218` canvas: **`surface-container-high` (Tone 17)** for Dialogs/Menus/Popovers (`surface-container-highest` Tone 22 for nested dropdowns inside a Dialog) + **`1px solid var(--md-sys-color-outline-variant)`** + Dark `--md-sys-elevation-2/3` shadow.
+
 ---
 
 ## 3. Complete Component × State Color Matrix (`Idle / Hover / Focus / Pressed / Active / Disabled / Error`)
@@ -94,6 +104,8 @@ Import `assets/m3-palettes.css` immediately after `assets/m3-tokens.css`, then s
 | **Slider** | Inactive `secondary-container`, Active `primary`, Handle `primary` | `+8% primary` halo | Value pill `inverse-surface` / `inverse-on-surface` | — | Inactive `12% on-surface`, Active/Handle `38% on-surface` |
 | **Inline Alert / Status** | Info: `secondary-container`/`on-secondary-container`; Success: `success-container`/`on-success-container`; Warning: `warning-container`/`on-warning-container` | Action buttons `+8% content` | — | Error: `error-container` / `on-error-container` + `error` icon | — |
 | **Snackbar / Plain Tooltip** | `inverse-surface` / `inverse-on-surface` (Action: `inverse-primary`) | Action `+8% inverse-primary` | — | Never use bright red toast — keep `inverse-surface` or pair with Inline Error Alert | — |
+| **Dialog / Modal Popup** | Light: `surface-container-lowest` (`#fff`) or `surface-container-high` + `1px outline-variant` + L3 + `32%` scrim; Dark: `surface-container-high` + `1px outline-variant` + L3 + `48%` scrim | Actions `+8%` | Focus trap + `3px` ring | Destructive action: `error`/`on-error` (or `error` text) | — |
+| **Menu / Dropdown / Popover** | Light: `surface-container-lowest` or `surface-container` + `1px outline-variant` + L2 (no scrim); Dark: `surface-container-high` + `1px outline-variant` + L2 | Item `+8% on-surface` | Selected item: `secondary-container` / `on-secondary-container` | Destructive item: `error` icon & label | Item `38% on-surface` |
 
 ---
 

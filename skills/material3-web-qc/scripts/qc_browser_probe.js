@@ -553,6 +553,47 @@
       push("P2", "HEADING-MULTI-H1", "document", `Found ${h1Count} visible <h1> headings (prefer a single primary <h1> page title).`);
     }
 
+    // 4.9 Overlay / Popup / Dialog / Menu Separation & Scrim Audit
+    const scrimToken = getComputedStyle(html).getPropertyValue("--md-sys-color-scrim").trim();
+    if (/^(?:rgba|hsla)\s*\(/i.test(scrimToken)) {
+      const parsedScrim = parseRgba(scrimToken);
+      if (!parsedScrim || parsedScrim[3] < 0.99) {
+        push(
+          "P1",
+          "SCRIM-DOUBLE-ALPHA",
+          ":root",
+          `--md-sys-color-scrim is translucent ('${scrimToken}') instead of solid '#000000'. @material/web & MUI apply 0.32 opacity internally, compounding to ~10% washed-out backdrop where dialogs blend into the page. Use solid #000000 for --md-sys-color-scrim and --md-sys-color-scrim-overlay for Vanilla ::backdrop.`
+        );
+      }
+    }
+
+    const overlayEls = document.querySelectorAll(
+      "dialog[open], [role='dialog'], [role='alertdialog'], [role='menu'], [role='listbox'], md-dialog[open], md-menu[open], .md-menu, .md-popover"
+    );
+    for (const ov of overlayEls) {
+      if (!isVisible(ov)) continue;
+      const surface = ov.shadowRoot?.querySelector("dialog, .container, .menu, .surface") || ov;
+      const r = surface.getBoundingClientRect();
+      if (r.width >= w - 4 && r.height >= h - 4) continue; // Full-screen dialog on Compact
+      const st = getComputedStyle(surface);
+      const hasShadow = st.boxShadow && st.boxShadow !== "none";
+      const borderW = Math.max(
+        parseFloat(st.borderTopWidth) || 0,
+        parseFloat(st.borderLeftWidth) || 0
+      );
+      const borderCol = parseRgba(st.borderTopColor);
+      const hasBorder = borderW >= 1 && st.borderTopStyle !== "none" && (!borderCol || borderCol[3] > 0.05);
+      const hasElevationChild = Boolean(ov.shadowRoot?.querySelector("md-elevation"));
+      if (!hasShadow && !hasBorder && !hasElevationChild) {
+        push(
+          "P1",
+          "OVERLAY-SEPARATION",
+          selectorOf(ov),
+          "Visible popup/dialog/menu has neither elevation box-shadow nor 1px outline-variant border — risk of blending flatly into underlying content. Apply --md-sys-elevation-2/3 + 1px solid var(--md-sys-color-outline-variant) + crisp Light/Dark surface contrast."
+        );
+      }
+    }
+
     // 5. Icon style consistency
     if (iconFontFamilies.size > 1) {
       push(

@@ -97,7 +97,11 @@
   --md-sys-color-inverse-primary: #d0bcff;
 
   --md-sys-color-shadow: #000000;
-  --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+  /* Official M3 Scrim MUST be solid #000000 so @material/web & MUI apply 0.32 opacity once (never rgba here!) */
+  --md-sys-color-scrim: #000000;
+  --md-sys-state-scrim-opacity: 0.32;
+  /* Pre-mixed 32% backdrop for Vanilla CSS <dialog>::backdrop & custom .md-scrim */
+  --md-sys-color-scrim-overlay: rgba(0, 0, 0, 0.32);
 
   /* --- Official M3 Spacing Tokens (Base unit: space100 = 8px / 1x) --- */
   --md-sys-measurement-space-0: 0px;
@@ -339,6 +343,16 @@
   --md-sys-color-inverse-surface: #e6e0e9;
   --md-sys-color-inverse-on-surface: #322f35;
   --md-sys-color-inverse-primary: #6750a4;
+
+  /* Stronger Dark Mode scrim & elevation shadows so floating popups/menus/dialogs separate clearly */
+  --md-sys-color-scrim: #000000;
+  --md-sys-state-scrim-opacity: 0.48;
+  --md-sys-color-scrim-overlay: rgba(0, 0, 0, 0.48);
+  --md-sys-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.60);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.60);
+  --md-sys-elevation-3: 0 4px 10px 3px rgba(0, 0, 0, 0.50), 0 2px 4px rgba(0, 0, 0, 0.65);
+  --md-sys-elevation-4: 0 6px 12px 4px rgba(0, 0, 0, 0.52), 0 2px 4px rgba(0, 0, 0, 0.68);
+  --md-sys-elevation-5: 0 8px 16px 6px rgba(0, 0, 0, 0.55), 0 4px 6px rgba(0, 0, 0, 0.70);
 }
 
 /* --- Contrast Tiers: Medium & High Contrast (WCAG AAA / Accessibility) --- */

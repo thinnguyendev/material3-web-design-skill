@@ -84,7 +84,9 @@ Never layer white alpha overlays on dark backgrounds or stack shadows to show hi
 - **Outlines:**
   - `outline` (Light Tone 50 / Dark Tone 60): **Functional 3:1 boundaries** (outlined text fields, checkboxes, radio rings, switch borders, outlined buttons).
   - `outline-variant` (Light Tone 80 / Dark Tone 30): **Decorative 1px hairlines** (dividers, outlined card borders). **Never use `outline-variant` for input borders; never use `outline` for dividers.**
-- **Scrim & Shadow:** `scrim` (`rgba(0, 0, 0, 0.32)` modal backdrop), `shadow` (`#000000` drop-shadow source).
+- **Scrim & Shadow:**
+  - `--md-sys-color-shadow`: solid `#000000` drop-shadow source.
+  - `--md-sys-color-scrim`: MUST be **solid `#000000`** (`Tone 0`), NOT `rgba(0, 0, 0, 0.32)`! Official `@material/web` (`<md-dialog>`) and MUI apply `opacity: 0.32` internally on top of `--md-sys-color-scrim`; setting `rgba(0,0,0,0.32)` causes a **double-alpha washout (`0.32 × 0.32 = 10%`)** that makes modals blend flatly into the background! For Vanilla CSS `<dialog>::backdrop` or custom scrim elements that do not set `opacity`, use `--md-sys-color-scrim-overlay` (`rgba(0, 0, 0, 0.32)` in Light / `rgba(0, 0, 0, 0.48)` in Dark).
 - **Custom / Extended Semantic Colors (Success, Warning, Info):** When a product needs `success`, `warning`, or `info` roles, define all 4 slots (`--md-sys-color-success`, `--md-sys-color-on-success`, `--md-sys-color-success-container`, `--md-sys-color-on-success-container`) and optionally harmonize their hue subtly toward the primary brand hue so they don't clash.
 
 ### 2.4 Contrast Levels, Dynamic Sources & Advanced Color Customizations (`styles/color/dynamic` & `advanced`)
@@ -122,10 +124,10 @@ Elevation represents relative z-axis distance between surfaces. M3 combines **su
 M3 expresses depth via **3 visual signals** (Surface Edges, Overlap, Distance) using **3 restrained mechanisms**:
 1. **Tonal Difference (Primary):** Step up through `surface-container-lowest` -> `surface-container-highest` to establish containment without shadow clutter.
 2. **Selective Shadows ("Less is More"):** Use shadows only to express real z-distance or separation over busy/scrolling surfaces — **small, sharp shadows** signal close proximity (Level 1–2); **larger, softer shadows** signal greater distance (Level 3–5). Never alter component resting levels arbitrarily.
-3. **Scrims (`--md-sys-color-scrim`, `rgba(0,0,0,0.32)`):** Place beneath modal dialogs, modal sheets, and modal drawers to reduce background contrast and focus attention.
+3. **Scrims (`--md-sys-color-scrim: #000000` at `32%` Light / `48%` Dark opacity via `--md-sys-color-scrim-overlay`):** Place beneath modal dialogs, modal sheets, and modal drawers to reduce background contrast and focus attention cleanly.
 4. **Interactive elevation deltas:** Hovering an elevated component raises it by **+1 level** (e.g., Elevated Card Level 1 -> Level 2; FAB Level 3 -> Level 4). Pressing returns to resting level; dragging raises to Level 4 or 5.
-5. **Dark theme depth:** Shadows are subtle on dark surfaces; rely primarily on distinct `surface-container-*` tone steps (`lowest` -> `highest`) so layered sheets, menus, and dialogs remain clearly separated.
-6. **Never combine heavy shadow + visible border + tonal fill** on the same card. Pick ONE containment mechanism (Elevated, Filled, or Outlined).
+5. **Dark theme & Floating Web Overlays (Dialogs, Menus, Popovers, Rich Tooltips):** Shadows are subtle on dark surfaces and un-scrimmed menus can blend over dense light tables. While resting **Cards** still pick ONE containment mechanism (Elevated, Filled, or Outlined — never stack shadow + border + gradient on a card), **floating overlays** (Dialogs, Menus, Select Dropdowns, Popovers, Rich Tooltips) MUST combine **Level 2/3 elevation shadow + a subtle `1px solid var(--md-sys-color-outline-variant)` edge hairline** (plus true `32%/48%` scrim for modals) so popup edges are unmistakable in both Light and Dark Mode.
+6. **Card containment restraint:** Never combine heavy shadow + visible border + tonal fill on the same resting card. Pick ONE containment mechanism (Elevated, Filled, or Outlined).
 
 ---
 

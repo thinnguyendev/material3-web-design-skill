@@ -18,7 +18,7 @@ Anchored to the bottom edge for **Compact (`<600px`)** screens (swap to Anchored
 - **Drag Handle:** **`32px` width × `4px` height**, `full` radius, `on-surface-variant` at `40%` opacity, `22px` top/bottom vertical padding (`48px` touch hit area).
 - **Standard vs. Modal:**
   - **Standard:** Coexists with primary content (no scrim), allows interacting with both regions.
-  - **Modal:** Blocks underlying content with `--md-sys-color-scrim`, `role="dialog"`, `aria-modal="true"`, closes on scrim click or `Escape`.
+  - **Modal:** Blocks underlying content with true `32%` Light / `48%` Dark scrim (`--md-sys-color-scrim-overlay` in Vanilla CSS; solid `--md-sys-color-scrim: #000000` for `@material/web`), `1px solid outline-variant` top hairline, `role="dialog"`, `aria-modal="true"`, closes on scrim click or `Escape`.
 
 ---
 
@@ -50,7 +50,7 @@ Horizontally scrollable visual gallery where items smoothly scale into focal slo
 Interruptive modal requiring an immediate decision, confirmation, or focused short task. **Use sparingly** — never use a blocking modal for low-priority notices (use Snackbar or Inline Alert Box instead).
 - **Basic Dialog (Alert Box / Confirmation Popup):**
   - Width: **`min-width: 280px`**, **`max-width: 560px`** (responsive `min(560px, calc(100vw - 48px))`).
-  - Surface & Shape: `surface-container-high`, **`28px`** (`extra-large`) radius, Level 3 elevation, `--md-sys-color-scrim` (`rgba(0,0,0,0.32)`) backdrop.
+  - Surface, Shape & Crisp Separation: **`28px`** (`extra-large`) radius, **Elevation Level 3 (`--md-sys-elevation-3`)**, **`1px solid var(--md-sys-color-outline-variant)`** edge hairline, and true **`32%` Light / `48%` Dark scrim** (`--md-sys-color-scrim: #000000` solid for `@material/web` & MUI — NEVER set `--md-sys-color-scrim` to `rgba(0,0,0,0.32)` or `@material/web` double-multiplies opacity to `10%`!; use `--md-sys-color-scrim-overlay` for Vanilla `<dialog>::backdrop`). For surface fill: official M3 uses `surface-container-high`, which works well in Dark Mode (`Tone 17`) and over dim canvases; on **Light Mode desktop apps with dense white tables/cards**, prefer `surface-container-lowest` (`#ffffff`) or `surface-container-low` (or pair `surface-container-high` strictly with true `32%` scrim + Level 3 shadow + `1px outline-variant`) so the dialog edge NEVER blends into the dimmed table behind it!
   - Padding & Spacing: **`24px`** padding all around; `16px` gap between optional `24px` hero icon (centered above centered `Headline Small` title) -> **`Headline Small` (`24px/32px`)** title (concise, `<= 4` lines at 200% zoom) -> **`Body Medium` (`14px/20px`, `on-surface-variant`)** supporting text -> `24px` gap above trailing-aligned action row (`8px` gap between buttons).
   - **Destructive / High-Risk Confirmations:** Visually distinguish the destructive action from safe dismissal (e.g., `Text` "Cancel" + `Filled` `error`/`on-error` OR `error`-colored `Text` button with specific verb `"Delete post"`, `"Discard draft"` — NEVER vague `"Yes"` / `"OK"`). Default initial focus on the safe action for irreversible deletions.
   - Scrollable content & zero layout shift: Bound content height (`max-height`), apply `overscroll-behavior: contain;`, insert `1px solid outline-variant` dividers above and below scrolling body area, and rely on `html { scrollbar-gutter: stable; }` so opening the modal NEVER shifts the background page horizontally.
@@ -95,7 +95,7 @@ Shape-morphing animated loader for short waits (**200ms to 5 seconds**). **Recom
 
 ## 33. Menus (Standard & Vibrant/Expressive)
 Temporary anchored list of choices opened from a button, icon button, split button, or right-click.
-- **Container:** `min-width: 112px`, `max-width: 280px`, `surface-container` (Standard) or `tertiary-container` / `secondary-container` (Vibrant M3 Expressive), Level 2 elevation, `4px` (`extra-small`) baseline radius OR `16px` (`large`) Expressive rounded menu radius, `8px` vertical padding. When items overflow vertically, bound height with `max-height`, show a persistent M3 thin scrollbar with `overscroll-behavior: contain`, remove inter-group gaps while scrollable (per M3 desktop spec), and **never lock/hide the page root scrollbar** when opening an anchored Menu.
+- **Container & Crisp Web Separation (No Scrim!):** `min-width: 112px`, `max-width: 280px`, **`4px`** (`extra-small`) baseline radius OR **`16px`** (`large`) Expressive rounded menu radius, `8px` vertical padding. Because Menus and Select Dropdowns have **NO scrim**, NEVER rely on flat tonal tint alone — ALWAYS combine **Elevation Level 2 (`--md-sys-elevation-2`)** + **`1px solid var(--md-sys-color-outline-variant)` hairline** + distinct container tone (**Light Mode:** `surface-container-lowest` `#ffffff` or `surface-container` with crisp border+shadow; **Dark Mode:** `surface-container-high` Tone 17, or `surface-container-highest` when opened inside a Dialog; Vibrant M3 Expressive: `tertiary-container` / `secondary-container`). When items overflow vertically, bound height with `max-height`, show a persistent M3 thin scrollbar with `overscroll-behavior: contain`, remove inter-group gaps while scrollable (per M3 desktop spec), and **never lock/hide the page root scrollbar** when opening an anchored Menu.
 - **Menu Items:** `48px` height (`32px-36px` in compact desktop density), `12px` inline padding, `12px` gap between leading icon (`24px`), `Label Large` label, and trailing keyboard shortcut (`Body Medium`, `on-surface-variant`) or submenu chevron (`arrow_right`).
 - **Grouping:** Separate logical menu groups with `1px solid outline-variant` dividers (`8px` vertical margin) or Expressive segmented container gaps (`4px`).
 - **Accessibility:** `role="menu"`, `role="menuitem"`, `ArrowUp/Down` roving focus, `ArrowRight/Left` opens/closes cascading submenus, `Escape` closes and restores focus to trigger.
@@ -119,7 +119,7 @@ Anchored to the inline-end edge for **Medium+ (`>=600px`)** screens (replaces Bo
 - **Width:** **`256px - 400px`** (`max-width: 400px`).
 - **Padding & Anatomy:** `24px` inline padding (`16px` top header inset), `Title Large` header + trailing `close` icon button, optional `1px` divider, scrollable body, optional sticky footer (`1px` top divider + `16px-24px` padding + `Filled` & `Outlined` buttons, `8px` gap).
 - **Standard (Docked):** `surface`, `0px` corners, Level 0, `1px solid outline-variant` inline-start border, pushes main pane smoothly.
-- **Modal:** `surface-container-low`, **`16px` inline-start corners** (`border-start-start-radius` / `border-end-start-radius`), Level 1 elevation, `--md-sys-color-scrim` backdrop.
+- **Modal:** `surface-container-low` (Light: `surface-container-lowest` or `surface-container-low`; Dark: `surface-container-high`), **`16px` inline-start corners** (`border-start-start-radius` / `border-end-start-radius`), Level 2/3 elevation, `1px solid outline-variant` inline-start hairline, and true `32%`/`48%` scrim (`--md-sys-color-scrim-overlay`).
 
 ---
 
@@ -173,7 +173,7 @@ Anchored to the inline-end edge for **Medium+ (`>=600px`)** screens (replaces Bo
 ## 37. Tooltips (Plain & Rich)
 Contextual label or short explanation shown on hover, focus, or long-press (never block critical task actions).
 - **Plain Tooltip:** Single short line (e.g., naming an icon button). Height **`24px`**, `8px` horizontal padding, **`4px`** (`extra-small`) radius, **`inverse-surface`** fill, **`inverse-on-surface`** `Body Small` (`12px`), Level 0, **no interactive buttons/links**. `4px-8px` offset from anchor.
-- **Rich Tooltip:** Multi-line explanation (`max-width: 312px`), `12px` (`medium`) radius, `16px` padding, **`surface-container`** fill, Level 2 elevation, optional `Title Small` subhead (`on-surface-variant`), `Body Medium` supporting text, and up to 2 `Text` action buttons (`primary`).
+- **Rich Tooltip:** Multi-line explanation (`max-width: 312px`), `12px` (`medium`) radius, `16px` padding, **`surface-container-lowest` (Light) / `surface-container-high` (Dark)** (or `surface-container`) fill + **Elevation Level 2 (`--md-sys-elevation-2`)** + **`1px solid var(--md-sys-color-outline-variant)` hairline** so it pops crisply without a scrim, optional `Title Small` subhead (`on-surface-variant`), `Body Medium` supporting text, and up to 2 `Text` action buttons (`primary`).
 - **Accessibility:** `role="tooltip"` linked via `aria-describedby`; dismissible with `Escape`; remains visible when pointer moves over a Rich Tooltip.
 
 ---

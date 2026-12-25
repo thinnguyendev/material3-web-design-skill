@@ -125,6 +125,7 @@ SCROLL_LOCK_RE = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 DARK_THEME_RULE_RE = re.compile(r"\[data-theme\s*=\s*[\"']dark[\"']\]\s*\{([^}]*)\}", re.IGNORECASE | re.DOTALL)
+SCRIM_ALPHA_RE = re.compile(r"--md-sys-color-scrim\s*:\s*(?:rgba|hsla)\s*\(", re.IGNORECASE)
 
 
 @dataclass
@@ -579,6 +580,19 @@ def audit_file(path: Path) -> list[Finding]:
                 )
             )
     if is_style:
+        for scrim_m in SCRIM_ALPHA_RE.finditer(text):
+            line_no = text.count("\n", 0, scrim_m.start()) + 1
+            findings.append(
+                Finding(
+                    "P1",
+                    "SCRIM-DOUBLE-ALPHA",
+                    "tokens_color",
+                    str(path),
+                    line_no,
+                    "'--md-sys-color-scrim' uses translucent rgba/hsla instead of solid '#000000' — @material/web & MUI apply 0.32 opacity internally, compounding to ~10% washed-out scrims where dialogs blend into the background.",
+                    "Set '--md-sys-color-scrim: #000000;' (solid) and use '--md-sys-color-scrim-overlay: rgba(0, 0, 0, 0.32);' for Vanilla CSS ::backdrop.",
+                )
+            )
         dark_m = DARK_THEME_RULE_RE.search(text)
         if dark_m and "color-scheme" not in dark_m.group(1).lower():
             line_no = text.count("\n", 0, dark_m.start()) + 1
