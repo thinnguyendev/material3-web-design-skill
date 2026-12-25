@@ -103,6 +103,20 @@ MAIN_LEFT_PIN_RE = re.compile(
     r"(?:^|[}\s,])(?:main|\.main|\.main-content|\.content-pane|\.app-main)\s*\{([^}]*)\}",
     re.IGNORECASE | re.DOTALL,
 )
+THEAD_SCROLL_RE = re.compile(
+    r"thead[^{]*\{[^}]*overflow(?:-x)?\s*:\s*(?:auto|scroll)",
+    re.IGNORECASE | re.DOTALL,
+)
+TABLE_SELECTOR_RE = re.compile(r"(?:^|[}\s,])table\b[^{]*\{", re.IGNORECASE)
+TABLE_NOWRAP_RE = re.compile(
+    r"(?:td|th)[^{]*\{[^}]*white-space\s*:\s*nowrap",
+    re.IGNORECASE | re.DOTALL,
+)
+SCROLL_LOCK_RE = re.compile(
+    r"(?:body|html)[^{]*\{[^}]*overflow(?:-y)?\s*:\s*hidden",
+    re.IGNORECASE | re.DOTALL,
+)
+DARK_THEME_RULE_RE = re.compile(r"\[data-theme\s*=\s*[\"']dark[\"']\]\s*\{([^}]*)\}", re.IGNORECASE | re.DOTALL)
 
 
 @dataclass
@@ -487,6 +501,64 @@ def audit_file(path: Path) -> list[Finding]:
                         "Use a 2-column CSS Grid Scaffold (grid-template-columns: var(--rail) minmax(0, 1fr)) so <main> fills 100% of remaining width fluidly, or center an inner wrapper with margin-inline: auto.",
                     )
                 )
+        for thead_m in THEAD_SCROLL_RE.finditer(text):
+            line_no = text.count("\n", 0, thead_m.start()) + 1
+            findings.append(
+                Finding(
+                    "P1",
+                    "TABLE-MOBILE-SCROLL",
+                    "components",
+                    str(path),
+                    line_no,
+                    "Horizontally scrolling <thead> detected — forcing mobile users to swipe sideways for table sort headers hurts UX.",
+                    "Hide <thead> on Compact (<600px / <840px) and render a dedicated Sort Select/Chip bar above stacked M3 List/Card rows.",
+                )
+            )
+        if TABLE_SELECTOR_RE.search(text) and TABLE_NOWRAP_RE.search(text):
+            has_mobile_table_adapt = bool(
+                re.search(r"@media[^{]*max-width\s*:\s*(?:599|600|767|839|840)px", text, re.IGNORECASE)
+                and re.search(r"\b(?:tbody\s+tr|table\s*,|thead\s*\{\s*display\s*:\s*none)", text, re.IGNORECASE)
+            )
+            has_sticky_cols = bool(re.search(r"position\s*:\s*sticky", text, re.IGNORECASE))
+            if not has_mobile_table_adapt and not has_sticky_cols:
+                findings.append(
+                    Finding(
+                        "P1",
+                        "TABLE-MOBILE-SCROLL",
+                        "components",
+                        str(path),
+                        1,
+                        "Data table uses 'white-space: nowrap' without mobile List/Card transformation or sticky leading/action columns.",
+                        "Transform rows into stacked M3 List/Card items on Compact (<600px) with always-visible actions, or pin leading + trailing action columns with position: sticky.",
+                    )
+                )
+        if SCROLL_LOCK_RE.search(text) and "scrollbar-gutter" not in text:
+            findings.append(
+                Finding(
+                    "P1",
+                    "SCROLLBAR-SHIFT",
+                    "spacing_layout",
+                    str(path),
+                    1,
+                    "Root/body scroll lock ('overflow: hidden') detected without 'scrollbar-gutter: stable', causing horizontal layout shift (~15-17px jump) when opening modals/dropdowns.",
+                    "Add 'html { scrollbar-gutter: stable; }' (included in assets/m3-tokens.css) and avoid locking root scroll for anchored dropdown menus.",
+                )
+            )
+    if is_style:
+        dark_m = DARK_THEME_RULE_RE.search(text)
+        if dark_m and "color-scheme" not in dark_m.group(1).lower():
+            line_no = text.count("\n", 0, dark_m.start()) + 1
+            findings.append(
+                Finding(
+                    "P2",
+                    "SCROLLBAR-THEME",
+                    "tokens_color",
+                    str(path),
+                    line_no,
+                    "Dark theme block '[data-theme=\"dark\"]' missing 'color-scheme: dark' — native scrollbars and controls may render bright white in Dark Mode.",
+                    "Add 'color-scheme: dark;' inside [data-theme=\"dark\"] and style scrollbars with M3 outline-variant/outline tokens.",
+                )
+            )
 
     return findings
 

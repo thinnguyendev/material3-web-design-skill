@@ -52,7 +52,7 @@ Interruptive modal requiring a decision or confirming critical tasks.
   - Width: **`min-width: 280px`**, **`max-width: 560px`**.
   - Surface & Shape: `surface-container-high`, **`28px`** (`extra-large`) radius, Level 3 elevation, `--md-sys-color-scrim` backdrop.
   - Padding: **`24px`** all around; `16px` gap between optional `24px` hero icon (centered with centered `Headline Small` title) -> title -> `Body Medium` supporting text -> `24px` gap above right-aligned action row (`Text` buttons, `8px` gap; confirming action on trailing edge).
-  - Scrollable content: Insert `1px solid outline-variant` dividers above and below scrolling body area.
+  - Scrollable content & zero layout shift: Bound content height (`max-height`), apply `overscroll-behavior: contain;`, insert `1px solid outline-variant` dividers above and below scrolling body area, and rely on `html { scrollbar-gutter: stable; }` so opening the modal NEVER shifts the background page horizontally.
 - **Full-Screen Dialog (Compact `<600px` complex forms):** `0px` corner radius, `100vw × 100dvh`, `surface`, `56px-64px` header with leading `close` (`X`), `Title Large` title, and trailing `Text` save button (`"Save"`). Swaps to Basic Dialog or Side Sheet on Medium+.
 - **Accessibility:** `role="dialog"` (or `alertdialog` for destructive confirmations), `aria-modal="true"`, `aria-labelledby`, focus trap, restore focus on close.
 
@@ -94,7 +94,7 @@ Shape-morphing animated loader for short waits (**200ms to 5 seconds**). **Recom
 
 ## 33. Menus (Standard & Vibrant/Expressive)
 Temporary anchored list of choices opened from a button, icon button, split button, or right-click.
-- **Container:** `min-width: 112px`, `max-width: 280px`, `surface-container` (Standard) or `tertiary-container` / `secondary-container` (Vibrant M3 Expressive), Level 2 elevation, `4px` (`extra-small`) baseline radius OR `16px` (`large`) Expressive rounded menu radius, `8px` vertical padding.
+- **Container:** `min-width: 112px`, `max-width: 280px`, `surface-container` (Standard) or `tertiary-container` / `secondary-container` (Vibrant M3 Expressive), Level 2 elevation, `4px` (`extra-small`) baseline radius OR `16px` (`large`) Expressive rounded menu radius, `8px` vertical padding. When items overflow vertically, bound height with `max-height`, show a persistent M3 thin scrollbar with `overscroll-behavior: contain`, remove inter-group gaps while scrollable (per M3 desktop spec), and **never lock/hide the page root scrollbar** when opening an anchored Menu.
 - **Menu Items:** `48px` height (`32px-36px` in compact desktop density), `12px` inline padding, `12px` gap between leading icon (`24px`), `Label Large` label, and trailing keyboard shortcut (`Body Medium`, `on-surface-variant`) or submenu chevron (`arrow_right`).
 - **Grouping:** Separate logical menu groups with `1px solid outline-variant` dividers (`8px` vertical margin) or Expressive segmented container gaps (`4px`).
 - **Accessibility:** `role="menu"`, `role="menuitem"`, `ArrowUp/Down` roving focus, `ArrowRight/Left` opens/closes cascading submenus, `Escape` closes and restores focus to trigger.
@@ -140,11 +140,32 @@ Contextual label or short explanation shown on hover, focus, or long-press (neve
 
 ---
 
-## Web Extension: Data Tables (Following M3 Desktop, Lists & Density Specs)
-For web dashboards and admin tools needing structured tabular grids:
-- **Container:** `surface-container-lowest` (or `surface`), `12px` radius, `1px solid outline-variant` outer border.
-- **Header Row:** `56px` height (`44px` in `-1` desktop density), `surface-container-low`, `Label Medium` / `Title Small` (`on-surface-variant`), sentence case (no ALL CAPS), sortable chevron indicator.
-- **Body Rows:** `52px` standard (`40px-44px` compact), `16px` cell horizontal padding, `1px solid outline-variant` horizontal row dividers (avoid noisy vertical column gridlines), `+8%` hover state layer, `secondary-container` tint on selected rows, **`font-variant-numeric: tabular-nums; text-align: end;`** on all numeric columns.
+## Web Extension: Adaptive Data Tables (Desktop Tables -> Mobile Lists / Cards)
+
+*Official M3 note:* Material Design 3 (`m3.material.io`) does **not** ship a standalone Data Table component — it treats dense multi-column tables as a **Desktop / Expanded+ (`>= 840px`)** pattern (`foundations/desktop`, `grids-spacing/density`) and adapts tabular collections into **Lists or Cards** on **Compact (`< 600px`)** viewports.
+
+### 1. Desktop / Expanded+ (`>= 840px`) Table Anatomy
+- **Container:** `surface-container-lowest` (or `surface`), `12px` radius (`--md-sys-shape-corner-medium`), `1px solid outline-variant` outer border, `width: 100%`.
+- **Header Row:** `56px` height (`44px` in `-1` desktop density), `surface-container-low`, `Label Medium` / `Title Small` (`on-surface-variant`), **sentence case** (never ALL CAPS), sortable headers with `aria-sort` and subtle sort chevron.
+- **Body Rows:** `52px` standard (`40px–44px` compact), `16px` cell inline padding, `1px solid outline-variant` horizontal row dividers only (no noisy vertical column borders), `+8%` hover state layer, `secondary-container` tint on selected rows, **`font-variant-numeric: tabular-nums; text-align: end;`** on numeric columns.
+- **Trailing Row Actions:** Keep row actions aligned to the trailing (`end`) column: max **2–3 icon buttons** (`48x48px` target) + `more_vert` overflow Menu for additional actions.
+
+### 2. Mobile / Compact (`< 600px` — and optionally Medium `< 840px`) — Mandatory Adaptive Rules
+**NEVER force mobile users to swipe horizontally across a `<table>` to read a single record or reach hidden action buttons.** Choose Pattern A by default; use Pattern B ONLY for true multi-column numerical comparison spreadsheets:
+
+#### Pattern A — Table-to-List / Stacked Card Transformation (DEFAULT for 90% of tables: posts, orders, users, invoices, tasks)
+Transform each `<tr>` into a clean, self-contained vertical **M3 List Item** or **Card** (or **Expressive Segmented List** item) with **ZERO horizontal scroll**:
+1. **Top Row (Always Visible):** Leading visual (`40px` avatar/thumbnail, optional) + Primary title (`Title Small` / `Body Large`, wraps cleanly up to 2 lines — never clipped sideways) + **Trailing primary/overflow action (`48x48px` hit target, e.g., `more_vert` Menu or `chevron_right`) pinned top-end so actions are ALWAYS visible without scrolling.**
+2. **Supporting Metadata & Metrics Grid:** Subtitle (`Body Small`, `on-surface-variant`, e.g., author · date · status chip) + compact wrapped metric grid (`display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px;`) showing explicit label/icon + `tabular-nums` value for every key column.
+3. **Explicit Multi-Action Footer (when row has >= 2 actions):** Place a clean action row at the bottom of the card (`display: flex; justify-content: flex-end; gap: 8px;`) with visible Tonal/Outlined/Text buttons (`48px` touch target) or 1 primary button + `more_vert` overflow Menu / Bottom Sheet.
+4. **Mobile Sort & Filter Controls (NO Horizontally Scrolling `<thead>`!):** Hide desktop `<thead>` completely on Compact (`< 600px`) and render a clean **Sort Select / Filter Chips** bar above the list/cards (never make users swipe a narrow `<thead>` horizontally to find sort buttons!).
+
+#### Pattern B — Constrained Horizontal Scroll (STRICT EXCEPTION: financial P&L matrices, multi-period comparison grids)
+Use horizontal table scroll on mobile **ONLY** when cross-row side-by-side column comparison is the primary task, AND enforce ALL 4 safeguards:
+1. **Sticky Leading Identifier Column:** `position: sticky; inset-inline-start: 0; background: var(--md-sys-color-surface-container-lowest); z-index: 2;` so users never lose track of which row they are reading.
+2. **Sticky Trailing Action Column (Mandatory if row has actions):** `position: sticky; inset-inline-end: 0; background: var(--md-sys-color-surface-container-lowest); z-index: 2;` so action buttons NEVER disappear off-screen!
+3. **Clear Scroll Affordance:** Show a subtle trailing edge gradient/border cue signaling swipeable columns.
+4. **Scoped Scroll Container:** Confine `overflow-x: auto` strictly to the table wrapper — never cause document-level horizontal overflow.
 
 ---
 

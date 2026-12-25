@@ -68,6 +68,83 @@ Canonical M3 Button with state layer, logical RTL padding, optical hit target, a
   border-radius: var(--md-sys-shape-corner-small);
 }
 
+/* Square Button Variant + Toggleable Shape Morph (Round <-> Square) */
+.md-btn[data-shape="square"] { border-radius: var(--md-sys-shape-corner-medium); }
+.md-btn[data-shape="round"][aria-pressed="true"] { border-radius: var(--md-sys-shape-corner-medium); }
+.md-btn[data-shape="square"][aria-pressed="true"] { border-radius: var(--md-sys-shape-corner-full); }
+
+/* Connected Button Group (Asymmetric outer full + inner 8px corners, 2px gap, RTL-safe) */
+.md-connected-group {
+  display: inline-flex;
+  gap: var(--md-sys-measurement-space-25); /* 2px */
+}
+.md-connected-group > .md-btn {
+  border-radius: var(--md-sys-shape-corner-small); /* 8px inner */
+}
+.md-connected-group > .md-btn:first-child {
+  border-start-start-radius: var(--md-sys-shape-corner-full);
+  border-end-start-radius: var(--md-sys-shape-corner-full);
+}
+.md-connected-group > .md-btn:last-child {
+  border-start-end-radius: var(--md-sys-shape-corner-full);
+  border-end-end-radius: var(--md-sys-shape-corner-full);
+}
+.md-connected-group > .md-btn[aria-pressed="true"] {
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Split Button (Leading action + 2px gap + trailing morphing chevron) */
+.md-split-btn {
+  display: inline-flex;
+  gap: var(--md-sys-measurement-space-25); /* 2px */
+}
+.md-split-btn__lead {
+  border-start-start-radius: var(--md-sys-shape-corner-full);
+  border-end-start-radius: var(--md-sys-shape-corner-full);
+  border-start-end-radius: var(--md-sys-shape-corner-extra-small); /* 4px facing */
+  border-end-end-radius: var(--md-sys-shape-corner-extra-small);
+}
+.md-split-btn__menu {
+  border-start-start-radius: var(--md-sys-shape-corner-extra-small); /* 4px facing */
+  border-end-start-radius: var(--md-sys-shape-corner-extra-small);
+  border-start-end-radius: var(--md-sys-shape-corner-full);
+  border-end-end-radius: var(--md-sys-shape-corner-full);
+  transition: border-radius var(--md-sys-motion-spatial-fast);
+}
+.md-split-btn__menu[aria-expanded="true"] {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+.md-split-btn__menu[aria-expanded="true"] .md-icon {
+  transform: rotate(180deg);
+  transition: transform var(--md-sys-motion-spatial-fast);
+}
+
+/* Expressive Segmented List (16px outer ends, 4px inner touching corners, 2px gap) */
+.md-segmented-list {
+  display: grid;
+  gap: var(--md-sys-measurement-space-25); /* 2px */
+}
+.md-segmented-list > li {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-extra-small); /* 4px inner */
+  transition: border-radius var(--md-sys-motion-spatial-fast), background-color var(--md-sys-motion-effects-fast);
+}
+.md-segmented-list > li:first-child {
+  border-start-start-radius: var(--md-sys-shape-corner-large); /* 16px */
+  border-start-end-radius: var(--md-sys-shape-corner-large);
+}
+.md-segmented-list > li:last-child {
+  border-end-start-radius: var(--md-sys-shape-corner-large);
+  border-end-end-radius: var(--md-sys-shape-corner-large);
+}
+.md-segmented-list > li[aria-selected="true"] {
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
 .md-btn:disabled {
   background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
   color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
@@ -91,7 +168,90 @@ Use a CSS Grid Scaffold so `<main>` always fills 100% of remaining space beside 
 .md-main {
   min-width: 0;
   padding: var(--md-sys-measurement-space-200);
-  padding-block-end: 96px; /* Clearance for 80px bottom Navigation Bar */
+  padding-block-end: calc(88px + env(safe-area-inset-bottom)); /* Mandatory clearance for fixed mobile Navigation Bar */
+}
+
+/* Canonical Mobile Top App Bar (Single 64px sticky bar, zero double-header clutter) */
+.md-top-app-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--md-sys-z-appbar);
+  display: flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-50);
+  min-height: calc(64px + env(safe-area-inset-top));
+  padding-block-start: env(safe-area-inset-top);
+  padding-inline: var(--md-sys-measurement-space-50);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-effects-default);
+}
+
+.md-top-app-bar[data-scrolled="true"] {
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.md-top-app-bar__title {
+  flex: 1;
+  min-width: 0; /* Never pushes trailing icons off-screen on 320-375px phones */
+  padding-inline: var(--md-sys-measurement-space-150);
+  font: var(--md-sys-typescale-title-large);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-top-app-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Canonical Mobile Bottom Navigation Bar (3-5 items, safe-area aware) */
+.md-nav-bar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--md-sys-z-nav);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  min-height: calc(64px + env(safe-area-inset-bottom));
+  padding-block: var(--md-sys-measurement-space-100) calc(var(--md-sys-measurement-space-100) + env(safe-area-inset-bottom));
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.md-nav-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--md-sys-measurement-space-50);
+  min-height: 48px;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-label-medium);
+  text-decoration: none;
+}
+
+.md-nav-bar__pill {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: background-color var(--md-sys-motion-effects-fast);
+}
+
+.md-nav-bar__item[aria-current="page"] {
+  color: var(--md-sys-color-on-surface);
+  font: var(--md-sys-typescale-label-medium-emphasized);
+}
+
+.md-nav-bar__item[aria-current="page"] .md-nav-bar__pill {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* Dashboard / multi-pane: fills 100% fluidly; single-pane forms/reading: add max-width: 840px */
@@ -121,6 +281,84 @@ Use a CSS Grid Scaffold so `<main>` always fills 100% of remaining space beside 
   }
   .md-main {
     padding: var(--md-sys-measurement-space-300) var(--md-sys-measurement-space-400);
+  }
+}
+```
+
+### Canonical Adaptive Data Table (Desktop Table -> Mobile Card/List with Always-Visible Actions)
+
+Never force horizontal scrolling on Compact (`<600px`) for record tables (posts, orders, users). Render a clean semantic `<table>` on Expanded+ (`>=840px`) and automatically transform rows into zero-overflow stacked M3 cards with visible actions + a dedicated mobile Sort control below `840px`:
+
+```css
+.md-table-wrap {
+  width: 100%;
+  border-radius: var(--md-sys-shape-corner-medium);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  overflow: hidden;
+}
+
+.md-table-mobile-sort { display: none; }
+
+.md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-table th {
+  height: 56px;
+  padding-inline: var(--md-sys-measurement-space-200);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-label-medium);
+  text-align: start;
+}
+
+.md-table td {
+  min-height: 52px;
+  padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.md-table :is(th, td)[data-numeric="true"] { text-align: end; }
+.md-table :is(th, td)[data-actions="true"] { text-align: end; width: 1%; white-space: nowrap; }
+
+/* Compact & Medium (<840px): Transform to stacked M3 list cards — ZERO horizontal scroll */
+@media (max-width: 839px) {
+  .md-table-mobile-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--md-sys-measurement-space-100);
+    margin-block-end: var(--md-sys-measurement-space-150);
+  }
+  .md-table-wrap { border: 0; background: transparent; overflow: visible; }
+  .md-table, .md-table tbody { display: grid; gap: var(--md-sys-measurement-space-100); }
+  .md-table thead { display: none; } /* Replaced by .md-table-mobile-sort */
+  .md-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--md-sys-measurement-space-100) var(--md-sys-measurement-space-150);
+    padding: var(--md-sys-measurement-space-200);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+  .md-table td { border: 0; padding: 0; min-height: auto; text-align: start !important; }
+  .md-table td[data-primary="true"] { grid-column: 1; min-width: 0; }
+  /* Action buttons pinned top-end (or full-width bottom row) — ALWAYS visible on mobile */
+  .md-table td[data-actions="true"] { grid-column: 2; grid-row: 1; align-self: start; }
+  .md-table td[data-metric="true"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--md-sys-measurement-space-50);
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .md-table td[data-metric="true"]::before {
+    content: attr(data-label);
+    color: var(--md-sys-color-on-surface-variant);
   }
 }
 ```
@@ -301,13 +539,18 @@ export const m3Theme = createTheme({
       },
     },
     MuiMenu: {
+      defaultProps: { disableScrollLock: true }, // Prevent background layout jump when opening dropdown menus
       styleOverrides: {
         paper: {
           borderRadius: 4,
           backgroundColor: 'var(--md-sys-color-surface-container)',
           boxShadow: 'var(--md-sys-elevation-2)',
+          overscrollBehavior: 'contain',
         },
       },
+    },
+    MuiSelect: {
+      defaultProps: { MenuProps: { disableScrollLock: true } },
     },
     MuiOutlinedInput: {
       styleOverrides: {

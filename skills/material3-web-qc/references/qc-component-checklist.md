@@ -6,14 +6,15 @@ Verify every component present on the screen against its exact `m3.material.io` 
 
 ## Group A: Actions & Navigation (1–14)
 
-1. **App bars (Top / Search):**
-   - [ ] Height `64px` (Small/Center) or collapses cleanly to `64px` (Medium/Large Flexible)
-   - [ ] Resting `surface` (Level 0) -> scrolled `surface-container` (Level 2) via `--md-sys-motion-effects-default`
-   - [ ] Max 3 trailing icon actions (overflow in Menu); `16px` inline padding
-   - [ ] **Deprecation check:** No legacy M3 Baseline Bottom App Bar — must use **Docked/Floating Toolbar**
+1. **App bars (Top / Search — `m3.material.io/components/app-bars`):**
+   - [ ] Single clean sticky App Bar (`64px` Small/Center, `112px -> 64px` Medium Flexible, `152px -> 64px` Large Flexible, or `64px` Search App Bar) — **NO double stacked mobile headers** or bloated `> 176px` control bars on Compact (`<600px`)
+   - [ ] Leading slot: 0–1 control (`48x48px`); Title slot uses `flex: 1; min-width: 0` (never pushes trailing icons off-screen); Trailing slot: **max 1–2 icons on Compact** (up to 3 on wider screens; overflow extras into `more_vert` Menu; primary create CTA in FAB)
+   - [ ] Resting `surface` (Level 0, no resting drop shadow) -> scrolled `surface-container` (Level 2) via `--md-sys-motion-effects-default`; safe-area top inset respected
+   - [ ] **Deprecation check:** No legacy Baseline Bottom App Bar (use **Toolbars**) or legacy fixed Baseline Medium/Large App Bars (use **Medium/Large Flexible**)
 2. **Buttons (Common):**
    - [ ] Sentence-case `Label Large` (ZERO ALL CAPS — P1 if uppercase!)
-   - [ ] Exact size geometry: Default Small `40px` height (`16px` pad, `20px` icon, `8px` gap, `full` pill or `12px` square)
+   - [ ] Exact size & shape geometry: Default Small `40px` height (`16px` pad, `20px` icon, `8px` gap), **`full` pill** OR **M3 Square (`12px` XS/S, `16px` M, `28px` L/XL)** — **P1 if legacy M2 `4px` boxy button!**
+   - [ ] Expressive press (`full -> 8px/12px/16px`) & toggle (`Round <-> Square`) shape morph uses `--md-sys-motion-spatial-fast` (and disables morph under `prefers-reduced-motion`)
    - [ ] Max **1 Filled button** per visual region; secondary actions use Tonal, Outlined (`1px outline`), or Text
    - [ ] `48px` vertical touch hit target preserved on XS (`32px`) & Small (`40px`) buttons
 3. **Button groups:**
@@ -34,8 +35,10 @@ Verify every component present on the screen against its exact `m3.material.io` 
    - [ ] In M3 Expressive apps, recommend migrating to **Connected Button Group**
 9. **Split button:**
    - [ ] Leading action + `2px` gap + trailing chevron trigger (`aria-expanded`); chevron rotates `180deg` on open
-10. **Navigation bar (Compact `<600px`):**
-    - [ ] `80px` height (`64px` horizontal Medium), `surface-container`, **3–5** destinations only, `64x32px` `full` active pill (`secondary-container`), `FILL: 1` active icon, `aria-current="page"`
+10. **Navigation bar (Compact `<600px` — `m3.material.io/components/navigation-bar`):**
+    - [ ] `64px` (Flexible Expressive) to `80px` (Baseline) min-height, `surface-container` (Level 2), `padding-block-end: env(safe-area-inset-bottom)`, strictly **3–5** destinations only (`<3` Tabs; `>5` Modal Drawer)
+    - [ ] Active indicator pill `56x32px` (Flexible) / `64x32px` (Baseline) `full` (`secondary-container`), `FILL: 1` active icon, concise 1-word `Label Medium` (no truncation up to 200% text scaling), `aria-current="page"`
+    - [ ] `<main>` reserves bottom clearance `>= navbar height + 8px` and FAB/Snackbar sit `16px` ABOVE navbar (zero occlusion!)
 11. **Navigation rail (Medium/Expanded+):**
     - [ ] Collapsed `80–96px` wide (`56x32px` active pill, `12px` item gap) or Expanded `220–360px` (`56px` horizontal pill rows)
 12. **Navigation drawer:**
@@ -87,6 +90,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 29. **Dialogs:**
     - [ ] Basic: `280–560px` width, `28px` radius, `24px` padding, `surface-container-high`, Level 3, scrim, right-aligned `Text` actions (`8px` gap), focus trap + restore on close (P0 if no focus trap/Escape!)
     - [ ] Full-screen Dialog used for complex forms on Compact (`<600px`)
+    - [ ] Opening/closing dialog causes **ZERO horizontal layout shift** (`html { scrollbar-gutter: stable; }`) and scrollable dialog body uses `overscroll-behavior: contain`
 30. **Divider:**
     - [ ] `1px solid outline-variant` ONLY (P2 if harsh `outline` used)
 31. **Lists:**
@@ -95,6 +99,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] `48x48px` shape-morphing loader (Default or Contained) used for 200ms–5s waits in Expressive mode; respects `prefers-reduced-motion`
 33. **Menus:**
     - [ ] `112–280px` width, `surface-container` (or Vibrant container), Level 2, `48px` touch / `32–36px` desktop row height, `role="menu"` + arrow keys + `Escape`
+    - [ ] Opening an anchored Menu/Dropdown MUST **NOT** hide the page scrollbar or shift background layout; scrollable menus use `overscroll-behavior: contain` and M3 thin scrollbar styling
 34. **Progress indicators:**
     - [ ] `4px` (or `8px` Expressive) track, `4px` gap between active `primary` & inactive `secondary-container`, stop dot; Wavy track flattens on pause/100%; `role="progressbar"` + `aria-valuenow`
 35. **Side sheets:**
@@ -103,5 +108,6 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] `48px` (1-line) / `68px` (2-line), `4px` radius, `inverse-surface` / `inverse-on-surface` / `inverse-primary`, 4–10s auto-dismiss (paused on hover/focus), `role="status"`, **never stacked**
 37. **Tooltips:**
     - [ ] Plain (`24px`, `4px` radius, `inverse-surface`, no links/buttons) vs. Rich (`12px` radius, `surface-container`, Level 2, `max-width: 312px`); `role="tooltip"` + `aria-describedby` + `Escape`
-38. **Web Data Tables (M3 Desktop Extension):**
-    - [ ] `12px` outer container (`1px outline-variant`), sentence-case headers (`surface-container-low`), horizontal row dividers only, `tabular-nums` right/end-aligned numbers, `+8%` row hover state layer
+38. **Web Data Tables (Adaptive Desktop Table -> Mobile Lists/Cards):**
+    - [ ] **Desktop (`>= 840px`):** `12px` outer container (`1px outline-variant`), sentence-case headers (`surface-container-low`), horizontal row dividers only, `tabular-nums` end-aligned numbers, `+8%` row hover state layer, trailing row actions visible
+    - [ ] **Mobile (`< 600px`):** **ZERO horizontal scroll** for record tables (posts, orders, users) — rows transform into stacked M3 List Items/Cards with **action buttons ALWAYS visible** (top-end `48x48px` trigger or bottom action row) and a dedicated Sort Select/Chip bar replacing `<thead>` (**P0 if row action buttons are clipped off-screen!**; **P1** if users must swipe sideways to read a row or sort headers). If a financial comparison matrix truly requires horizontal scroll, BOTH leading identifier AND trailing action columns MUST be `position: sticky`.

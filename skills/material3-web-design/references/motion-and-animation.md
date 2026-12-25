@@ -81,11 +81,16 @@ Choose a transition pattern based on the **navigational relationship** between o
 | **3. Lateral (Fade Through)** | Unrelated top-level destinations without spatial hierarchy (Switching tabs in Bottom Nav Bar or Nav Rail) | Outgoing view fades out cleanly (`100ms`), incoming view fades in (`200ms`) with subtle `0.96 -> 1.0` scale-up | Never slide unrelated top-level destinations horizontally! |
 | **4. Top-Level (Fade)** | Entering/exiting elements within screen bounds (Dialogs, Menus, Snackbars, Tooltips, Scrims) | Subtle scale (`0.92 -> 1.0` for dialogs/menus) + fast opacity fade (`150ms-200ms` enter, `75ms-150ms` exit) | `@keyframes` with `--md-sys-motion-effects-fast` |
 
-### 3.1 Enter vs. Exit Choreography & Interruption Rules
-1. **Enter longer, Exit shorter:** Entering overlays use `350ms-500ms` spatial; dismissing uses `150ms-200ms` (`--md-sys-motion-exit-accelerate`) so the UI never feels sluggish when closing.
+### 3.1 Element Choreography Categories (`styles/motion/transitions/applying-transitions`)
+During any screen or container transition, classify every UI element into one of **3 choreography roles**:
+1. **Persistent Elements:** Start and end on screen (shared card/image container, Top App Bar, Navigation Rail, FAB). They morph size/position/shape continuously as visual anchors so users never lose orientation.
+2. **Outgoing Elements:** Exit the screen cleanly first (`fade-out` in the first `30–35%` of duration, e.g., `90–150ms` via `--md-sys-motion-exit-accelerate`) to clear visual space.
+3. **Incoming Elements:** Enter into the cleared space (`fade-in` across the remaining `65–70%` of duration via `--md-sys-motion-effects-default` + `--md-sys-motion-spatial-default`) using **Fade**, **Cross-Fade**, or **Fade-Through** sequencing.
+
+### 3.2 Enter vs. Exit Choreography & Interruption Rules
+1. **Enter longer, Exit shorter:** Entering overlays use `350ms–500ms` spatial; dismissing uses `150ms–200ms` (`--md-sys-motion-exit-accelerate`) so the UI never feels sluggish when closing.
 2. **Interruptibility:** Never lock user input during an animation. Transitions must smoothly reverse or redirect mid-flight if the user clicks again.
-3. **Persistence:** Keep shared chrome (Top App Bar, Navigation Rail) anchored in place during content transitions rather than re-animating the entire page.
-4. **No staggered waterfall abuse:** Avoid excessive 10-item staggered list delays (`> 250ms` total) on dashboards — keep stagger subtle (`20ms-30ms` cap, max 4-5 visible cards).
+3. **No staggered waterfall abuse:** Avoid excessive 10-item staggered list delays (`> 250ms` total) on dashboards — keep stagger subtle (`20ms–30ms` cap, max 4–5 visible cards).
 
 ---
 

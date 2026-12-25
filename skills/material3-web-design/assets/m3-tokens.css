@@ -11,6 +11,7 @@
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   /* --- Reference Typefaces (Variable Fonts Recommended) --- */
   --md-ref-typeface-brand: "Roboto Flex", "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --md-ref-typeface-plain: "Roboto Flex", "Inter", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -267,6 +268,7 @@
 
 /* --- Dark Theme --- */
 [data-theme="dark"] {
+  color-scheme: dark;
   --md-sys-color-primary: #d0bcff;
   --md-sys-color-on-primary: #381e72;
   --md-sys-color-primary-container: #4f378b;
@@ -385,4 +387,47 @@
     transition-timing-function: cubic-bezier(0.31, 0.94, 0.34, 1.00) !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* --- M3 Web Scrollbar & Zero-Layout-Shift Stability --- */
+html {
+  /* Reserve scrollbar lane so modals, dialogs, and dropdowns NEVER shift layout horizontally */
+  scrollbar-gutter: stable;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--md-sys-color-outline) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--md-sys-color-outline);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--md-sys-color-on-surface-variant);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

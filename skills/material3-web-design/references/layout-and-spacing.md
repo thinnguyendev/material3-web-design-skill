@@ -64,6 +64,7 @@ Only swap functionally equivalent components across breakpoints (never turn a Bu
 | **Contextual actions / filters** | Modal Bottom Sheet | Anchored Menu or Modal Side Sheet | Anchored Menu or Standard Docked Side Sheet |
 | **Search experience** | Full-screen Search View | Docked Search View | Docked Search View in Top Bar |
 | **Page-level actions** | Docked Toolbar / FAB | Floating Toolbar / Rail FAB | Floating Toolbar / Top App Bar Actions / Rail FAB |
+| **Tabular data / lists** | Stacked M3 List Items / Cards + Sort Chip/Select (0 horizontal scroll; actions visible) | Condensed Table (low-priority columns moved to detail) or List/Cards | Full M3 Data Table (sortable headers, trailing actions, density `0/-1/-2`) |
 
 ---
 
@@ -146,6 +147,12 @@ Web apps on laptops and monitors MUST feel desktop-native — never like a stret
    - Add hover-revealed Previous/Next chevron arrows and an explicit "Show all" button on **Carousels** (don't rely on touch swipe alone).
    - Support `Shift + Mouse Wheel` and trackpad horizontal swipes on horizontal carousels/tabs.
    - Support **Right-click context menus**, `Escape` to close overlays, arrow-key roving focus in menus/tabs/toolbars, and keyboard shortcuts shown in trailing menu slots.
+5. **Scrollbars & Zero-Layout-Shift Stability (Web Extension — Mandatory for Desktop):**
+   - *Official M3 note:* `m3.material.io` does not define a standalone custom scrollbar widget (it only notes persistent scrollbars on overflowing desktop Menus and bounded scrolling in Dialogs). On the web, unstyled OS scrollbars + modal scroll-locking cause ugly `~15–17px` horizontal layout jumps whenever a dialog, drawer, or dropdown opens.
+   - **Prevent layout shift (`scrollbar-gutter: stable`):** Always set `html { scrollbar-gutter: stable; }` so the browser reserves the scrollbar lane consistently even when a modal locks background scrolling (use `scrollbar-gutter: stable;` — NOT `both-edges` — when a Navigation Rail/Drawer docks flush to the leading edge; use `stable both-edges` only on centered single-pane pages with no edge sidebar).
+   - **Never lock root scroll for anchored dropdowns/menus/tooltips:** Only modal Dialogs, Modal Bottom Sheets, and Modal Side Sheets should lock background scroll; anchored Menus and Selects (e.g., MUI `Menu`/`Select` -> `disableScrollLock` or Popover positioning) MUST NOT hide the root scrollbar.
+   - **Contain nested scroll:** Apply `overscroll-behavior: contain;` (and `scrollbar-gutter: stable;` where appropriate) on scrollable Dialog bodies, Menus, Side Sheets, and Navigation Drawers so wheel scrolling inside overlays never leaks to the page behind.
+   - **M3 Tokenized Scrollbar Styling:** Always set `color-scheme: light` / `color-scheme: dark` matching `[data-theme]` AND style scrollbars via M3 tokens (`assets/m3-tokens.css` includes `scrollbar-width: thin`, `10px` pill thumb in `outline-variant` -> `outline` on hover -> `on-surface-variant` on active, transparent track — never shrink thumb below `8px` hit width and never hide functional scrollbars with `display: none`).
 
 ---
 

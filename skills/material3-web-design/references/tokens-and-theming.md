@@ -87,11 +87,19 @@ Never layer white alpha overlays on dark backgrounds or stack shadows to show hi
 - **Scrim & Shadow:** `scrim` (`rgba(0, 0, 0, 0.32)` modal backdrop), `shadow` (`#000000` drop-shadow source).
 - **Custom / Extended Semantic Colors (Success, Warning, Info):** When a product needs `success`, `warning`, or `info` roles, define all 4 slots (`--md-sys-color-success`, `--md-sys-color-on-success`, `--md-sys-color-success-container`, `--md-sys-color-on-success-container`) and optionally harmonize their hue subtly toward the primary brand hue so they don't clash.
 
-### 2.4 Contrast Levels (Standard, Medium, High)
-M3 supports 3 user-accessible contrast tiers:
-- **Standard (default):** Meets WCAG AA (4.5:1 text, 3:1 UI).
-- **Medium:** Tightens tonal separation for improved readability (targeting ~5.5-6:1).
-- **High (`data-contrast="high"` / `@media (prefers-contrast: more)`):** Targets WCAG AAA (7:1+ text, sharper outlines, solid high-contrast container pairs).
+### 2.4 Contrast Levels, Dynamic Sources & Advanced Color Customizations (`styles/color/dynamic` & `advanced`)
+- **3 Contrast Tiers:**
+  - **Standard (default):** Meets WCAG AA (`4.5:1` text, `3:1` UI).
+  - **Medium:** Tightens tonal separation (`~5.5–6:1`).
+  - **High (`data-contrast="high"` / `@media (prefers-contrast: more)`):** Targets WCAG AAA (`7:1+` text, stronger outlines, solid high-contrast pairs).
+- **Dynamic Color Sources:**
+  - **User-generated source:** Derived from user preference / OS theme accent (with automatic fallback to static brand baseline).
+  - **Content-based source:** Derived dynamically from in-app media (album art, book cover, hero photo) using the `Content` scheme variant so foreground controls stay legible over media.
+- **Advanced Color Operations:**
+  1. **Define Static / Extended Colors:** Generate a complete 4-role set (`--md-sys-color-<name>`, `on-<name>`, `<name>-container`, `on-<name>-container`) for semantic states (`success`, `warning`, `info`) or extra brand accents.
+  2. **Harmonize Colors:** Shift custom/third-party accent hues slightly toward `primary` in HCT space so they feel cohesive with the active theme while keeping their semantic identity recognizable.
+  3. **Color Fidelity & Combining Schemes:** Enable `Fidelity` when strict brand hex accuracy is legally/visually required; you may combine a **static brand scheme** (app shell/navigation) with a **content-based dynamic scheme** (inside a media detail pane) in the same app.
+  4. **Deprecated role:** Never implement legacy M3 `surface-tint` color overlays — use the 5 `surface-container-*` roles + Elevation levels instead.
 
 ---
 
@@ -110,11 +118,14 @@ Elevation represents relative z-axis distance between surfaces. M3 combines **su
 | **Level 4** | `8dp` | `--md-sys-elevation-4` | Hovered state for Level 3 components (FAB / Extended FAB hover) |
 | **Level 5** | `12dp` | `--md-sys-elevation-5` | Dragged state for elevated cards/items or highest temporary emphasis (never assigned at rest) |
 
-### 3.2 Elevation Rules
-1. **Interactive elevation deltas:** Hovering an elevated component raises it by **+1 level** (e.g., Elevated Card Level 1 -> Level 2; FAB Level 3 -> Level 4). Pressing returns to resting level; dragging raises to Level 4 or 5.
-2. **Dark theme depth:** Shadows are subtle on dark surfaces; rely primarily on distinct `surface-container-*` tone steps (`lowest` -> `highest`) so layered sheets, menus, and dialogs remain clearly separated.
-3. **Never combine heavy shadow + visible border + tonal fill** on the same card. Pick ONE containment mechanism (Elevated, Filled, or Outlined).
-4. **Scrims:** Modal overlays (dialogs, modal bottom/side sheets, modal nav drawers) sit above a `--md-sys-color-scrim` (`rgba(0,0,0,0.32)`) layer that dims underlying content and blocks background clicks.
+### 3.2 Depicting Depth & Applying Elevation Rules (`styles/elevation/applying-elevation`)
+M3 expresses depth via **3 visual signals** (Surface Edges, Overlap, Distance) using **3 restrained mechanisms**:
+1. **Tonal Difference (Primary):** Step up through `surface-container-lowest` -> `surface-container-highest` to establish containment without shadow clutter.
+2. **Selective Shadows ("Less is More"):** Use shadows only to express real z-distance or separation over busy/scrolling surfaces — **small, sharp shadows** signal close proximity (Level 1–2); **larger, softer shadows** signal greater distance (Level 3–5). Never alter component resting levels arbitrarily.
+3. **Scrims (`--md-sys-color-scrim`, `rgba(0,0,0,0.32)`):** Place beneath modal dialogs, modal sheets, and modal drawers to reduce background contrast and focus attention.
+4. **Interactive elevation deltas:** Hovering an elevated component raises it by **+1 level** (e.g., Elevated Card Level 1 -> Level 2; FAB Level 3 -> Level 4). Pressing returns to resting level; dragging raises to Level 4 or 5.
+5. **Dark theme depth:** Shadows are subtle on dark surfaces; rely primarily on distinct `surface-container-*` tone steps (`lowest` -> `highest`) so layered sheets, menus, and dialogs remain clearly separated.
+6. **Never combine heavy shadow + visible border + tonal fill** on the same card. Pick ONE containment mechanism (Elevated, Filled, or Outlined).
 
 ---
 
@@ -137,8 +148,15 @@ Pick **ONE** style across the entire product (never mix styles on the same scree
 | **`GRAD`** | `-25`, `0`, `200` | `0` | Fine-tunes visual thickness **without shifting bounding box**. Use **`-25`** on dark backgrounds to counter optical halation; use **`200`** for subtle emphasis. |
 | **`opsz`** | `20`, `24`, `40`, `48` | `24` | Always match `opsz` to rendered pixel size (`20px` in dense buttons/chips, `24px` standard UI, `40px`/`48px` hero/empty states) so stroke weight stays optically consistent. |
 
-### 4.3 Sizing, Keylines & RTL Mirroring
-- **Standard sizes:** `18px` (chips, small badges), `20px` (Small/XS buttons, dense desktop tables), `24px` (default UI, nav items, inputs, Medium buttons), `32px-48px` (Large/XL buttons, empty states, hero callouts).
-- **Grid & padding:** Icons sit on a `24x24px` optical grid with `2px` live-area trim (`20x20px` keyline). Never stretch aspect ratios.
+### 4.3 Sizing, Custom Icon Keylines (`styles/icons/designing-icons`) & RTL Mirroring
+- **Standard rendered sizes:** `18px` (chips, small badges), `20px` (Small/XS buttons, dense desktop tables), `24px` (default UI, nav items, inputs, Medium buttons), `32px–48px` (Large/XL buttons, empty states, hero callouts).
+- **24dp Keyline Grid (When Authoring Custom Brand/Domain SVG Icons):**
+  - **Canvas & Live Area:** `24x24px` canvas with `2px` padding on all sides (`20x20px` live area).
+  - **Keyline Shapes:** Circle `Ø 20px`, Square `18x18px`, Vertical Rectangle `16x20px`, Horizontal Rectangle `20x16px`.
+  - **Stroke & Corners:** **`2px`** default uniform stroke (matching `wght 400`), **`2px` outer corner radius** with sharp inner corners. Apply **optical thinning (`1.5px` stroke)** inside dense multi-line glyphs so counter spaces stay legible. Never stretch aspect ratios.
+- **Loading Material Symbols Variable Font (Web):**
+  ```html
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  ```
 - **RTL Mirroring:** Mirror directional icons when `dir="rtl"` (`arrow_back`, `arrow_forward`, `chevron_right`, `reply`, `redo`, `undo`, `format_list_bulleted`, `send`). **Do NOT mirror** universal/non-directional icons (`check`, `close`, `search`, `schedule`/clocks, `play_arrow` media playback, checkmarks, brand logos).
 - **Accessibility:** Decorative icons paired with visible text must have `aria-hidden="true"`. Standalone icon-only controls MUST have an explicit `aria-label` and `48x48px` hit target.

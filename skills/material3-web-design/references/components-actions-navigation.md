@@ -4,17 +4,30 @@ Exact anatomy, dimensions (`px`/`dp`), color/shape/elevation tokens, M3 Expressi
 
 ---
 
-## 1. App Bars (Top App Bar & Search App Bar)
-*Note: The legacy M3 Baseline Bottom App Bar is **deprecated** in favor of **Toolbars (Docked / Floating)** — see Section 14.*
+## 1. App Bars (Top App Bar & Search App Bar — `m3.material.io/components/app-bars`)
+*Note: Legacy M3 Baseline **Bottom App Bar** is deprecated -> use **Docked / Floating Toolbars** (Section 14). Legacy Baseline **Medium & Large Top App Bars** are deprecated -> use **Medium Flexible & Large Flexible App Bars**.*
 
-- **4 Top App Bar Configurations:**
-  1. **Center-aligned:** `64px` height, centered `Title Large` (`22px`), 1 leading nav icon (`24px`), max 1 trailing avatar/icon (`30px` avatar or `24px` icon).
-  2. **Small (Default):** `64px` height, start-aligned `Title Large` (`22px`) + optional subtitle (`Body Medium`), 1 leading icon, up to 3 trailing icon actions (overflow remaining into a Menu).
-  3. **Medium Flexible (M3 Expressive):** Collapses on scroll from `~112px-136px` (`Headline Small`/`Medium` + optional subtitle/multi-line wrap) down to `64px`.
-  4. **Large Flexible (M3 Expressive):** Collapses on scroll from `~152px-184px` (`Headline Medium`/`Large` + optional subtitle/imagery) down to `64px`.
-  5. **Search App Bar:** Embeds a `56px` pill Search Bar (`surface-container-high`) directly in the app bar header.
-- **Padding & Colors:** `16px` horizontal padding (`4px` outer edge to `48x48px` icon button target), `16px` gap between leading icon and title.
-- **Scroll-under behavior:** Resting: `surface` (Level 0). Scrolled under: transitions via `--md-sys-motion-effects-default` to `surface-container` (Level 2). Never place a hard drop shadow at rest.
+### 4 Official App Bar Variants
+| Variant | Resting Height | Scrolled Height | Headline Typography | Subtitle / Multi-Line | Best Use Case |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| **Search App Bar** | `64px` (`56px` pill) | `64px` | `Body Large` (`16px` placeholder) | No | Search-first apps (maps, drive, catalog) |
+| **Small App Bar** *(Start or Center-aligned)* | `64px` | `64px` | `Title Large` (`22px/28px`) | Optional 1-line `Label Medium` (`12px`) | Standard mobile headers, subpages, dashboards |
+| **Medium Flexible** *(M3 Expressive)* | `112px` *(dynamic)* | `64px` | `Headline Medium` (`28px/36px`) | Yes (wraps cleanly + optional imagery) | Primary mobile views needing context/subtitle |
+| **Large Flexible** *(M3 Expressive)* | `152px+` *(dynamic)* | `64px` | `Display Small` (`36px/44px`) | Yes (wraps cleanly + optional imagery) | Editorial/featured mobile landing screens |
+
+### Exact Mobile & Responsive Anatomy Rules
+- **Container & Safe Area:** Pin with `position: sticky; top: 0; z-index: var(--md-sys-z-appbar);`, `padding-block-start: env(safe-area-inset-top);`, `padding-inline: 4px` (when edge `48x48px` icon buttons are present -> `16px` optical inset to `24px` glyph) or `16px` (without leading/trailing icon).
+- **Leading Slot:** **0 or 1** control (`menu`, `arrow_back`, or `close` — `48x48px` target, `24px` icon). Never stuff brand logo + status badge + controls into the leading slot on Compact (`<600px`).
+- **Title Slot:** `flex: 1; min-width: 0;` (`16px` gap from leading icon) so long titles NEVER push trailing actions off-screen on `320px–375px` phones. Keep Small bar titles concise (single line); allow multi-line wrapping inside Medium/Large Flexible bars.
+- **Trailing Action Limit (CRITICAL on Mobile):**
+  - **Compact (`< 600px`):** Max **1–2** essential icon buttons (`48x48px` targets) — overflow all extra actions (filters, settings, theme toggle, exports, secondary buttons) into a single trailing **`more_vert` Menu** (or Modal Bottom Sheet).
+  - **Center-aligned Small bar:** Max **1** trailing icon or `30px` avatar (keeps headline truly centered).
+  - **Medium+ (`>= 600px`):** Up to **3** trailing icon actions + overflow Menu.
+- **Anti-Clutter Rule (No Double Stacked Headers on Mobile):** Never convert a desktop `<aside>` brand bar into a top row AND render a second tall `<header>` full of selects/buttons beneath it on `<600px`. Consolidate into **ONE** `64px` M3 Top App Bar + optional single-row Filter Chips strip below, and move the primary Create/Add CTA to a **FAB** (`56x56px`)!
+- **On-Scroll Transition (No Resting Drop Shadow):**
+  - At rest (`scrollY === 0`): `background: var(--md-sys-color-surface); box-shadow: var(--md-sys-elevation-0);`.
+  - Scrolled under (`scrollY > 0`): Transition smoothly via `--md-sys-motion-effects-default` to `background: var(--md-sys-color-surface-container);` (Level 2).
+- **Accessibility:** Landmark `<header>`, title announced before trailing action buttons, `48x48px` hit targets, supports `200%` text scaling without clipping.
 
 ---
 
@@ -110,11 +123,22 @@ Pairs a primary direct action (leading button) with a trailing dropdown menu tri
 
 ---
 
-## 10. Navigation Bar
-Primary destination switcher for **Compact (`<600px`)** screens (and optionally bottom-aligned on Medium).
-- **Specs:** `80px` height (`64px` horizontal-item variant on Medium), `surface-container` fill, Level 2 elevation, **3 to 5** top-level destinations (never <3 or >5).
-- **Item Anatomy:** `64x32px` `full`-radius active pill indicator (`secondary-container`), `24px` icon (`FILL: 1` active `on-secondary-container` / `FILL: 0` inactive `on-surface-variant`), `4px` gap to `Label Medium` (`12px`, `Emphasized` when active). Supports Small (`6px`) or Large (`16px`) Badges anchored top-end of icon.
-- **Accessibility:** Wrap in `<nav aria-label="Primary">`, mark active link with `aria-current="page"`.
+## 10. Navigation Bar (`m3.material.io/components/navigation-bar` — Mobile Bottom Navbar)
+Primary top-level destination switcher for **Compact (`< 600px`)** screens (and optional horizontal variant on Medium `600–839px`). M3 Expressive introduces the shorter **Flexible Navigation Bar** replacing the legacy baseline bar.
+
+- **Strict Destination Count:** **3 to 5** equal-importance destinations ONLY (`< 3` -> use **Tabs**; `> 5` -> use **Modal Navigation Drawer**). Keep destinations persistent and identical across top-level screens.
+- **Compact Vertical Item Specs (`< 600px`):**
+  - Container: `position: fixed; inset-block-end: 0; inset-inline: 0; z-index: var(--md-sys-z-nav);`, `min-height: 64px` (Flexible Expressive) to `80px` (Baseline), `padding-block-end: env(safe-area-inset-bottom);`, `background: var(--md-sys-color-surface-container);`, Level 2 elevation (`1px solid var(--md-sys-color-outline-variant)` top hairline optional in High Contrast).
+  - Active Indicator Pill: **`56x32px`** (Flexible) or **`64x32px`** (Baseline), `full` radius, `var(--md-sys-color-secondary-container)` fill.
+  - Icon: `24px`, `FILL: 0` (`on-surface-variant`) inactive -> **`FILL: 1`** (`on-secondary-container`) active.
+  - Label: `Label Medium` (`12px/16px`, tracking `0.5px`, weight `500` inactive / `600` active), `4px` gap below pill. Use concise 1-word labels; bar MUST grow vertically for `200%` text scaling (**no truncation up to 2x text size**).
+  - Badges: Small `6x6px` dot or Large `16px` pill (`999+` max 4 chars) anchored top-end of icon inside pill.
+- **Medium Horizontal Item Specs (`600–839px` if Navigation Bar used instead of Rail):**
+  - `64px` bar height, icon inline-start + label inline-end inside pill (`80px–168px` item width).
+- **Mandatory Bottom Clearance & Overlay Coordination (Zero Occlusion):**
+  - `<main>` MUST reserve `padding-block-end: calc(88px + env(safe-area-inset-bottom))` on Compact so the last card/table row/button is NEVER trapped behind the fixed bottom bar.
+  - FABs and Snackbars MUST offset **`16px` ABOVE** the Navigation Bar (`inset-block-end: calc(80px + 16px + env(safe-area-inset-bottom))`) — never overlap nav items.
+- **Accessibility:** Wrap in `<nav aria-label="Primary">`, mark current view with `aria-current="page"`, initial focus lands on first destination, every destination item meets `>= 48x48px` hit target.
 
 ---
 

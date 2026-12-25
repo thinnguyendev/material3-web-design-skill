@@ -190,11 +190,38 @@
         }
       }
 
-      // 2e. Border radius check against M3 10-step scale (P1)
+      // 2e. Border radius check against M3 10-step scale & legacy M2 boxy button check (P1)
       const br = Math.round(parseFloat(st.borderTopLeftRadius) || 0);
       const isPillOrCircle = br >= Math.floor(Math.min(rect.width, rect.height) / 2) - 1;
       if (br > 0 && !isPillOrCircle && !M3_RADII.has(br)) {
         push("P1", "SHAPE", sel, `Computed border-radius ${br}px not in M3 10-step scale (0, 4, 8, 12, 16, 20, 28, 32, 48, full).`);
+      }
+
+      // Detect legacy M2 boxy 4px buttons (filled/outlined/tonal buttons >=32px tall outside connected/split/chip/table-header groups)
+      if (
+        el.matches("button, [role='button']") &&
+        !el.closest("th, [role='tablist'], [role='menu'], .md-connected-group, .md-split-btn") &&
+        !sel.includes("chip") &&
+        rect.height >= 32 &&
+        rect.width >= 48
+      ) {
+        const bgC = parseRgba(st.backgroundColor);
+        const hasVisibleBg = bgC && bgC[3] > 0.05;
+        const hasVisibleBorder = parseFloat(st.borderTopWidth) >= 1 && st.borderTopStyle !== "none";
+        const brAllMax = Math.max(
+          parseFloat(st.borderTopLeftRadius) || 0,
+          parseFloat(st.borderTopRightRadius) || 0,
+          parseFloat(st.borderBottomLeftRadius) || 0,
+          parseFloat(st.borderBottomRightRadius) || 0
+        );
+        if ((hasVisibleBg || hasVisibleBorder) && brAllMax <= 6) {
+          push(
+            "P1",
+            "BUTTON-SHAPE-M2",
+            sel,
+            `Legacy M2 boxy button shape detected (max radius ${Math.round(brAllMax)}px). M3 common buttons must use full pill radius (9999px) or M3 Square radius (12px XS/S, 16px M, 28px L/XL).`
+          );
+        }
       }
 
       // 2f. Optical nested corner roundness check (P1)
@@ -324,6 +351,156 @@
       }
     }
 
+    // 4.5 Mobile / Compact Table Horizontal Scroll & Hidden Row Action Audit (P0 / P1)
+    if (w < 840) {
+      for (const tableEl of document.querySelectorAll("table")) {
+        if (!isVisible(tableEl)) continue;
+        // Find closest horizontal scroll container or fallback to viewport
+        let scroller = tableEl.parentElement;
+        while (scroller && scroller !== document.body) {
+          const ox = getComputedStyle(scroller).overflowX;
+          if (ox === "auto" || ox === "scroll") break;
+          scroller = scroller.parentElement;
+        }
+        const container = scroller && scroller !== document.body ? scroller : tableEl;
+        const containerRect = container.getBoundingClientRect();
+        const visibleRight = Math.min(w, containerRect.right);
+
+        // Check if any row action button is clipped off-screen to the right (P0 Blocker!)
+        for (const btn of tableEl.querySelectorAll("tbody tr button, tbody tr a[href], tbody tr [role='button']")) {
+          if (!isVisible(btn)) continue;
+          const br = btn.getBoundingClientRect();
+          if (br.right > visibleRight + 2 || br.left > visibleRight - 8) {
+            push(
+              "P0",
+              "TABLE-HIDDEN-ACTION",
+              `${selectorOf(tableEl)} ${selectorOf(btn)}`,
+              `Row action control is hidden/clipped off-screen on ${getBreakpoint(w)} (right=${Math.round(br.right)}px > visible=${Math.round(visibleRight)}px). Transform rows to stacked M3 Cards/Lists with visible actions or pin trailing action column with position: sticky; inset-inline-end: 0.`
+            );
+            break;
+          }
+        }
+
+        // Check if table or thead forces horizontal scrolling on mobile (P1)
+        const tableOverflow = container.scrollWidth - container.clientWidth;
+        if (w < 600 && tableOverflow > 4) {
+          push(
+            "P1",
+            "TABLE-MOBILE-SCROLL",
+            selectorOf(tableEl),
+            `Table requires ${Math.round(tableOverflow)}px horizontal scroll on Compact mobile (${getBreakpoint(w)}). Per M3 adaptive design, transform record tables into zero-scroll stacked M3 Lists/Cards (or pin both leading identifier and trailing action columns with position: sticky).`
+          );
+        }
+
+        const thead = tableEl.querySelector("thead");
+        if (thead && isVisible(thead) && thead.scrollWidth - thead.clientWidth > 4) {
+          push(
+            "P1",
+            "TABLE-MOBILE-SCROLL",
+            `${selectorOf(tableEl)} > thead`,
+            `Table header <thead> scrolls horizontally by ${Math.round(thead.scrollWidth - thead.clientWidth)}px on ${getBreakpoint(w)}. Hide <thead> on mobile and use a clean Sort Select/Chip bar above stacked rows.`
+          );
+        }
+      }
+    }
+
+    // 4.6 Scrollbar Stability & Theme Coherence Audit (P1 / P2)
+    const rootStyle = getComputedStyle(html);
+    const gutter = (rootStyle.scrollbarGutter || "auto").toLowerCase();
+    if (!gutter.includes("stable")) {
+      push(
+        "P1",
+        "SCROLLBAR-SHIFT",
+        "html",
+        `Computed scrollbar-gutter is '${gutter}' (expected 'stable'). Opening modals, dialogs, or dropdown menus that toggle scroll will cause horizontal layout shift (~15-17px jump) on classic-scrollbar browsers.`
+      );
+    }
+    const themeAttr = html.getAttribute("data-theme");
+    const colorScheme = (rootStyle.colorScheme || "").toLowerCase();
+    if (themeAttr === "dark" && !colorScheme.includes("dark")) {
+      push(
+        "P2",
+        "SCROLLBAR-THEME",
+        "html",
+        `Dark theme active (data-theme='dark') but computed color-scheme is '${colorScheme || "normal"}'. Set 'color-scheme: dark' so browser scrollbars and native controls match Dark Mode.`
+      );
+    }
+
+    // 4.7 Mobile App Bar & Bottom Navigation Bar Audit (Compact <600px)
+    if (isCompact) {
+      // Check Top App Bar overcrowding or bloated double headers
+      const topHeaders = Array.from(document.querySelectorAll("header")).filter((el) => {
+        if (!isVisible(el)) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < 160 && r.width >= w * 0.7;
+      });
+      if (topHeaders.length > 0) {
+        const primaryHeader = topHeaders[0];
+        const hr = primaryHeader.getBoundingClientRect();
+        const headerControls = Array.from(
+          primaryHeader.querySelectorAll("button, a[href], select, input, [role='button']")
+        ).filter(isVisible);
+        if (headerControls.length > 4) {
+          push(
+            "P1",
+            "APPBAR-CROWDED",
+            selectorOf(primaryHeader),
+            `Mobile Top App Bar contains ${headerControls.length} interactive controls (max 1 leading + 1-2 trailing on Compact <600px; move extras into a more_vert overflow menu or FAB).`
+          );
+        }
+        if (hr.height > 176) {
+          push(
+            "P1",
+            "APPBAR-HEIGHT",
+            selectorOf(primaryHeader),
+            `Mobile header is ${Math.round(hr.height)}px tall (exceeds M3 Small 64px / Medium Flexible 112px / Large Flexible 152px bounds). Avoid stacking selects/buttons inside a bloated mobile header.`
+          );
+        }
+      }
+
+      // Check fixed Bottom Navigation Bar destination count, label clipping & main bottom clearance
+      const bottomNav = Array.from(document.querySelectorAll("nav")).find((el) => {
+        if (!isVisible(el)) return false;
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return (st.position === "fixed" || st.position === "sticky") && r.bottom >= h - 4 && r.height >= 48 && r.height <= 120 && r.width >= w * 0.8;
+      });
+      if (bottomNav) {
+        const navRect = bottomNav.getBoundingClientRect();
+        const navItems = Array.from(bottomNav.querySelectorAll("a[href], button, [role='tab']")).filter(isVisible);
+        if (navItems.length > 0 && (navItems.length < 3 || navItems.length > 5)) {
+          push(
+            "P1",
+            "NAVBAR-DEST-COUNT",
+            selectorOf(bottomNav),
+            `Mobile Navigation Bar has ${navItems.length} destinations (M3 requires strictly 3 to 5; use Tabs for <3 or Modal Navigation Drawer for >5).`
+          );
+        }
+        for (const item of navItems) {
+          if (item.scrollWidth > item.clientWidth + 3) {
+            push(
+              "P1",
+              "NAVBAR-LABEL-CLIP",
+              `${selectorOf(bottomNav)} ${selectorOf(item)}`,
+              `Navigation Bar item label clips horizontally (scrollWidth=${item.scrollWidth}px > clientWidth=${item.clientWidth}px). Keep labels concise 1-word and avoid truncation up to 200% text scale.`
+            );
+          }
+        }
+        const mainEl = document.querySelector("main, [role='main']");
+        if (mainEl && isVisible(mainEl)) {
+          const padBottom = parseFloat(getComputedStyle(mainEl).paddingBottom) || 0;
+          if (padBottom < navRect.height - 4) {
+            push(
+              "P1",
+              "NAVBAR-OCCLUSION",
+              selectorOf(mainEl),
+              `Main content padding-bottom (${Math.round(padBottom)}px) is smaller than fixed bottom Navigation Bar height (${Math.round(navRect.height)}px), trapping bottom content behind navbar.`
+            );
+          }
+        }
+      }
+    }
+
     // 5. Icon style consistency
     if (iconFontFamilies.size > 1) {
       push(
@@ -345,6 +522,8 @@
           motion: html.getAttribute("data-m3-motion"),
           density: html.getAttribute("data-m3-density"),
           dir: html.getAttribute("dir") || getComputedStyle(html).direction,
+          scrollbarGutter: getComputedStyle(html).scrollbarGutter || "auto",
+          colorScheme: getComputedStyle(html).colorScheme || "normal",
         },
         reducedMotionMedia: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         highContrastMedia: window.matchMedia("(prefers-contrast: more)").matches,
