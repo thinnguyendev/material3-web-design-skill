@@ -632,6 +632,37 @@
       }
     }
 
+    // 4.10 Desktop Sidebar Theme Toggle Wrapping Risk Audit
+    if (w >= 1200) {
+      const themeBtns = Array.from(
+        document.querySelectorAll(
+          "[data-action='theme'], [aria-label*='theme' i], [aria-label*='giao diện' i], [aria-label*='dark mode' i], [aria-label*='light mode' i]"
+        )
+      ).filter(isVisible);
+      for (const tb of themeBtns) {
+        const container = tb.parentElement;
+        if (!container) continue;
+        const cRect = container.getBoundingClientRect();
+        const cst = getComputedStyle(container);
+        const visibleSiblings = Array.from(container.children).filter(isVisible);
+        if (
+          tb.closest("aside, [role='navigation']") &&
+          cRect.width <= 360 &&
+          cst.display.includes("flex") &&
+          cst.flexDirection === "row" &&
+          cst.flexWrap === "wrap" &&
+          visibleSiblings.length > 1
+        ) {
+          push(
+            "P1",
+            "THEME-BTN-WRAP",
+            selectorOf(tb),
+            `Theme toggle sits beside ${visibleSiblings.length - 1} sibling(s) inside a narrow (${Math.round(cRect.width)}px) flex-wrap: wrap sidebar footer. Switching Light/Dark label length causes row wrapping and button position jumps — use flex-direction: column; align-items: stretch; or a fixed 48x48px icon button in a nowrap row.`
+          );
+        }
+      }
+    }
+
     // 5. Icon style consistency
     if (iconFontFamilies.size > 1) {
       push(
@@ -669,6 +700,70 @@
     };
   }
 
+  async function testThemeToggle() {
+    const tb = Array.from(
+      document.querySelectorAll(
+        "[data-action='theme'], [aria-label*='theme' i], [aria-label*='giao diện' i], [aria-label*='dark mode' i], [aria-label*='light mode' i]"
+      )
+    ).find(isVisible);
+    if (!tb) return { skipped: true, reason: "No visible theme toggle button found." };
+
+    const trackedControls = Array.from(
+      document.querySelectorAll("select, md-outlined-select, md-filled-select, input:not([type='hidden']), textarea")
+    ).filter(isVisible);
+    const beforeRect = tb.getBoundingClientRect();
+    const beforeTheme = document.documentElement.getAttribute("data-theme");
+    const findings = [];
+
+    tb.click();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    const afterTheme = document.documentElement.getAttribute("data-theme");
+    const detachedControls = trackedControls.filter((el) => !el.isConnected);
+    if (detachedControls.length > 0) {
+      findings.push({
+        severity: "P1",
+        tag: "THEME-RELOAD-DOM",
+        selector: detachedControls.map(selectorOf).join(", "),
+        detail: `${detachedControls.length} filter/form control(s) were destroyed and remounted during theme toggle. Flip data-theme via CSS tokens without re-rendering <main>.`,
+      });
+    }
+
+    const afterBtn = tb.isConnected
+      ? tb
+      : Array.from(
+          document.querySelectorAll(
+            "[data-action='theme'], [aria-label*='theme' i], [aria-label*='giao diện' i], [aria-label*='dark mode' i], [aria-label*='light mode' i]"
+          )
+        ).find(isVisible);
+    if (!tb.isConnected) {
+      findings.push({
+        severity: "P1",
+        tag: "THEME-BTN-REMOUNT",
+        selector: selectorOf(tb),
+        detail: "Theme toggle button was destroyed/recreated on click (causes flicker and focus/position jump). Update only its icon/label/ARIA in place.",
+      });
+    }
+    if (afterBtn) {
+      const afterRect = afterBtn.getBoundingClientRect();
+      const dx = Math.abs(afterRect.left - beforeRect.left);
+      const dy = Math.abs(afterRect.top - beforeRect.top);
+      if (dx > 4 || dy > 4) {
+        findings.push({
+          severity: "P1",
+          tag: "THEME-BTN-SHIFT",
+          selector: selectorOf(afterBtn),
+          detail: `Theme toggle button shifted position by (dx=${Math.round(dx)}px, dy=${Math.round(dy)}px) on toggle (${beforeTheme} -> ${afterTheme}). Use flex-direction: column in sidebar footer or a fixed 48x48px icon button.`,
+        });
+      }
+      // Restore original theme
+      afterBtn.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+    return { pass: findings.length === 0, beforeTheme, afterTheme, findings };
+  }
+
   window.__m3QcProbe = runProbe;
+  window.__m3QcTestThemeToggle = testThemeToggle;
   return runProbe();
 })();

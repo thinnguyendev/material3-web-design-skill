@@ -310,6 +310,42 @@ md-filled-select::part(menu) {
   box-shadow: var(--md-sys-elevation-0);
   pointer-events: none;
 }
+
+/* Desktop Navigation Drawer Footer: Zero-Wrap, Zero-Shift Theme Toggle Slot */
+.md-drawer-footer {
+  margin-block-start: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--md-sys-measurement-space-100);
+  padding-inline: var(--md-sys-measurement-space-100);
+}
+.md-drawer-footer > [data-action="theme"] {
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+}
+```
+
+#### Zero-Re-Render Theme Toggle Pattern (Never Reload `<main>` or Filters!)
+
+```js
+// Flip data-theme in place — CSS tokens update the entire app instantly with ZERO DOM teardown!
+function toggleTheme(btn) {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("m3-theme", next); } catch {}
+  // Surgically update ONLY the toggle button's own icon/label/ARIA (never call render()!)
+  const isDark = next === "dark";
+  const label = isDark ? "Light mode" : "Dark mode";
+  btn.setAttribute("aria-pressed", String(isDark));
+  btn.setAttribute("aria-label", label);
+  const iconEl = btn.querySelector(".md-icon");
+  if (iconEl) iconEl.textContent = isDark ? "light_mode" : "dark_mode";
+  const textEl = btn.querySelector("[data-theme-label]");
+  if (textEl) textEl.textContent = label;
+}
 ```
 
 ### Canonical Adaptive Scaffold (Nav Rail / Drawer + Balanced Main Content)

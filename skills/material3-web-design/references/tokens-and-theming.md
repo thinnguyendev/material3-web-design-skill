@@ -103,6 +103,15 @@ Never layer white alpha overlays on dark backgrounds or stack shadows to show hi
   3. **Color Fidelity & Combining Schemes:** Enable `Fidelity` when strict brand hex accuracy is legally/visually required; you may combine a **static brand scheme** (app shell/navigation) with a **content-based dynamic scheme** (inside a media detail pane) in the same app.
   4. **Deprecated role:** Never implement legacy M3 `surface-tint` color overlays — use the 5 `surface-container-*` roles + Elevation levels instead.
 
+### 2.5 Runtime Theme Switching (`Light <-> Dark`) — Zero Re-Render & Zero Layout Shift
+Because every M3 color, surface, chart, dialog, and elevation token is a CSS Custom Property scoped to `[data-theme="light"]` and `[data-theme="dark"]`:
+1. **Pure CSS Attribute Flip (NEVER Re-Render `<main>`):** Toggling Light/Dark theme MUST ONLY flip `document.documentElement.dataset.theme` (plus `localStorage`) and **surgically update ONLY the theme toggle button's own icon glyph, label text, `aria-label`, and `aria-pressed` in place**. **NEVER** call full-page `render()` or overwrite `main.innerHTML` / `footer.innerHTML` on theme toggle — doing so destroys and reloads `<md-outlined-select>` filters, resets dropdowns/forms, flickers charts, and causes Web Component layout flashes.
+2. **Zero-Shift Theme Button Geometry (Desktop & Mobile):** The theme button's bounding box (`x`, `y`, `width`, `height`) MUST NOT jump or wrap when switching between Light and Dark!
+   - **NEVER** put a dynamic-label text theme button (e.g., `"Giao diện tối"` <-> `"Giao diện sáng"`, `"Dark mode"` <-> `"Light mode"`) next to a tag/badge or logout button inside a narrow `flex-wrap: wrap` sidebar footer (`240–256px` wide) — even a `10–16px` text-width difference triggers row wrapping and shifts the button's position!
+   - **Canonical stable patterns:**
+     - **Desktop Drawer Footer:** Use `display: flex; flex-direction: column; align-items: stretch; gap: 8px;` so the theme button owns a full-width, fixed-height (`48px`) row (with `justify-content: flex-start`) whose coordinates never shift when its label changes.
+     - **Fixed `48x48px` Icon Button (App Bar / Rail / Non-wrapping Footer Row):** Use a `48x48px` icon button toggling `dark_mode` <-> `light_mode` (with dynamic `aria-label` + tooltip) inside a `flex-wrap: nowrap` container — guaranteed `0px` geometry change across Light/Dark toggles.
+
 ---
 
 ## 3. Elevation System (Tonal + Shadow Depth)

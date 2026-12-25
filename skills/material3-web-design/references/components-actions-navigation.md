@@ -153,6 +153,7 @@ Persistent vertical navigation along the inline-start edge for **Medium (`600-83
 ## 12. Navigation Drawer
 For apps with **5+ top-level destinations** or deep nested sections (`>=1200px` Standard permanent/dismissible, or Modal on Compact/Medium).
 - **Specs:** `240px - 360px` max width (`surface-container-low`), Modal variant has `16px` end corners (`border-start-end-radius` / `border-end-end-radius`), Level 1 elevation, and scrim backdrop.
+- **Drawer Footer & Theme Toggle Stability (Desktop):** Use a vertical stack (`display: flex; flex-direction: column; align-items: stretch; gap: 8px;`) or a non-wrapping `flex-wrap: nowrap` row with a fixed `48x48px` theme icon button — NEVER put a variable-width theme label button beside a tag/logout button in a `flex-wrap: wrap` row where switching `"Dark"` <-> `"Light"` labels causes line wrapping or button position jumps! When toggling `data-theme`, update ONLY the toggle button's icon/label in place without re-rendering `<main>` or `<footer>`.
 - **Destination Items:** `56px` height, `12px` horizontal outer margin, `16px` internal inline padding, `full` pill radius, `12px` gap between `24px` icon and `Label Large`, optional trailing badge count. Active item uses `secondary-container` fill.
 - **Sections:** Group with `Title Small` section headers (`18px` vertical padding, `28px` inline-start inset) separated by `1px solid outline-variant` inset dividers (`16px` horizontal inset).
 

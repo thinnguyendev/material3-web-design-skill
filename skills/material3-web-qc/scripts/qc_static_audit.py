@@ -130,6 +130,10 @@ SNACKBAR_ABOVE_FAB_RE = re.compile(
     r":has\([^)]*fab[^)]*\)[^{]*(?:output|snackbar|toast)[^{]*\{[^}]*(?:bottom|inset-block-end)\s*:",
     re.IGNORECASE | re.DOTALL,
 )
+THEME_RERENDER_RE = re.compile(
+    r"dataset\.theme\s*=[^;]{0,120};\s*(?:[^\n]*\n){0,3}\s*render\s*\(\s*\)",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -596,6 +600,20 @@ def audit_file(path: Path) -> list[Finding]:
                     "Keep Snackbar anchored full-width (inset-inline: 16px) invariantly 16px above the Bottom Nav Bar, lift the FAB upward via transform: translateY(-60px) while a Snackbar is open, and dismiss non-actionable toasts on top-level tab switches.",
                 )
             )
+    if THEME_RERENDER_RE.search(text):
+        tm = THEME_RERENDER_RE.search(text)
+        line_no = text.count("\n", 0, tm.start()) + 1
+        findings.append(
+            Finding(
+                "P1",
+                "THEME-RELOAD-DOM",
+                "tokens_color",
+                str(path),
+                line_no,
+                "Theme toggle updates 'dataset.theme' and immediately calls full-page 'render()', reloading/resetting filters (<md-outlined-select>), forms, and Web Components.",
+                "Flip document.documentElement.dataset.theme via CSS tokens and surgically update ONLY the toggle button's icon/label/ARIA in place.",
+            )
+        )
     if is_style:
         for scrim_m in SCRIM_ALPHA_RE.finditer(text):
             line_no = text.count("\n", 0, scrim_m.start()) + 1

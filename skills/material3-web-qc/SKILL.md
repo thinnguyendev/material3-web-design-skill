@@ -58,7 +58,7 @@ Whenever a dev server, preview URL, or HTML file is available, open the page in 
   - Expanded: `1024x900` (`840-1199px`)
   - Large: `1440x900` (`1200-1599px`)
   - Extra-large: `1680x1050` (`>=1600px`)
-- **Themes & States:** Both `light` and `dark` themes, plus interactive keyboard `Tab` focus traversal and `prefers-reduced-motion: reduce` emulation.
+- **Themes & States:** Both `light` and `dark` themes (also run `await window.__m3QcTestThemeToggle()` on Desktop to verify zero filter/DOM reload `[THEME-RELOAD-DOM]` and zero theme-button position shift `[THEME-BTN-SHIFT]` / `[THEME-BTN-WRAP]`), plus interactive keyboard `Tab` focus traversal and `prefers-reduced-motion: reduce` emulation.
 
 Inspect the JSON returned by `window.__m3QcProbe()`:
 - Every WCAG contrast failure (`< 4.5:1` body, `< 3.0:1` large text), horizontal page overflow (`scrollWidth > clientWidth`), placeholder-only form input missing `<label>`/`aria-label` (`[INPUT-NO-LABEL]`), or **table row action button clipped/hidden off-screen on mobile (`[TABLE-HIDDEN-ACTION]`)** -> **P0 Blocker**

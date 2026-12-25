@@ -43,6 +43,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
     - [ ] Collapsed `80–96px` wide (`56x32px` active pill, `12px` item gap) or Expanded `220–360px` (`56px` horizontal pill rows)
 12. **Navigation drawer:**
     - [ ] `240–360px` max width, `surface-container-low`, `56px` pill items (`12px` outer margin, `16px` inner pad), Modal uses `16px` end corners + scrim
+    - [ ] Drawer footer uses stable `flex-direction: column; align-items: stretch` (or fixed `48x48px` icon button in a `nowrap` row) so toggling Light/Dark theme NEVER wraps rows, shifts the button's `x/y` coordinates, or destroys/reloads `<main>` filter controls (**P1** if `[THEME-BTN-WRAP]`, `[THEME-BTN-SHIFT]`, or `[THEME-RELOAD-DOM]`!)
 13. **Tabs:**
     - [ ] Primary (`48px` or `64px` stacked icon+label, **`3px`** rounded label-width active bar) vs. Secondary (`48px`, **`2px`** full-width bar)
     - [ ] `1px solid outline-variant` bottom hairline; full `tablist`/`tab`/`tabpanel` ARIA + arrow keys
@@ -72,7 +73,7 @@ Verify every component present on the screen against its exact `m3.material.io` 
 23. **Text fields, Select Dropdowns & Form Inputs:**
     - [ ] `>= 56px` height (`48px` desktop `-1`), `4px` corners (`4px 4px 0 0` Filled), `1px outline` rest -> `2px primary` focus -> `2px error` error; **ONE variant (Filled OR Outlined) per form — never mixed!**
     - [ ] Persistent `<label>` (`for`/`aria-labelledby` — **P0 if placeholder-only input!**); floating label **NEVER truncated or wrapped**; error state uses `2px error` border + trailing `error` icon + actionable fix message + `aria-invalid="true"` + `aria-describedby`
-    - [ ] Exposed Dropdown Select (`arrow_drop_down` rotating `180deg`) opens anchored Menu without locking root scroll
+    - [ ] Exposed Dropdown Select (`arrow_drop_down` rotating `180deg`) opens anchored Menu without locking root scroll, and stays mounted intact (zero reload/reset!) when switching Light/Dark theme
 24. **Time pickers:**
     - [ ] `28px` dialog radius, `96x80px` hour/minute display cells (`tabular-nums`), `256px` dial + keyboard input toggle
 
