@@ -83,11 +83,26 @@
           rows
             .map(
               (r) =>
-                `<div class="md-chart-tooltip__row"><span><span class="md-chart-legend__dot" style="display:inline-block;margin-inline-end:6px;background:${r.color}"></span>${r.label}</span><strong>${r.value}</strong></div>`
+                `<div class="md-chart-tooltip__row">` +
+                `<span class="md-chart-tooltip__label"><span class="md-chart-legend__dot" style="background:${r.color}"></span><span>${r.label}</span></span>` +
+                `<span class="md-chart-tooltip__value">${r.value}</span>` +
+                `</div>`
             )
             .join("");
-        tip.style.left = `${Math.max(16, Math.min(84, xPct))}%`;
-        tip.style.top = `${Math.max(12, yPct)}%`;
+        // Smart edge-aware placement so tooltip never clips or covers Y-axis ticks
+        const clampedX = Math.max(8, Math.min(92, xPct));
+        const clampedY = Math.max(12, Math.min(84, yPct));
+        tip.style.left = `${clampedX}%`;
+        tip.style.top = `${clampedY}%`;
+        if (xPct > 65) {
+          tip.style.transform = "translate(calc(-100% - 14px), -50%)";
+        } else if (xPct < 35) {
+          tip.style.transform = "translate(14px, -50%)";
+        } else if (yPct < 32) {
+          tip.style.transform = "translate(-50%, 16px)";
+        } else {
+          tip.style.transform = "translate(-50%, calc(-100% - 12px))";
+        }
         tip.dataset.visible = "true";
       },
       hide() {
@@ -440,12 +455,21 @@
       });
 
       svg.appendChild(svgEl("path", { d: catmullRomPath(linePts), fill: "none", stroke: "var(--md-sys-color-tertiary)", "stroke-width": "2.5", "stroke-linecap": "round" }));
-      linePts.forEach((pt) => {
-        svg.appendChild(svgEl("circle", {
+      linePts.forEach((pt, idx) => {
+        const lbl = labels[idx];
+        const rows = [
+          { label: bars.name, value: fmtShort(bars.data[idx], barUnit), color: "var(--md-sys-color-primary)" },
+          { label: line.name, value: fmtShort(line.data[idx], lineUnit), color: "var(--md-sys-color-tertiary)" },
+        ];
+        const dot = svgEl("circle", {
           cx: pt.x, cy: pt.y, r: 4,
           fill: "var(--md-sys-color-surface-container-lowest)",
           stroke: "var(--md-sys-color-tertiary)", "stroke-width": "2.2",
-        }));
+          class: "md-chart-point",
+        });
+        dot.addEventListener("mouseenter", () => tooltip.show((pt.x / W) * 100, (pt.y / H) * 100, lbl, rows));
+        dot.addEventListener("mouseleave", () => tooltip.hide());
+        svg.appendChild(dot);
       });
 
       this.innerHTML = "";

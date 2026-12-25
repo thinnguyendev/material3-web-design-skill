@@ -185,16 +185,20 @@ m3-heatmap-chart {
   position: absolute;
   z-index: var(--md-sys-z-tooltip);
   pointer-events: none;
-  min-width: 140px;
-  padding: var(--md-sys-measurement-space-150);
+  display: grid;
+  gap: var(--md-sys-measurement-space-75);
+  width: max-content;
+  min-width: 152px;
+  max-width: 240px;
+  padding: var(--md-sys-measurement-space-150) var(--md-sys-measurement-space-200);
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface);
   box-shadow: var(--md-sys-elevation-2);
   font: var(--md-sys-typescale-body-small);
   font-variant-numeric: tabular-nums;
   opacity: 0;
-  transform: translate(-50%, -108%);
   transition: opacity var(--md-sys-motion-effects-fast);
 }
 
@@ -204,7 +208,10 @@ m3-heatmap-chart {
 
 .md-chart-tooltip__head {
   font: var(--md-sys-typescale-title-small);
-  margin-block-end: var(--md-sys-measurement-space-50);
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+  padding-block-end: var(--md-sys-measurement-space-50);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .md-chart-tooltip__row {
@@ -212,6 +219,22 @@ m3-heatmap-chart {
   align-items: center;
   justify-content: space-between;
   gap: var(--md-sys-measurement-space-200);
+  white-space: nowrap;
+}
+
+.md-chart-tooltip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-sys-measurement-space-100);
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.md-chart-tooltip__value {
+  font: var(--md-sys-typescale-label-large);
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
 }
 
 /* Donut Layout */
